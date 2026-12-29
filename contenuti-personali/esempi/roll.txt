@@ -1,0 +1,3 @@
+# ESEMPIO — NON viene caricato in partita. Copia le righe in ../roll.txt (pronto per T08-B)
+La cena che non rifaresti mai piu'
+Un oggetto strano fotografato per strada

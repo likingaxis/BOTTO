@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Disegno dimostrativo di una lampada da tavolo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7fbff"/>
+      <stop offset="100%" stop-color="#e5f1fb"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff8d6"/>
+      <stop offset="100%" stop-color="#ffd56b"/>
+    </linearGradient>
+    <linearGradient id="table" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d7a875"/>
+      <stop offset="100%" stop-color="#b47e48"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect y="435" width="800" height="165" fill="url(#table)"/>
+  <ellipse cx="400" cy="462" rx="145" ry="26" fill="#8b5a2b" opacity="0.28"/>
+  <!-- Cord -->
+  <path d="M475 438 C535 450, 580 415, 650 438" fill="none" stroke="#f0f4f8" stroke-width="10" stroke-linecap="round"/>
+  <!-- Lamp base (ceramic duck-inspired silhouette) -->
+  <path d="M315 445 C300 385, 325 320, 385 315 C455 310, 495 365, 480 445 Z" fill="#ffffff" stroke="#16314d" stroke-width="6"/>
+  <circle cx="385" cy="375" r="24" fill="#00b9d7" opacity="0.28"/>
+  <circle cx="426" cy="395" r="14" fill="#006681" opacity="0.28"/>
+  <rect x="335" y="438" width="130" height="22" rx="10" fill="#ffaa42" stroke="#16314d" stroke-width="5"/>
+  <!-- Neck and shade -->
+  <rect x="386" y="255" width="28" height="65" rx="8" fill="#16314d"/>
+  <path d="M265 268 L325 130 Q400 108 475 130 L535 268 Q400 296 265 268 Z" fill="url(#shade)" stroke="#16314d" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M295 256 Q400 278 505 256" fill="none" stroke="#f39a13" stroke-width="6" stroke-dasharray="10 10"/>
+  <!-- Soft glow -->
+  <ellipse cx="400" cy="282" rx="105" ry="18" fill="#fff1a8" opacity="0.65"/>
+  <rect x="28" y="24" width="180" height="38" rx="19" fill="#16314d" opacity="0.86"/>
+  <text x="118" y="49" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#f6fbff">DEMO LOCALE</text>
+</svg>

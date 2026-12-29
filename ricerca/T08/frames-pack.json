@@ -1,0 +1,261 @@
+{
+  "packId": "t08-frames-pack",
+  "version": "1.0.0",
+  "game": "frames",
+  "audience": "Ragazzi italiani 20-25 anni, gruppi misti",
+  "demo": [
+    {
+      "id": "fr-demo-01",
+      "title": "Il faro di carta",
+      "year": 2025,
+      "category": "Demo",
+      "aliases": [
+        "Il faro di carta",
+        "Faro di carta"
+      ],
+      "frames": [
+        "frames-media/fr-demo-a.svg",
+        "frames-media/fr-demo-b.svg",
+        "frames-media/fr-demo-c.svg"
+      ],
+      "sourceUrl": "local://demo",
+      "license": "Original BOTTO! SVG",
+      "isDemo": true
+    }
+  ],
+  "items": [
+    {
+      "id": "fr-01",
+      "title": "Il monello",
+      "year": 1921,
+      "category": "Cinema classico (PD)",
+      "aliases": [
+        "Il monello",
+        "The Kid",
+        "The Kid 1921"
+      ],
+      "frames": [
+        "frames-media/fr-01-a.jpg",
+        "frames-media/fr-01-b.jpg",
+        "frames-media/fr-01-c.jpg"
+      ],
+      "frameDetails": [
+        {
+          "file": "frames-media/fr-01-a.jpg",
+          "width": 543,
+          "height": 380,
+          "bytes": 27870,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Still_from_Charles_Chaplin_-_The_Kid_-_1921_-_Charles_Chaplin_Productions_-_EYE_FOT2413.JPG",
+          "sourceTitle": "File:Still from Charles Chaplin - The Kid - 1921 - Charles Chaplin Productions - EYE FOT2413.JPG",
+          "license": "Public domain"
+        },
+        {
+          "file": "frames-media/fr-01-b.jpg",
+          "width": 563,
+          "height": 364,
+          "bytes": 26733,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Still_from_Charles_Chaplin_-_The_Kid_-_1921_-_Charles_Chaplin_Productions_-_EYE_FOT2414.JPG",
+          "sourceTitle": "File:Still from Charles Chaplin - The Kid - 1921 - Charles Chaplin Productions - EYE FOT2414.JPG",
+          "license": "Public domain"
+        },
+        {
+          "file": "frames-media/fr-01-c.jpg",
+          "width": 575,
+          "height": 361,
+          "bytes": 27522,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Still_from_Charles_Chaplin_-_The_Kid_-_1921_-_Charles_Chaplin_Productions_-_EYE_FOT2415.JPG",
+          "sourceTitle": "File:Still from Charles Chaplin - The Kid - 1921 - Charles Chaplin Productions - EYE FOT2415.JPG",
+          "license": "Public domain"
+        }
+      ],
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Still_from_Charles_Chaplin_-_The_Kid_-_1921_-_Charles_Chaplin_Productions_-_EYE_FOT2413.JPG",
+      "license": "Public domain",
+      "isDemo": false
+    },
+    {
+      "id": "fr-02",
+      "title": "Sintel",
+      "year": 2010,
+      "category": "Animazione 3D (CC)",
+      "aliases": [
+        "Sintel",
+        "Durian"
+      ],
+      "frames": [
+        "frames-media/fr-02-a.jpg",
+        "frames-media/fr-02-b.jpg",
+        "frames-media/fr-02-c.jpg"
+      ],
+      "frameDetails": [
+        {
+          "file": "frames-media/fr-02-a.jpg",
+          "width": 960,
+          "height": 581,
+          "bytes": 73001,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Avplay_sintel_snapshot.png",
+          "sourceTitle": "File:Avplay sintel snapshot.png",
+          "license": "CC BY 3.0"
+        },
+        {
+          "file": "frames-media/fr-02-b.jpg",
+          "width": 800,
+          "height": 480,
+          "bytes": 24078,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sintel_Screenshot_2016-10-25-20-34-17.png",
+          "sourceTitle": "File:Sintel Screenshot 2016-10-25-20-34-17.png",
+          "license": "CC BY 3.0"
+        },
+        {
+          "file": "frames-media/fr-02-c.jpg",
+          "width": 800,
+          "height": 480,
+          "bytes": 36974,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sintel_Screenshot_2016-10-25-20-34-17_2.png",
+          "sourceTitle": "File:Sintel Screenshot 2016-10-25-20-34-17 2.png",
+          "license": "CC BY 3.0"
+        }
+      ],
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Avplay_sintel_snapshot.png",
+      "license": "CC BY 3.0",
+      "isDemo": false
+    },
+    {
+      "id": "fr-03",
+      "title": "Sciarada",
+      "year": 1963,
+      "category": "Cinema classico (PD)",
+      "aliases": [
+        "Sciarada",
+        "Charade",
+        "Charade 1963"
+      ],
+      "frames": [
+        "frames-media/fr-03-a.jpg",
+        "frames-media/fr-03-b.jpg",
+        "frames-media/fr-03-c.jpg"
+      ],
+      "frameDetails": [
+        {
+          "file": "frames-media/fr-03-a.jpg",
+          "width": 720,
+          "height": 405,
+          "bytes": 29881,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:CaryGrantCharade.jpg",
+          "sourceTitle": "File:CaryGrantCharade.jpg",
+          "license": "Public domain"
+        },
+        {
+          "file": "frames-media/fr-03-b.jpg",
+          "width": 704,
+          "height": 402,
+          "bytes": 30849,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cary_Grant_and_Audrey_Hepburn_in_Charade.jpg",
+          "sourceTitle": "File:Cary Grant and Audrey Hepburn in Charade.jpg",
+          "license": "Public domain"
+        },
+        {
+          "file": "frames-media/fr-03-c.jpg",
+          "width": 737,
+          "height": 575,
+          "bytes": 26869,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cary_Grant_and_Audrey_Hepburn_in_Charade_3.jpg",
+          "sourceTitle": "File:Cary Grant and Audrey Hepburn in Charade 3.jpg",
+          "license": "Public domain"
+        }
+      ],
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:CaryGrantCharade.jpg",
+      "license": "Public domain",
+      "isDemo": false
+    },
+    {
+      "id": "fr-04",
+      "title": "Come vinsi la guerra",
+      "year": 1926,
+      "category": "Cinema classico (PD)",
+      "aliases": [
+        "Come vinsi la guerra",
+        "The General",
+        "The General 1926"
+      ],
+      "frames": [
+        "frames-media/fr-04-a.jpg",
+        "frames-media/fr-04-b.jpg",
+        "frames-media/fr-04-c.jpg"
+      ],
+      "frameDetails": [
+        {
+          "file": "frames-media/fr-04-a.jpg",
+          "width": 960,
+          "height": 765,
+          "bytes": 99388,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Buster_Keaton_attempts_to_enlist_in_The_General.jpg",
+          "sourceTitle": "File:Buster Keaton attempts to enlist in The General.jpg",
+          "license": "Public domain"
+        },
+        {
+          "file": "frames-media/fr-04-b.jpg",
+          "width": 960,
+          "height": 696,
+          "bytes": 89325,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Buster_Keaton_relaxing_with_a_newspaper_in_The_General.jpg",
+          "sourceTitle": "File:Buster Keaton relaxing with a newspaper in The General.jpg",
+          "license": "Public domain"
+        },
+        {
+          "file": "frames-media/fr-04-c.jpg",
+          "width": 480,
+          "height": 368,
+          "bytes": 32339,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_General,_front.jpg",
+          "sourceTitle": "File:The General, front.jpg",
+          "license": "Public domain"
+        }
+      ],
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Buster_Keaton_attempts_to_enlist_in_The_General.jpg",
+      "license": "Public domain",
+      "isDemo": false
+    }
+  ],
+  "discarded": [
+    {
+      "title": "Steamboat Willie",
+      "reason": "solo 0 frame CC/PD trovati (servono 3)"
+    },
+    {
+      "title": "Viaggio nella Luna",
+      "reason": "solo 0 frame CC/PD trovati (servono 3)"
+    },
+    {
+      "title": "Metropolis",
+      "reason": "solo 0 frame CC/PD trovati (servono 3)"
+    },
+    {
+      "title": "Nosferatu il vampiro",
+      "reason": "download incompleto (1/3)"
+    },
+    {
+      "title": "La febbre dell'oro",
+      "reason": "solo 0 frame CC/PD trovati (servono 3)"
+    },
+    {
+      "title": "La notte dei morti viventi",
+      "reason": "solo 0 frame CC/PD trovati (servono 3)"
+    },
+    {
+      "title": "Big Buck Bunny",
+      "reason": "solo 0 frame CC/PD trovati (servono 3)"
+    },
+    {
+      "title": "Tears of Steel",
+      "reason": "solo 0 frame CC/PD trovati (servono 3)"
+    },
+    {
+      "title": "SuperTuxKart",
+      "reason": "solo 0 frame CC/PD trovati (servono 3)"
+    },
+    {
+      "title": "0 A.D.",
+      "reason": "solo 0 frame CC/PD trovati (servono 3)"
+    }
+  ]
+}

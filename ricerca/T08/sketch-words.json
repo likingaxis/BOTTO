@@ -1,0 +1,189 @@
+{
+  "packId": "t08-sketch-words",
+  "version": "1.0.0",
+  "game": "sketch",
+  "audience": "Ragazzi italiani 20-25 anni, gruppi misti",
+  "demo": {
+    "category": "Demo",
+    "word": "Cappello da festa",
+    "isDemo": true
+  },
+  "categories": [
+    {
+      "id": "cat-spiaggia",
+      "name": "Spiaggia & Estate",
+      "words": [
+        "ombrellone",
+        "sdraio",
+        "secchiello",
+        "paletta",
+        "infradito",
+        "occhiali da sole",
+        "maschera da sub",
+        "pinne",
+        "materassino",
+        "conchiglia",
+        "castello di sabbia",
+        "crema solare",
+        "salvagente",
+        "tavola da surf",
+        "stella marina",
+        "granchio"
+      ]
+    },
+    {
+      "id": "cat-cucina",
+      "name": "Cucina & Cibo",
+      "words": [
+        "pizza",
+        "panino",
+        "spaghetti",
+        "sushi",
+        "cornetto",
+        "tazzina di caffè",
+        "moka",
+        "padella",
+        "pentola",
+        "mattarello",
+        "frusta",
+        "torta di compleanno",
+        "gelato cono",
+        "hamburger",
+        "uovo al tegamino",
+        "forchetta"
+      ]
+    },
+    {
+      "id": "cat-gaming",
+      "name": "Gaming & Nerd",
+      "words": [
+        "controller",
+        "mouse",
+        "tastiera",
+        "cuffie",
+        "spada laser",
+        "scudo",
+        "dado a 20 facce",
+        "pozione",
+        "joystick arcade",
+        "cartuccia",
+        "fantasmino",
+        "casco da astronauta",
+        "robot",
+        "moneta",
+        "forziere",
+        "razzo"
+      ]
+    },
+    {
+      "id": "cat-animali",
+      "name": "Animali",
+      "words": [
+        "gatto",
+        "cane",
+        "pesce",
+        "tartaruga",
+        "pinguino",
+        "polpo",
+        "elefante",
+        "giraffa",
+        "serpente",
+        "ragno",
+        "farfalla",
+        "gufo",
+        "pipistrello",
+        "lumaca",
+        "delfino",
+        "coniglio"
+      ]
+    },
+    {
+      "id": "cat-uni",
+      "name": "Scuola & Uni",
+      "words": [
+        "zaino",
+        "matita",
+        "evidenziatore",
+        "righello",
+        "compasso",
+        "quaderno",
+        "calcolatrice",
+        "portatile",
+        "lavagna",
+        "forbici",
+        "temperino",
+        "graffetta",
+        "tocco di laurea",
+        "sveglia",
+        "cuffiette",
+        "borraccia"
+      ]
+    },
+    {
+      "id": "cat-feste",
+      "name": "Feste & Capodanno",
+      "words": [
+        "palloncino",
+        "fuoco d'artificio",
+        "bottiglia",
+        "calice",
+        "candela",
+        "pacco regalo",
+        "cappello a cono",
+        "coriandoli",
+        "disco ball",
+        "microfono",
+        "chitarra",
+        "casse audio",
+        "stella filante",
+        "maschera",
+        "fiocco",
+        "brindisi"
+      ]
+    },
+    {
+      "id": "cat-citta",
+      "name": "Città & Trasporti",
+      "words": [
+        "semaforo",
+        "bicicletta",
+        "monopattino",
+        "autobus",
+        "treno",
+        "aereo",
+        "nave",
+        "vespa",
+        "ponte",
+        "lampione",
+        "panchina",
+        "fontana",
+        "strisce pedonali",
+        "cartello stop",
+        "grattacielo",
+        "ombrello"
+      ]
+    },
+    {
+      "id": "cat-sport",
+      "name": "Sport & Tempo libero",
+      "words": [
+        "pallone da calcio",
+        "canestro",
+        "racchetta",
+        "palla da bowling",
+        "birillo",
+        "scacchi",
+        "carta da gioco",
+        "bilanciere",
+        "guantone da boxe",
+        "casco da bici",
+        "trofeo",
+        "medaglia",
+        "fischietto",
+        "pattino",
+        "sci",
+        "arco e freccia"
+      ]
+    }
+  ]
+}

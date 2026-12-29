@@ -1,0 +1,12 @@
+/* Opt in on a TV stage inside a 16:9 inline-size container. */
+.botto-type {
+  font-family: var(--botto-face);
+  --botto-face: var(--font-ui);
+  --botto-display: var(--font-display);
+  --botto-question: 600 2.75cqw/1.12 var(--botto-display);
+  --botto-caption: 600 2.15cqw/1.1 var(--botto-display);
+  --botto-counter: 600 2.25cqw/1 var(--botto-display);
+  font-variant-numeric: tabular-nums;
+  --botto-instruction: 600 2.42cqw/1.12 var(--botto-display);
+  --botto-ink: #10294b;
+}

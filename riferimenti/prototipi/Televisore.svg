@@ -1,0 +1,55 @@
+<svg id="tv" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 340" role="img" aria-label="Il televisore azzurro di BOTTO!" data-face="smile">
+<defs>
+ <linearGradient id="frame" x2=".16" y2="1"><stop stop-color="#b9ffff"/><stop offset=".09" stop-color="#58e8f4"/><stop offset=".48" stop-color="#2ac7df"/><stop offset=".84" stop-color="#1cb8d3"/><stop offset="1" stop-color="#097893"/></linearGradient>
+ <linearGradient id="side" x2="1" y2=".13"><stop stop-color="#49d6e8"/><stop offset=".35" stop-color="#14abc9"/><stop offset=".8" stop-color="#067da3"/><stop offset="1" stop-color="#1694ac"/></linearGradient>
+ <linearGradient id="edge" x2=".1" y2="1"><stop stop-color="#112032"/><stop offset=".6" stop-color="#374a5a"/><stop offset="1" stop-color="#647586"/></linearGradient>
+ <radialGradient id="tube" cx=".62" cy=".35" r=".72"><stop stop-color="#28455c"/><stop offset=".68" stop-color="#112538"/><stop offset="1" stop-color="#081322"/></radialGradient>
+ <radialGradient id="knob" cx=".33" cy=".23" r=".8"><stop stop-color="#fff"/><stop offset=".4" stop-color="#f6fbff"/><stop offset=".77" stop-color="#b3c4d2"/><stop offset="1" stop-color="#60768a"/></radialGradient>
+ <radialGradient id="glove" cx=".5" cy=".3" r=".78"><stop stop-color="#fff"/><stop offset=".6" stop-color="#f5faff"/><stop offset="1" stop-color="#afc7db"/></radialGradient>
+ <radialGradient id="under"><stop stop-color="#28415c" stop-opacity=".29"/><stop offset="1" stop-color="#7596a9" stop-opacity="0"/></radialGradient>
+ <linearGradient id="shin" x2=".3" y2="1"><stop stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#beddf9" stop-opacity="0"/></linearGradient>
+ <pattern id="crt" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0h4" stroke="#010513" stroke-opacity=".16" stroke-width="1.25"/></pattern>
+</defs>
+<style>
+#tv .case{transform-origin:143px 295px;animation:sway 5.2s ease-in-out infinite}
+#tv .palm{transform-origin:258px 222px;animation:greet 5.2s ease-in-out infinite}
+#tv .blink{transform-origin:154px 161px;animation:blink 5.7s linear infinite}
+#tv .face{display:none;fill:#edffff}
+#tv[data-face="smile"] .smile,#tv[data-face="wink"] .wink,#tv[data-face="flat"] .flat,#tv[data-face="wow"] .wow,#tv[data-face="joy"] .joy,#tv[data-face="think"] .think{display:inline}
+#tv.active .palm{animation:point .5s ease-out}
+#tv.active .case{animation:bounce .5s ease-out}
+@keyframes sway{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
+@keyframes greet{0%,72%,100%{transform:rotate(0)}80%{transform:rotate(-10deg)}91%{transform:rotate(3deg)}}
+@keyframes blink{0%,62%,65%,100%{transform:scaleY(1)}63.5%{transform:scaleY(.08)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}38%{transform:translateY(-8px) rotate(3deg)}70%{transform:translateY(1px) rotate(-1deg)}}
+@keyframes point{50%{transform:rotate(-26deg)}}
+@media(prefers-reduced-motion:reduce){#tv .case,#tv .palm,#tv .blink{animation:none!important}}
+</style>
+<ellipse cx="149" cy="311" rx="131" ry="17" fill="url(#under)"/>
+<g fill="url(#side)" stroke="#087e98" stroke-width="1.2"><path d="M65 269l41 3-6 28q-2 15-24 13-21-1-18-14Z"/><path d="M186 272l34-8 9 29q3 14-16 16-21 2-23-8Z"/></g>
+<g class="case">
+<g transform="rotate(-3 140 180)">
+<path d="M135 87L83 18m52 69 62-68" fill="none" stroke="#576d81" stroke-width="6" stroke-linecap="round"/><path d="M135 84L83 16m52 68 62-68" fill="none" stroke="#dae7f0" stroke-width="2.4"/>
+<g fill="url(#knob)"><circle cx="82" cy="17" r="10"/><circle cx="198" cy="17" r="10"/></g>
+<path d="M239 220q18 17 42-1" fill="none" stroke="#183451" stroke-width="13" stroke-linecap="round"/>
+<g class="palm"><path d="M269 239q-10-12-5-23l-5-14q-1-7 6-7 6-1 13 13l25-18q6-4 9 1 4 5-7 15l8-5q9-4 10 5 1 5-12 13 7-2 8 4 1 4-10 10-25 16-40 6Z" fill="url(#glove)" stroke="#b1c2cd" stroke-width="1.5"/><path d="M278 209q9 0 15 7m18 3-9 5m3-18-10 6" fill="none" stroke="#c7d7e4" stroke-width="2.7" stroke-linecap="round"/></g>
+<path d="M28 117Q30 76 74 75l133-1q43 0 44 43l-4 123q-5 41-41 43l-132 2q-44 0-46-43Z" fill="url(#side)"/>
+<path d="M49 120Q51 76 92 75h124q42 2 41 45l-3 116q-1 45-43 45H88q-40-1-40-42Z" fill="url(#frame)" stroke="#1bafc7" stroke-width="1.2"/>
+<path d="M56 105q7-23 42-24h111q30 0 39 19" fill="none" stroke="#e0ffff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+<path d="M57 132q2-36 32-37 63-4 126 0 31 0 31 39l-2 61q-1 32-29 34-65 4-126 0-32-3-32-38Z" fill="url(#edge)" stroke="#8ceff6" stroke-width="2"/>
+<rect x="64" y="101" width="175" height="122" rx="28" fill="url(#tube)"/>
+<path d="M69 137q-1-30 30-30h91q-89 16-121 62Z" fill="url(#shin)"/>
+<g class="blink">
+<g class="face smile"><path d="M101 137h17v5h5v20h-5v5h-17v-5h-5v-20h5zm85 0h17v5h5v20h-5v5h-17v-5h-5v-20h5Z"/><path d="M125 182h8v6h12v4h19v-4h12v-6h8v10h-8v5h-12v4h-19v-4h-12v-5h-8Z"/></g>
+<g class="face wink"><path d="M101 137h17v5h5v20h-5v5h-17v-5h-5v-20h5zm79 6h13v-5h13v-5h9v12h-9v5h-9v5h6v9h-18v-6h-5Z"/><path d="M124 184h10v6h13v4h17v-4h12v-6h7v-6h7v12h-7v6h-11v5h-33v-5h-10v-5h-5Z"/></g>
+<g class="face flat"><path d="M91 145h36v6h-7v11h-19v-11H91zm86 0h36v6h-7v11h-19v-11h-10zm-42 44h35v6h-35Z"/></g>
+<g class="face wow"><path d="M99 130h20v7h6v24h-6v7H99v-7h-6v-24h6zm86 0h20v7h6v24h-6v7h-20v-7h-6v-24h6zm-42 48h18v6h6v16h-6v6h-18v-6h-6v-16h6Z"/></g>
+<g class="face joy"><path d="M94 147h7v-8h8v-6h11v6h8v8h7v12h-11v-8h-8v-6h-5v6h-7v8H94zm80 0h7v-8h8v-6h11v6h8v8h7v12h-11v-8h-8v-6h-5v6h-7v8h-10zm-44 30h48v12h-6v8h-8v5h-20v-5h-8v-8h-6Z"/></g>
+<g class="face think"><path d="M92 150h32v7h-4v9h-19v-9h-9zm86-9h9v-6h21v7h-18v5h-12zm9 10h17v15h-17zm-46 39h17v-5h17v7h-14v5h-20Z"/></g>
+</g>
+<rect x="64" y="101" width="175" height="122" rx="28" fill="url(#crt)"/>
+<path d="M75 248h34m-34 10h34" stroke="#146583" stroke-width="5.5" stroke-linecap="round"/>
+<g fill="url(#knob)" stroke="#187a8b" stroke-width="2"><circle cx="220" cy="252" r="14"/><circle cx="185" cy="252" r="10"/></g>
+<path d="M33 223Q-1 241 39 258" fill="none" stroke="#17334c" stroke-width="14" stroke-linecap="round"/>
+<path d="M32 248q7-9 13-7 8-2 9 6 8 3 6 10 3 10-6 12-10 5-19-3-10-10-3-18Z" fill="url(#glove)" stroke="#b9cddd" stroke-width="1.3"/><path d="M47 246q-6 0-9 7m15 0q-6 1-8 7" fill="none" stroke="#cadbe6" stroke-width="2.5" stroke-linecap="round"/>
+</g></g></svg>

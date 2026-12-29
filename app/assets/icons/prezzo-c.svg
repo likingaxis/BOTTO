@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 703 104" role="img">
+<title>Il prezzo giusto</title>
+<defs>
+ <linearGradient id="az" gradientUnits="userSpaceOnUse" x2="0" y2="45">
+<stop stop-color="#10d8ef"/>
+<stop offset=".48" stop-color="#00b6db"/>
+<stop offset="1" stop-color="#008acd"/>
+</linearGradient>
+ <linearGradient id="gold" x2="0" y2="1">
+<stop stop-color="#ffce2c"/>
+<stop offset=".55" stop-color="#ffad03"/>
+<stop offset="1" stop-color="#ff8111"/>
+</linearGradient>
+ <linearGradient id="sign" x2="0" y2="1">
+<stop stop-color="#047599"/>
+<stop offset="1" stop-color="#063456"/>
+</linearGradient>
+ <linearGradient id="mint" x2="0" y2="1">
+<stop stop-color="#56e8c2"/>
+<stop offset="1" stop-color="#069eab"/>
+</linearGradient>
+ <g id="one">
+<path transform="translate(0 0) rotate(0 14 22)" d="M1 43V1H19C42 1 41 28 20 28H2"/>
+<path transform="translate(49 -4) rotate(-5 14 22)" d="M2 42V14M2 29Q3 13 19 13"/>
+<path transform="translate(84 1) rotate(3 14 22)" d="M3 27L30 24C30 4 0 6 1 27Q2 49 27 40"/>
+<path transform="translate(129 -1) rotate(-4 14 22)" d="M1 14H25L1 42H26"/>
+<path transform="translate(169 0) rotate(3 14 22)" d="M1 14H25L1 42H26"/>
+<path transform="translate(209 -2) rotate(-5 14 22)" d="M16 13C36 13 36 43 16 43C-4 43 -4 13 16 13Z"/>
+</g>
+<g id="two" transform="translate(268)">
+<path transform="translate(0 0) rotate(0 14 22)" d="M36 5C20 -6 1 4 1 22S20 49 37 39V24H24"/>
+<path transform="translate(55 -4) rotate(-5 14 22)" d="M2 15V42M2 0V.2"/>
+<path transform="translate(74 1) rotate(3 14 22)" d="M2 14V30C2 50 28 45 28 29V14M28 29V42"/>
+<path transform="translate(118 -1) rotate(-4 14 22)" d="M24 13C5 6 -7 23 12 26C35 29 24 50 1 41"/>
+<path transform="translate(158 0) rotate(3 14 22)" d="M8 3V31Q8 44 21 42M0 15H20"/>
+<path transform="translate(194 -2) rotate(-5 14 22)" d="M16 13C36 13 36 43 16 43C-4 43 -4 13 16 13Z"/>
+</g>
+ <linearGradient id="warm" href="#gold" gradientUnits="userSpaceOnUse" x2="0" y2="45"/>
+<linearGradient id="aqua" href="#mint" gradientUnits="userSpaceOnUse" x2="0" y2="45"/>
+</defs>
+<g transform="translate(104 26) skewX(-3)" stroke-linecap="round" stroke-linejoin="round" fill="none">
+ <g stroke-width="24" transform="translate(0 5)">
+<use href="#one" stroke="#6398a9"/>
+<use href="#two" stroke="#6398a9"/>
+</g>
+<g stroke-width="24" transform="translate(0 3)">
+<use href="#one" stroke="white"/>
+<use href="#two" stroke="white"/>
+</g>
+<g stroke-width="23" transform="translate(0 0)">
+<use href="#one" stroke="white"/>
+<use href="#two" stroke="white"/>
+</g>
+ <g stroke-width="11" transform="translate(0 2.6)">
+<use href="#one" stroke="#122e64"/>
+<use href="#two" stroke="#006281"/>
+</g>
+ <g stroke-width="11" transform="translate(0 0)">
+<use href="#one" stroke="#154580"/>
+<use href="#two" stroke="url(#aqua)"/>
+</g>
+ </g>
+<g transform="translate(48 50) rotate(-17)">
+ <path id="tag" d="M-32 -11Q-32 -17 -25 -21L-5 -33Q0 -36 6 -33L27 -20Q32 -17 32 -10V23Q32 33 22 33H-22Q-32 33 -32 23Z" stroke="white" stroke-width="10" fill="white"/>
+ 
+ <path d="M-32 -11Q-32 -17 -25 -21L-5 -33Q0 -36 6 -33L27 -20Q32 -17 32 -10V23Q32 33 22 33H-22Q-32 33 -32 23Z" fill="#007076" transform="translate(0 3)"/>
+ <path d="M-32 -11Q-32 -17 -25 -21L-5 -33Q0 -36 6 -33L27 -20Q32 -17 32 -10V23Q32 33 22 33H-22Q-32 33 -32 23Z" fill="url(#mint)"/>
+ <circle cy="-23" r="6" fill="#007076" stroke="white" stroke-width="3"/>
+ <path d="M-10 -7V19M9 -7V19H19" fill="none" stroke="white" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M92 88 Q270 82 585 82 Q638 87 594 94 Q300 85 92 88" fill="#00b5b5"/>
+ <g transform="translate(649 52) rotate(14)">
+<circle cy="3" r="37" fill="#c15c0e" stroke="white" stroke-width="9"/>
+<circle r="35" fill="url(#gold)" stroke="#ffda50" stroke-width="4"/>
+<path d="M12 -16C-17 -32 -23 31 12 17M-21 -4H5M-21 5H3" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+</g>
+<path transform="translate(678 24) scale(0.87)" fill="#ffb414" stroke="white" stroke-width="2.6" d="M0 -18Q2 -3 15 0Q2 3 0 18Q-2 3 -15 0Q-2 -3 0 -18"/>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+      <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0f172a"/>
+        <stop offset="100%" stop-color="#1e3a8a"/>
+      </linearGradient>
+    </defs>
+      <rect width="640" height="360" fill="url(#sky)"/>
+      <circle cx="510" cy="74" r="34" fill="#fef08a" opacity="0.95"/>
+      <polygon points="315,112 640,30 640,165" fill="#fef08a" opacity="0.4"/>
+      <rect x="0" y="255" width="640" height="105" fill="#0284c7"/>
+      <path d="M230,270 Q300,220 370,270 Z" fill="#334155"/>
+      <path d="M260,255 L278,120 L322,120 L340,255 Z" fill="#f8fafc"/>
+      <rect x="272" y="160" width="56" height="22" fill="#ef4444"/>
+      <rect x="266" y="205" width="68" height="22" fill="#ef4444"/>
+      <polygon points="274,120 300,90 326,120" fill="#dc2626"/>
+      <polygon points="100,275 180,260 160,295 110,295" fill="#f8fafc"/>
+      <polygon points="138,266 150,235 162,262" fill="#e2e8f0"/>
+      <text x="20" y="34" font-family="sans-serif" font-weight="700" font-size="16" fill="#fef08a">DEMO · RIVELAZIONE 3/3</text>
+    </svg>

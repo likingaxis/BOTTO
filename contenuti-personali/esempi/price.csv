@@ -1,0 +1,3 @@
+titolo,prezzo_euro,fonte,foto
+# ESEMPIO — NON viene caricato in partita. Metti la foto in ../media/ e copia in ../price.csv
+"Lampada da tavolo vintage anni 80 con base in ottone",45.00,"Annuncio locale verificato",esempio-lampada.jpg

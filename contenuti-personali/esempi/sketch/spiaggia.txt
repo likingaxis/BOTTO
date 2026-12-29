@@ -1,0 +1,5 @@
+# ESEMPIO — NON viene caricato in partita. Copia in ../sketch/spiaggia.txt (pronto per T08-C)
+ombrellone
+paletta
+secchiello
+sdraio

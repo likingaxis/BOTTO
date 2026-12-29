@@ -1,0 +1,337 @@
+/* A short cue on the draw clock. No transition overlays an answer window. */
+[data-show='draw'] .tv-game-stage {
+  position: relative;
+  perspective: 105cqw;
+  gap: 2.6cqw;
+}
+.wheel-case {
+  position: relative;
+  isolation: isolate;
+}
+.wheel-case .roulette {
+  position: relative;
+  z-index: 1;
+  border-radius: 4.2cqw;
+  background: radial-gradient(ellipse at 50% 42%, white 32%, #e0f6ff 78%, #a7dafa);
+  box-shadow:
+    inset 0 0.45cqw 0.8cqw #173e7530,
+    0 0.24cqw #99dbea,
+    0 0.7cqw #139bc5,
+    0 1.65cqw 2cqw #00537c50;
+}
+.wheel-case:before,
+.wheel-case:after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  width: 3.1cqw;
+  height: 4.6cqw;
+  top: calc(50% - 2.3cqw);
+  filter: drop-shadow(0 0.2cqw 0.1cqw #96390e55);
+  background: center/100% no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 48'%3E%3Cpath d='M4 8 Q4 2 10 5 L30 21 Q33 24 30 27 L10 43 Q4 46 4 40Z' fill='%23ffac0d' stroke='white' stroke-width='3'/%3E%3Cpath d='M9 10L23 21L9 16Z' fill='%23fff8b2'/%3E%3C/svg%3E");
+}
+.wheel-case:before {
+  left: -1.6cqw;
+}
+.wheel-case:after {
+  right: -1.6cqw;
+  scale: -1 1;
+}
+.draw-presenter {
+  width: 26cqw;
+  aspect-ratio: 1;
+  position: absolute;
+  left: 5cqw;
+  bottom: 2.2cqw;
+  pointer-events: none;
+}
+.draw-presenter > div {
+  width: 100%;
+  height: 100%;
+  background: url(/assets/icons/party/host.webp) 100% 100%/800% 600% no-repeat;
+}
+.spark-ring {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+.spark-ring i {
+  position: absolute;
+  left: calc(50% - 1.6cqw);
+  top: calc(50% - 1.6cqw);
+  width: 3.2cqw;
+  height: 3.2cqw;
+  background: center/contain no-repeat url(/assets/icons/party/star.webp);
+  opacity: 0;
+}
+[data-show='draw'] .picked {
+  position: relative;
+  z-index: 3;
+  max-width: 48cqw;
+  text-align: center;
+}
+[data-show='draw'] .tv-game-stage:not(.cue-draw) :is(.picked, .roulette > div) {
+  animation: none;
+}
+[data-show='scores'] .chart:has(.leap) {
+  position: static;
+}
+.tv-ui-layer .leap {
+  position: absolute;
+  bottom: -4cqw;
+  height: 4cqw;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.88cqw;
+  padding: 0 0 0 5.2cqw;
+  color: white;
+  z-index: 4;
+  font-size: 1.55cqw;
+  font-weight: 700;
+}
+.leap b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 33cqw;
+}
+.leap span {
+  color: #fff3a5;
+}
+.leap .avatar-badge,
+.leap img {
+  border-radius: 50%;
+}
+[data-show='scores']:has(.leap) .tv-footer .tv-subtitle {
+  visibility: hidden;
+}
+[data-reaction='climb'].entry {
+  background: linear-gradient(90deg, #c1fff1, #fff 70%);
+  box-shadow: 0 0.14cqw #02aa9a;
+}
+@keyframes show-frames-x {
+  from {
+    background-position-x: 0%;
+  }
+  to {
+    background-position-x: 114.285714%;
+  }
+}
+@keyframes show-frames-y {
+  from {
+    background-position-y: 0%;
+  }
+  to {
+    background-position-y: 120%;
+  }
+}
+@keyframes on-deck {
+  0% {
+    transform: translateX(-1.3cqw) scale(0.91);
+    opacity: 0;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes reveal-wheel {
+  0% {
+    transform: translateZ(-37cqw) rotateY(-27deg);
+    opacity: 0;
+  }
+  13% {
+    opacity: 1;
+    transform: translateZ(1cqw) rotateY(5deg);
+  }
+  22%,
+  57% {
+    transform: none;
+  }
+  64% {
+    transform: translateZ(6cqw);
+  }
+  74%,
+  92% {
+    transform: none;
+  }
+  100% {
+    transform: translateZ(6cqw);
+  }
+}
+@keyframes starlight {
+  0% {
+    transform: rotate(var(--turn)) translateY(-9cqw) scale(0.25);
+    opacity: 0;
+  }
+  33% {
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(var(--turn)) translateY(calc(-1 * var(--reach))) rotate(90deg) scale(0.44);
+    opacity: 0;
+  }
+}
+@keyframes discover {
+  from {
+    transform: translateY(0.45cqw) scale(0.97);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes jump-for-joy {
+  0%,
+  92%,
+  100% {
+    transform: none;
+  }
+  16% {
+    transform: translateY(0.1cqw) rotate(-5deg);
+  }
+  46% {
+    transform: translateY(-0.74cqw) rotate(9deg);
+  }
+  75% {
+    transform: translateY(0.08cqw) rotate(-5deg);
+  }
+}
+@keyframes wink-once {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.07);
+  }
+}
+@keyframes smile-once {
+  0%,
+  100% {
+    transform: none;
+  }
+  40% {
+    transform: scale(1.3, 1.34);
+  }
+}
+@keyframes rank-accent {
+  from {
+    transform: translateY(0.55cqw);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes podium-crown {
+  0% {
+    translate: 0 -1.05cqw;
+    opacity: 0;
+  }
+  64% {
+    translate: 0 0.15cqw;
+    opacity: 1;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+@keyframes pop-tile {
+  0% {
+    transform: translateY(0.6cqw);
+    opacity: 0.2;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion='normal'] .cue-draw .draw-presenter {
+    animation: on-deck 0.29s ease-out both;
+  }
+  /* Eight discrete frames across each of six rows. Keep frame 47 at rest. */
+  [data-motion='normal'] .cue-draw .draw-presenter > div {
+    animation:
+      show-frames-x calc(2s / 6) steps(8, end) 6,
+      show-frames-y 2s steps(6, end) 1;
+  }
+  [data-motion='normal'] .cue-draw .wheel-case {
+    animation: reveal-wheel 2.5s cubic-bezier(0.17, 0.8, 0.39, 1) both;
+  }
+  [data-motion='normal'] .cue-draw .spark-ring i {
+    animation: starlight 0.66s 1.38s ease-out both;
+  }
+  [data-motion='normal'] .from-draw {
+    animation: discover 0.25s ease-out both;
+  }
+  [data-motion='normal'] .chart:not(.still-chart) [data-reaction='climb'] :is(.avatar-badge, .avatar-photo),
+  [data-motion='normal']
+    .chart:not(.still-chart)
+    .rostrum
+    [data-reaction='champion']
+    :is(.avatar-badge, .avatar-photo),
+  [data-motion='normal'] .tv-band-col.winner .team > *,
+  [data-motion='normal'] .tv-award-card .team > * {
+    animation: jump-for-joy 0.65s 0.48s ease both;
+  }
+  [data-motion='normal'] .chart:not(.still-chart) .rostrum [data-place='1'] .portrait:before {
+    animation: podium-crown 0.4s 0.36s ease-out both;
+  }
+  [data-motion='normal'] .chart:not(.still-chart) .leap {
+    animation: rank-accent 0.28s 0.28s ease both;
+  }
+  [data-motion='normal']
+    :is(
+      .chart:not(.still-chart) [data-reaction='climb'],
+      .chart:not(.still-chart) .rostrum [data-reaction='champion'],
+      .tv-award-card,
+      .tv-band-col.winner,
+      .arrived
+    )
+    .eyes {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: wink-once 0.17s 0.55s linear;
+  }
+  [data-motion='normal']
+    :is(
+      .chart:not(.still-chart) [data-reaction='climb'],
+      .chart:not(.still-chart) .rostrum [data-reaction='champion'],
+      .tv-award-card,
+      .tv-band-col.winner
+    )
+    .mouth {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: smile-once 0.56s 0.62s ease-out;
+  }
+  [data-motion='normal'] .tv-band-col.winner .team > *:nth-child(2n) {
+    animation-delay: 0.63s;
+  }
+  [data-motion='normal'] .tv-band-col.winner .team > *:nth-child(3n) {
+    animation-delay: 0.75s;
+  }
+  [data-motion='normal'] .tv-award-card:nth-child(2) {
+    animation-delay: 0.1s;
+    animation-fill-mode: both;
+  }
+  [data-motion='normal'] .tv-award-card:nth-child(3) {
+    animation-delay: 0.2s;
+    animation-fill-mode: both;
+  }
+  [data-motion='normal'] .tv-award-card:nth-child(4) {
+    animation-delay: 0.3s;
+    animation-fill-mode: both;
+  }
+  [data-motion='normal'] [data-phase='reveal'] .flock > div {
+    animation: pop-tile 0.22s ease-out both;
+  }
+  [data-motion='normal'] [data-phase='reveal'] .flock > div:nth-child(n + 4) {
+    animation-delay: 0.08s;
+  }
+}

@@ -1,0 +1,250 @@
+{
+  "packId": "t08-roll-prompts",
+  "version": "1.0.0",
+  "game": "roll",
+  "audience": "Ragazzi italiani 20-25 anni, gruppi misti",
+  "demo": [
+    {
+      "id": "roll-demo-01",
+      "prompt": "Una foto dimostrativa di una colazione esagerata",
+      "category": "Demo",
+      "isDemo": true
+    },
+    {
+      "id": "roll-demo-02",
+      "prompt": "Lo scatto di prova di un tramonto dalla finestra",
+      "category": "Demo",
+      "isDemo": true
+    }
+  ],
+  "items": [
+    {
+      "id": "roll-01",
+      "prompt": "L'ultima foto di cibo che ti fa ancora salire l'acquolina",
+      "category": "Cibo",
+      "isDemo": false
+    },
+    {
+      "id": "roll-02",
+      "prompt": "Un piatto cucinato da te che sembrava ottimo… nella tua testa",
+      "category": "Cibo",
+      "isDemo": false
+    },
+    {
+      "id": "roll-03",
+      "prompt": "Lo screenshot più assurdo che non hai ancora cancellato",
+      "category": "Screenshot",
+      "isDemo": false
+    },
+    {
+      "id": "roll-04",
+      "prompt": "Una foto mossa talmente male da sembrare arte moderna",
+      "category": "Fail",
+      "isDemo": false
+    },
+    {
+      "id": "roll-05",
+      "prompt": "L'animale più fotogenico (o buffo) che hai in galleria",
+      "category": "Animali",
+      "isDemo": false
+    },
+    {
+      "id": "roll-06",
+      "prompt": "Un posto visitato che dal vivo ti ha tolto il fiato",
+      "category": "Viaggi",
+      "isDemo": false
+    },
+    {
+      "id": "roll-07",
+      "prompt": "La foto più vecchia che riesci a trovare senza scorrere un'ora",
+      "category": "Ricordi",
+      "isDemo": false
+    },
+    {
+      "id": "roll-08",
+      "prompt": "Un tramonto o un cielo che ti ha fatto fermare per forza",
+      "category": "Paesaggi",
+      "isDemo": false
+    },
+    {
+      "id": "roll-09",
+      "prompt": "Un cartello, insegna o scritta involontariamente esilarante",
+      "category": "Assurdità",
+      "isDemo": false
+    },
+    {
+      "id": "roll-10",
+      "prompt": "Il caffè, spritz o bibita più estetico che hai fotografato",
+      "category": "Cibo",
+      "isDemo": false
+    },
+    {
+      "id": "roll-11",
+      "prompt": "La tua scrivania o postazione nel momento del caos massimo",
+      "category": "Vita quotidiana",
+      "isDemo": false
+    },
+    {
+      "id": "roll-12",
+      "prompt": "Un acquisto impulsivo di cui non ti penti (o forse sì)",
+      "category": "Oggetti",
+      "isDemo": false
+    },
+    {
+      "id": "roll-13",
+      "prompt": "Una foto scattata per sbaglio in tasca o guardando il soffitto",
+      "category": "Fail",
+      "isDemo": false
+    },
+    {
+      "id": "roll-14",
+      "prompt": "Un animale fotografato in posa sospettosamente umana",
+      "category": "Animali",
+      "isDemo": false
+    },
+    {
+      "id": "roll-15",
+      "prompt": "Il dolce più illegale che hai mai avuto davanti agli occhi",
+      "category": "Cibo",
+      "isDemo": false
+    },
+    {
+      "id": "roll-16",
+      "prompt": "Una foto dal concerto, festival o serata che ti rimette subito allegria",
+      "category": "Musica & Feste",
+      "isDemo": false
+    },
+    {
+      "id": "roll-17",
+      "prompt": "Un oggetto misterioso fotografato «perché non si sa mai»",
+      "category": "Oggetti",
+      "isDemo": false
+    },
+    {
+      "id": "roll-18",
+      "prompt": "La foto di un'alba o di una notte fonda memorabile",
+      "category": "Paesaggi",
+      "isDemo": false
+    },
+    {
+      "id": "roll-19",
+      "prompt": "Un momento di puro relax (spiaggia, divano, montagna o letto)",
+      "category": "Viaggi",
+      "isDemo": false
+    },
+    {
+      "id": "roll-20",
+      "prompt": "Una pizza che merita un applauso (o una denuncia)",
+      "category": "Cibo",
+      "isDemo": false
+    },
+    {
+      "id": "roll-21",
+      "prompt": "Uno scatto di quando avevi chiaramente dormito troppo poco",
+      "category": "Vita quotidiana",
+      "isDemo": false
+    },
+    {
+      "id": "roll-22",
+      "prompt": "La vista dal finestrino più bella che hai catturato",
+      "category": "Viaggi",
+      "isDemo": false
+    },
+    {
+      "id": "roll-23",
+      "prompt": "Una foto di un cielo drammatico (temporale, nuvole strane o neve)",
+      "category": "Paesaggi",
+      "isDemo": false
+    },
+    {
+      "id": "roll-24",
+      "prompt": "Un meme salvato che riassume perfettamente la tua settimana",
+      "category": "Screenshot",
+      "isDemo": false
+    },
+    {
+      "id": "roll-25",
+      "prompt": "La foto di un oggetto enorme o piccolissimo fuori scala",
+      "category": "Assurdità",
+      "isDemo": false
+    },
+    {
+      "id": "roll-26",
+      "prompt": "Un dettaglio assurdo trovato in un supermercato o negozio",
+      "category": "Assurdità",
+      "isDemo": false
+    },
+    {
+      "id": "roll-27",
+      "prompt": "Il tuo sfondo perfetto che potresti mettere sul telefono",
+      "category": "Paesaggi",
+      "isDemo": false
+    },
+    {
+      "id": "roll-28",
+      "prompt": "Una foto che ti fa pensare subito «ma come ci sono finito lì?»",
+      "category": "Ricordi",
+      "isDemo": false
+    },
+    {
+      "id": "roll-29",
+      "prompt": "Un mezzo di trasporto strano o un viaggio epico (treno, traghetto, bici)",
+      "category": "Viaggi",
+      "isDemo": false
+    },
+    {
+      "id": "roll-30",
+      "prompt": "La colazione più bella che hai mai fatto fuori casa",
+      "category": "Cibo",
+      "isDemo": false
+    },
+    {
+      "id": "roll-31",
+      "prompt": "Una foto scattata per ricordarti qualcosa… che hai comunque dimenticato",
+      "category": "Vita quotidiana",
+      "isDemo": false
+    },
+    {
+      "id": "roll-32",
+      "prompt": "Un tramonto o una vista estiva che ti fa rimpiangere agosto",
+      "category": "Ricordi",
+      "isDemo": false
+    },
+    {
+      "id": "roll-33",
+      "prompt": "La prova fotografica di una pessima scelta meteo (pioggia, vento o caldo)",
+      "category": "Fail",
+      "isDemo": false
+    },
+    {
+      "id": "roll-34",
+      "prompt": "Una foto di un neon, vetrina o luce notturna estetica",
+      "category": "Paesaggi",
+      "isDemo": false
+    },
+    {
+      "id": "roll-35",
+      "prompt": "Il momento più «main character» che hai in galleria",
+      "category": "Ricordi",
+      "isDemo": false
+    },
+    {
+      "id": "roll-36",
+      "prompt": "Un peluche, gadget o statuetta che ha decisamente una sua personalità",
+      "category": "Oggetti",
+      "isDemo": false
+    },
+    {
+      "id": "roll-37",
+      "prompt": "Una foto di quando hai trovato una cosa assurda in strada",
+      "category": "Assurdità",
+      "isDemo": false
+    },
+    {
+      "id": "roll-38",
+      "prompt": "L'ultima foto scattata prima di arrivare a questa festa",
+      "category": "Vita quotidiana",
+      "isDemo": false
+    }
+  ]
+}

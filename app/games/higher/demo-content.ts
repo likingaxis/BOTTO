@@ -1,0 +1,51 @@
+import type { HigherQuestionPrivate } from './server.js'
+
+export function loadDemoHigherQuestions(): HigherQuestionPrivate[] {
+  return [
+    {
+      id: 'higher-demo-01',
+      version: 1,
+      language: 'it',
+      reviewStatus: 'demo',
+      isDemo: true,
+      termA: 'Panettone',
+      valueA: 78,
+      termB: 'Pandoro',
+      valueB: 64,
+      metricLabel: 'Indice relativo ricerche (Demo)',
+      periodLabel: 'Italia · Dicembre (esempio dimostrativo)',
+      sourceLabel: 'Contenuto dimostrativo locale',
+      verificationDate: '2026-12-28',
+    },
+    {
+      id: 'higher-demo-02',
+      version: 1,
+      language: 'it',
+      reviewStatus: 'demo',
+      isDemo: true,
+      termA: 'Ricetta lenticchie di Capodanno',
+      valueA: 42,
+      termB: 'Cotechino con purè',
+      valueB: 61,
+      metricLabel: 'Indice relativo ricerche (Demo)',
+      periodLabel: 'Italia · Dicembre (esempio dimostrativo)',
+      sourceLabel: 'Contenuto dimostrativo locale',
+      verificationDate: '2026-12-28',
+    },
+    {
+      id: 'higher-demo-03',
+      version: 1,
+      language: 'it',
+      reviewStatus: 'demo',
+      isDemo: true,
+      termA: 'Come fare la pizza in casa',
+      valueA: 85,
+      termB: 'Macchina del tempo fai da te',
+      valueB: 0,
+      metricLabel: 'Indice relativo ricerche (Demo)',
+      periodLabel: 'Italia · Anno (esempio dimostrativo)',
+      sourceLabel: 'Contenuto dimostrativo locale',
+      verificationDate: '2026-12-28',
+    },
+  ]
+}

@@ -1,0 +1,3 @@
+# ESEMPIO — NON viene caricato in partita. Copia le righe in ../herd-gregge.txt
+Un gusto di gelato che trovi sempre in gelateria | fior di latte=fiordilatte; stracciatela=stracciatella
+Una cosa che dimentichi sempre prima di partire

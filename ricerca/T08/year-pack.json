@@ -1,0 +1,356 @@
+{
+  "packId": "t08-year-pack",
+  "version": "1.0.0",
+  "game": "year",
+  "audience": "Ragazzi italiani 20-25 anni, gruppi misti",
+  "yearRange": {
+    "min": 1995,
+    "max": 2024
+  },
+  "demo": [
+    {
+      "id": "year-demo-01",
+      "event": "Prima trasmissione ufficiale dello sbarco lunare fittizio di Fantaville in TV",
+      "year": 2005,
+      "category": "Demo",
+      "sourceLabel": "Evento dimostrativo BOTTO!",
+      "verificationNote": "Voce inventata riservata al tutorial (non appartiene al mazzo giocabile).",
+      "isDemo": true
+    },
+    {
+      "id": "year-demo-02",
+      "event": "Lancio della prima app immaginaria di cucina spaziale \"PastaNova\"",
+      "year": 2018,
+      "category": "Demo",
+      "sourceLabel": "Evento dimostrativo BOTTO!",
+      "verificationNote": "Voce inventata riservata alla preview del tutorial.",
+      "isDemo": true
+    }
+  ],
+  "items": [
+    {
+      "id": "year-01",
+      "event": "Uscita del primo film d'animazione Toy Story nei cinema statunitensi",
+      "year": 1995,
+      "category": "Cinema & Animazione",
+      "sourceLabel": "Wikipedia / Pixar",
+      "verificationNote": "Prima uscita cinematografica USA: 22 novembre 1995.",
+      "isDemo": false
+    },
+    {
+      "id": "year-02",
+      "event": "Lancio di PlayStation 2 in Giappone",
+      "year": 2000,
+      "category": "Gaming & Console",
+      "sourceLabel": "Wikipedia / Sony Interactive Entertainment",
+      "verificationNote": "Uscita in Giappone: 4 marzo 2000 (Europa: 24 novembre 2000).",
+      "isDemo": false
+    },
+    {
+      "id": "year-03",
+      "event": "Prima uscita di Shrek nei cinema statunitensi",
+      "year": 2001,
+      "category": "Cinema & Animazione",
+      "sourceLabel": "Wikipedia / DreamWorks",
+      "verificationNote": "Prima uscita cinematografica USA: 18 maggio 2001.",
+      "isDemo": false
+    },
+    {
+      "id": "year-04",
+      "event": "Uscita di Harry Potter e la pietra filosofale nei cinema italiani",
+      "year": 2001,
+      "category": "Cinema & Animazione",
+      "sourceLabel": "Wikipedia / Warner Bros. Italia",
+      "verificationNote": "Prima uscita italiana: 6 dicembre 2001 (USA: 16 novembre 2001).",
+      "isDemo": false
+    },
+    {
+      "id": "year-05",
+      "event": "Entrata in circolazione di banconote e monete dell'euro in Italia",
+      "year": 2002,
+      "category": "Storia Pop & Società",
+      "sourceLabel": "Banca Centrale Europea",
+      "verificationNote": "Cash changeover in euro nei primi 12 Paesi UE: 1° gennaio 2002.",
+      "isDemo": false
+    },
+    {
+      "id": "year-06",
+      "event": "Lancio di Facebook da parte di Mark Zuckerberg a Harvard (col nome TheFacebook)",
+      "year": 2004,
+      "category": "Tech & Internet",
+      "sourceLabel": "Wikipedia / Meta",
+      "verificationNote": "Apertura agli studenti di Harvard: 4 febbraio 2004.",
+      "isDemo": false
+    },
+    {
+      "id": "year-07",
+      "event": "Pubblicazione del primo video su YouTube (\"Me at the zoo\")",
+      "year": 2005,
+      "category": "Tech & Internet",
+      "sourceLabel": "YouTube / Wikipedia",
+      "verificationNote": "Caricato da Jawed Karim il 23 aprile 2005.",
+      "isDemo": false
+    },
+    {
+      "id": "year-08",
+      "event": "Lancio di Nintendo Wii in Nord America",
+      "year": 2006,
+      "category": "Gaming & Console",
+      "sourceLabel": "Nintendo / Wikipedia",
+      "verificationNote": "Uscita NA: 19 novembre 2006 (Europa: 8 dicembre 2006).",
+      "isDemo": false
+    },
+    {
+      "id": "year-09",
+      "event": "Vittoria dell'Italia ai Mondiali di calcio di Germania",
+      "year": 2006,
+      "category": "Sport",
+      "sourceLabel": "FIFA",
+      "verificationNote": "Finale Italia–Francia a Berlino: 9 luglio 2006.",
+      "isDemo": false
+    },
+    {
+      "id": "year-10",
+      "event": "Presentazione e uscita del primo iPhone negli Stati Uniti",
+      "year": 2007,
+      "category": "Tech & Internet",
+      "sourceLabel": "Apple / Wikipedia",
+      "verificationNote": "Presentato il 9 gennaio 2007, in vendita USA il 29 giugno 2007.",
+      "isDemo": false
+    },
+    {
+      "id": "year-11",
+      "event": "Lancio dell'app WhatsApp sull'App Store",
+      "year": 2009,
+      "category": "Tech & Internet",
+      "sourceLabel": "Wikipedia / WhatsApp",
+      "verificationNote": "Prima versione pubblicata nel gennaio 2009.",
+      "isDemo": false
+    },
+    {
+      "id": "year-12",
+      "event": "Prima versione pubblica di Minecraft (Cave Game / Classic)",
+      "year": 2009,
+      "category": "Gaming & Console",
+      "sourceLabel": "Mojang / Wikipedia",
+      "verificationNote": "Prima build pubblica rilasciata da Notch: 17 maggio 2009.",
+      "isDemo": false
+    },
+    {
+      "id": "year-13",
+      "event": "Uscita di Avatar di James Cameron nei cinema statunitensi",
+      "year": 2009,
+      "category": "Cinema & Animazione",
+      "sourceLabel": "Wikipedia / 20th Century Fox",
+      "verificationNote": "Uscita USA: 18 dicembre 2009 (Italia: 15 gennaio 2010).",
+      "isDemo": false
+    },
+    {
+      "id": "year-14",
+      "event": "Lancio di Instagram su iOS",
+      "year": 2010,
+      "category": "Tech & Internet",
+      "sourceLabel": "Wikipedia / Instagram",
+      "verificationNote": "Lancio sull'App Store: 6 ottobre 2010.",
+      "isDemo": false
+    },
+    {
+      "id": "year-15",
+      "event": "Uscita di The Elder Scrolls V: Skyrim in tutto il mondo",
+      "year": 2011,
+      "category": "Gaming & Console",
+      "sourceLabel": "Bethesda / Wikipedia",
+      "verificationNote": "Data iconica 11-11-11: 11 novembre 2011.",
+      "isDemo": false
+    },
+    {
+      "id": "year-16",
+      "event": "Lancio del videoclip \"Gangnam Style\" di Psy su YouTube",
+      "year": 2012,
+      "category": "Musica & Meme",
+      "sourceLabel": "YouTube / Wikipedia",
+      "verificationNote": "Pubblicato il 15 luglio 2012; primo video a raggiungere 1 miliardo di visualizzazioni.",
+      "isDemo": false
+    },
+    {
+      "id": "year-17",
+      "event": "Prima uscita di Frozen – Il regno di ghiaccio nei cinema statunitensi",
+      "year": 2013,
+      "category": "Cinema & Animazione",
+      "sourceLabel": "Disney / Wikipedia",
+      "verificationNote": "Uscita USA: 27 novembre 2013 (Italia: 19 dicembre 2013).",
+      "isDemo": false
+    },
+    {
+      "id": "year-18",
+      "event": "Uscita di Grand Theft Auto V (PS3 e Xbox 360)",
+      "year": 2013,
+      "category": "Gaming & Console",
+      "sourceLabel": "Rockstar Games / Wikipedia",
+      "verificationNote": "Uscita mondiale originale: 17 settembre 2013.",
+      "isDemo": false
+    },
+    {
+      "id": "year-19",
+      "event": "Prima messa in onda in Giappone dell'anime L'attacco dei giganti (Attack on Titan)",
+      "year": 2013,
+      "category": "Anime & Serie TV",
+      "sourceLabel": "Wikipedia / MBS",
+      "verificationNote": "Primo episodio trasmesso in Giappone: 7 aprile 2013.",
+      "isDemo": false
+    },
+    {
+      "id": "year-20",
+      "event": "Lancio di PlayStation 4 in Europa",
+      "year": 2013,
+      "category": "Gaming & Console",
+      "sourceLabel": "Sony / Wikipedia",
+      "verificationNote": "Uscita europea: 29 novembre 2013 (Nord America: 15 novembre 2013).",
+      "isDemo": false
+    },
+    {
+      "id": "year-21",
+      "event": "Uscita di Interstellar di Christopher Nolan nei cinema italiani",
+      "year": 2014,
+      "category": "Cinema & Animazione",
+      "sourceLabel": "Warner Bros. / Wikipedia",
+      "verificationNote": "Prima uscita italiana: 6 novembre 2014 (USA: 5/7 novembre 2014).",
+      "isDemo": false
+    },
+    {
+      "id": "year-22",
+      "event": "Esplosione virale del meme \"The Dress\" (blu e nero o bianco e oro)",
+      "year": 2015,
+      "category": "Musica & Meme",
+      "sourceLabel": "Wikipedia / Tumblr",
+      "verificationNote": "Postato su Tumblr il 26 febbraio 2015.",
+      "isDemo": false
+    },
+    {
+      "id": "year-23",
+      "event": "Arrivo ufficiale di Netflix in Italia",
+      "year": 2015,
+      "category": "Anime & Serie TV",
+      "sourceLabel": "Netflix / Wikipedia",
+      "verificationNote": "Lancio del servizio streaming in Italia: 22 ottobre 2015.",
+      "isDemo": false
+    },
+    {
+      "id": "year-24",
+      "event": "Lancio di Pokémon GO in Italia",
+      "year": 2016,
+      "category": "Gaming & Console",
+      "sourceLabel": "Niantic / Wikipedia",
+      "verificationNote": "Uscita ufficiale in Italia: 15 luglio 2016.",
+      "isDemo": false
+    },
+    {
+      "id": "year-25",
+      "event": "Debutto della prima stagione di Stranger Things su Netflix",
+      "year": 2016,
+      "category": "Anime & Serie TV",
+      "sourceLabel": "Netflix / Wikipedia",
+      "verificationNote": "Pubblicazione mondiale: 15 luglio 2016.",
+      "isDemo": false
+    },
+    {
+      "id": "year-26",
+      "event": "Uscita del singolo \"Despacito\" di Luis Fonsi e Daddy Yankee",
+      "year": 2017,
+      "category": "Musica & Meme",
+      "sourceLabel": "Wikipedia / Universal Music",
+      "verificationNote": "Pubblicato il 12 gennaio 2017.",
+      "isDemo": false
+    },
+    {
+      "id": "year-27",
+      "event": "Lancio mondiale di Nintendo Switch",
+      "year": 2017,
+      "category": "Gaming & Console",
+      "sourceLabel": "Nintendo / Wikipedia",
+      "verificationNote": "Uscita mondiale: 3 marzo 2017.",
+      "isDemo": false
+    },
+    {
+      "id": "year-28",
+      "event": "Rilascio della modalità Battle Royale di Fortnite",
+      "year": 2017,
+      "category": "Gaming & Console",
+      "sourceLabel": "Epic Games / Wikipedia",
+      "verificationNote": "Fortnite Battle Royale rilasciato gratuitamente il 26 settembre 2017.",
+      "isDemo": false
+    },
+    {
+      "id": "year-29",
+      "event": "Uscita di Avengers: Endgame nei cinema italiani",
+      "year": 2019,
+      "category": "Cinema & Animazione",
+      "sourceLabel": "Marvel Studios / Wikipedia",
+      "verificationNote": "Uscita italiana: 24 aprile 2019 (USA: 26 aprile 2019).",
+      "isDemo": false
+    },
+    {
+      "id": "year-30",
+      "event": "Uscita di Animal Crossing: New Horizons su Nintendo Switch",
+      "year": 2020,
+      "category": "Gaming & Console",
+      "sourceLabel": "Nintendo / Wikipedia",
+      "verificationNote": "Uscita mondiale: 20 marzo 2020 (pieno lockdown!).",
+      "isDemo": false
+    },
+    {
+      "id": "year-31",
+      "event": "Vittoria dell'Italia agli Europei di calcio (Euro 2020) a Wembley",
+      "year": 2021,
+      "category": "Sport",
+      "sourceLabel": "UEFA",
+      "verificationNote": "Torneo disputato nell'estate 2021; finale vinta l'11 luglio 2021.",
+      "isDemo": false
+    },
+    {
+      "id": "year-32",
+      "event": "Vittoria dei Måneskin all'Eurovision Song Contest di Rotterdam",
+      "year": 2021,
+      "category": "Musica & Meme",
+      "sourceLabel": "Eurovision / Wikipedia",
+      "verificationNote": "Finale vinta il 22 maggio 2021 con \"Zitti e buoni\".",
+      "isDemo": false
+    },
+    {
+      "id": "year-33",
+      "event": "Debutto della prima stagione di Squid Game su Netflix",
+      "year": 2021,
+      "category": "Anime & Serie TV",
+      "sourceLabel": "Netflix / Wikipedia",
+      "verificationNote": "Pubblicazione mondiale: 17 settembre 2021.",
+      "isDemo": false
+    },
+    {
+      "id": "year-34",
+      "event": "Lancio pubblico di ChatGPT da parte di OpenAI",
+      "year": 2022,
+      "category": "Tech & Internet",
+      "sourceLabel": "OpenAI / Wikipedia",
+      "verificationNote": "Rilascio pubblico gratuito: 30 novembre 2022.",
+      "isDemo": false
+    },
+    {
+      "id": "year-35",
+      "event": "Uscita simultanea di Barbie e Oppenheimer nei cinema statunitensi (\"Barbenheimer\")",
+      "year": 2023,
+      "category": "Cinema & Animazione",
+      "sourceLabel": "Wikipedia / Warner Bros. / Universal",
+      "verificationNote": "Uscita USA: 21 luglio 2023 (Oppenheimer uscì in Italia ad agosto 2023).",
+      "isDemo": false
+    },
+    {
+      "id": "year-36",
+      "event": "Prima vittoria in carriera di Jannik Sinner in uno Slam (Australian Open)",
+      "year": 2024,
+      "category": "Sport",
+      "sourceLabel": "ATP / Australian Open",
+      "verificationNote": "Finale vinta contro Daniil Medvedev il 28 gennaio 2024.",
+      "isDemo": false
+    }
+  ]
+}

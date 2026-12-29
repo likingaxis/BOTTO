@@ -1,0 +1,208 @@
+/* ==================== PHONE & ADMIN SURFACES ==================== */
+
+.surface-phone,
+.surface-admin {
+  min-height: 100svh;
+  background: radial-gradient(ellipse at 50% 0%, #ffffff 10%, #f6fbff 55%, #d6f3fd 100%);
+}
+
+.phone-wrap,
+.admin-wrap {
+  max-width: 460px;
+  margin: 0 auto;
+  min-height: 100svh;
+  padding: 18px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.phone-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.phone-card {
+  padding: 20px;
+  border-radius: 26px;
+  background: linear-gradient(#ffffff, #fbfdff 72%, #eaf5fa);
+  border: 1.5px solid #bfd8e6;
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 255, 255, 0.92),
+    0 5px 0 #c1d8e6,
+    0 12px 24px rgba(9, 70, 109, 0.09);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+
+.text-input {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  border: 1.5px solid #bfd8e6;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  background: #ffffff;
+  box-shadow: inset 0 2px 5px rgba(9, 70, 109, 0.06);
+}
+
+.text-input:focus {
+  outline: none;
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(32, 206, 239, 0.28);
+}
+
+.money-input-wrap {
+  display: flex;
+  align-items: center;
+  border: 2.5px solid var(--cyan);
+  border-radius: 18px;
+  background: #ffffff;
+  padding: 4px 16px;
+  box-shadow:
+    inset 0 2px 6px rgba(0, 163, 196, 0.08),
+    0 0 0 3px rgba(32, 206, 239, 0.14);
+}
+
+.money-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 32px;
+  font-weight: 900;
+  min-height: 58px;
+  width: 100%;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  background: transparent;
+}
+
+.money-currency {
+  font-size: 28px;
+  font-weight: 900;
+  color: #0082a3;
+}
+
+.selfie-slot {
+  padding: 14px 16px;
+  border-radius: 18px;
+  border: 1.5px dashed #00b3dc;
+  background: radial-gradient(ellipse at top, #e7fbff, #f6fcff);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.avatar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.avatar-btn {
+  min-height: 70px;
+  border-radius: 18px;
+  border: 1.5px solid #bfd8e6;
+  background: linear-gradient(#ffffff, #eef7fc);
+  box-shadow: inset 0 0 0 2px #ffffff, 0 3px 0 #c4dce9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--ink);
+  transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.avatar-btn.selected {
+  border-color: #00b3dc;
+  background: linear-gradient(#ffffff, #dcf8ff);
+  box-shadow: 0 0 0 2.5px #20ceef, 0 0 14px rgba(0, 189, 233, 0.28);
+}
+
+.avatar-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.status-banner {
+  padding: 12px 14px;
+  border-radius: 16px;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.status-ok {
+  background: #e1f8dc;
+  color: #1f5e15;
+  border: 1.5px solid var(--green);
+}
+
+.status-warn {
+  background: #fff3d6;
+  color: #824900;
+  border: 1.5px solid var(--orange);
+}
+
+.status-error {
+  background: #ffe6e2;
+  color: #9e2618;
+  border: 1.5px solid var(--coral);
+}
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(24, 56, 82, 0.42);
+  backdrop-filter: blur(2px);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.drawer-backdrop.hidden {
+  display: none;
+}
+
+.drawer-panel {
+  width: min(360px, 92vw);
+  height: 100%;
+  background: linear-gradient(#ffffff, #f3fafe);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+  border-left: 2px solid #bfd8e6;
+  box-shadow: -8px 0 30px rgba(24, 56, 82, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+

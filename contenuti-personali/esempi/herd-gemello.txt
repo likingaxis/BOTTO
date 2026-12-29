@@ -1,0 +1,3 @@
+# ESEMPIO — NON viene caricato in partita. Copia le righe in ../herd-gemello.txt
+Un personaggio di Super Mario | mario bros=mario; principessa peach=peach
+Una bevanda che ordini al bar dopo mezzanotte | gin tonic=gintonic; spritz aperol=spritz

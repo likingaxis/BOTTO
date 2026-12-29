@@ -1,0 +1,45 @@
+{
+  "name": "botto-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "BOTTO! party game multiplayer locale per Capodanno 2026",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "concurrently -n server,web -c cyan,yellow \"tsx watch server/index.ts\" \"vite\"",
+    "dev:server": "tsx watch server/index.ts",
+    "dev:web": "vite",
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "vite build && tsc -p tsconfig.server.json",
+    "simulate": "tsx tools/simulate.ts",
+    "check:songs": "node tools/check-songs.mjs",
+    "sanitize:songs": "node tools/sanitize-songs.mjs",
+    "audit:content": "node tools/audit-content.mjs",
+    "check:custom": "node tools/check-custom-content.mjs",
+    "package:win": "node tools/build-portable.mjs",
+    "check:all": "npm run check && npm run audit:content && npm run check:songs && npm run build && npm test",
+    "party": "node dist/server/server/index.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1",
+    "three": "^0.174.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.1",
+    "@types/node": "^24.0.0",
+    "@types/qrcode": "^1.5.5",
+    "@types/three": "^0.174.0",
+    "concurrently": "^9.1.2",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.2",
+    "vitest": "^3.0.9"
+  }
+}

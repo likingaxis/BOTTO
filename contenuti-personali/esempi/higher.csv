@@ -1,0 +1,3 @@
+voce_a,valore_a,voce_b,valore_b,metrica,periodo,fonte,foto_a,foto_b
+# ESEMPIO — NON viene caricato in partita. Copia in ../higher.csv (foto_a e foto_b sono facoltative)
+"Monte Bianco",4808,"Monte Etna",3357,"Altezza in metri","Dato geografico verificato","Enciclopedia Treccani",,

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-label="Disegno dimostrativo verticale di un vaso in ceramica">
+  <defs>
+    <linearGradient id="vbg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f6fbff"/>
+      <stop offset="100%" stop-color="#dff3f8"/>
+    </linearGradient>
+    <linearGradient id="vase" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4fd6ec"/>
+      <stop offset="100%" stop-color="#007e9e"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#vbg)"/>
+  <rect y="620" width="600" height="180" fill="#d9e7f2"/>
+  <ellipse cx="300" cy="656" rx="135" ry="26" fill="#16314d" opacity="0.18"/>
+  <!-- Tall vase -->
+  <path d="M240 165 L360 165 L340 245 C425 320, 430 510, 365 642 L235 642 C170 510, 175 320, 260 245 Z" fill="url(#vase)" stroke="#16314d" stroke-width="7" stroke-linejoin="round"/>
+  <ellipse cx="300" cy="165" rx="60" ry="16" fill="#9ce9f5" stroke="#16314d" stroke-width="6"/>
+  <path d="M210 420 Q300 455 390 420" fill="none" stroke="#fff7d6" stroke-width="14" stroke-linecap="round"/>
+  <path d="M225 480 Q300 510 375 480" fill="none" stroke="#ffaa42" stroke-width="10" stroke-linecap="round"/>
+  <rect x="24" y="24" width="180" height="38" rx="19" fill="#16314d" opacity="0.86"/>
+  <text x="114" y="49" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#f6fbff">DEMO LOCALE</text>
+</svg>

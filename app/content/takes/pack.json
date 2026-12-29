@@ -1,0 +1,452 @@
+[
+  {
+    "id": "takes-r04-01",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "Il pandoro è meglio del panettone.",
+    "isGuestSubmitted": false,
+    "highlight": "pandoro"
+  },
+  {
+    "id": "takes-r04-02",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "I messaggi vocali sopra i 30 secondi andrebbero vietati.",
+    "isGuestSubmitted": false,
+    "highlight": "sopra i 30 secondi"
+  },
+  {
+    "id": "takes-r04-03",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "Arrivare con 15 minuti di ritardo è ancora puntuale.",
+    "isGuestSubmitted": false,
+    "highlight": "15 minuti di ritardo"
+  },
+  {
+    "id": "takes-r04-04",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "Chi risponde solo \"Ok\" al messaggio vuole litigare.",
+    "isGuestSubmitted": false,
+    "highlight": "solo \"Ok\""
+  },
+  {
+    "id": "takes-r04-05",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "Il cenone di Capodanno è sopravvalutato rispetto alla pizza tra amici.",
+    "isGuestSubmitted": false,
+    "highlight": "sopravvalutato"
+  },
+  {
+    "id": "takes-r04-06",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "Rivedere un film che conosci a memoria batte cercarne uno nuovo.",
+    "isGuestSubmitted": false,
+    "highlight": "conosci a memoria"
+  },
+  {
+    "id": "takes-r04-07",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "Togliere la doppia spunta blu migliora la qualità della vita.",
+    "isGuestSubmitted": false,
+    "highlight": "doppia spunta blu"
+  },
+  {
+    "id": "takes-r04-08",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "I viaggi organizzati al minuto rovinano la vacanza.",
+    "isGuestSubmitted": false,
+    "highlight": "organizzati al minuto"
+  },
+  {
+    "id": "takes-r04-09",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "La pizza con le patatine non è una vergogna da adulti.",
+    "isGuestSubmitted": false,
+    "highlight": "pizza con le patatine"
+  },
+  {
+    "id": "takes-r04-10",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "Mandare gli auguri nei gruppi WhatsApp è un atto di pigrizia.",
+    "isGuestSubmitted": false,
+    "highlight": "atto di pigrizia"
+  },
+  {
+    "id": "takes-r04-11",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "In treno o in aereo, guardare fuori dal finestrino batte qualsiasi serie TV.",
+    "isGuestSubmitted": false,
+    "highlight": "fuori dal finestrino"
+  },
+  {
+    "id": "takes-r04-12",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "Il conto alla rovescia in TV è meglio di quello fatto a occhio.",
+    "isGuestSubmitted": false,
+    "highlight": "fatto a occhio"
+  },
+  {
+    "id": "takes-r04-13",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "I film sopra le due ore e mezza dovrebbero avere l'intervallo obbligatorio.",
+    "isGuestSubmitted": false,
+    "highlight": "intervallo obbligatorio"
+  },
+  {
+    "id": "takes-r04-14",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "Ascoltare i vocali a 1.5x non è una mancanza di rispetto.",
+    "isGuestSubmitted": false,
+    "highlight": "vocali a 1.5x"
+  },
+  {
+    "id": "takes-r04-15",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "La colazione salata è superiore a quella dolce.",
+    "isGuestSubmitted": false,
+    "highlight": "colazione salata"
+  },
+  {
+    "id": "takes-r04-16",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "Nelle feste in casa, la cucina è sempre il posto migliore dove stare.",
+    "isGuestSubmitted": false,
+    "highlight": "la cucina"
+  },
+  {
+    "id": "takes-r04-17",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "I buoni propositi di gennaio portano sfortuna e vanno evitati.",
+    "isGuestSubmitted": false,
+    "highlight": "portano sfortuna"
+  },
+  {
+    "id": "takes-r04-18",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "Un viaggio di gruppo sopra le sei persone diventa un lavoro.",
+    "isGuestSubmitted": false,
+    "highlight": "diventa un lavoro"
+  },
+  {
+    "id": "takes-r04-19",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "Tenere la suoneria del telefono accesa in pubblico è fuori luogo.",
+    "isGuestSubmitted": false,
+    "highlight": "suoneria del telefono"
+  },
+  {
+    "id": "takes-r04-20",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "Al ristorante, dividere il conto alla romana è sempre la scelta più giusta.",
+    "isGuestSubmitted": false,
+    "highlight": "alla romana"
+  },
+  {
+    "id": "takes-r08-01",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "Chiedere \"cosa facciamo a Capodanno?\" prima di novembre dovrebbe essere illegale.",
+    "isGuestSubmitted": false,
+    "highlight": "prima di novembre"
+  },
+  {
+    "id": "takes-r08-02",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "Chi guarda il menu online prima di andare al ristorante è solo prudente, non ansioso.",
+    "isGuestSubmitted": false,
+    "highlight": "solo prudente"
+  },
+  {
+    "id": "takes-r08-03",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "Dormire con i calzini in inverno non è un crimine, è sopravvivenza.",
+    "isGuestSubmitted": false,
+    "highlight": "con i calzini"
+  },
+  {
+    "id": "takes-r08-04",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "In vacanza di gruppo, chi si sveglia prima delle nove deve stare zitto fino alle dieci.",
+    "isGuestSubmitted": false,
+    "highlight": "zitto fino alle dieci"
+  },
+  {
+    "id": "takes-r08-05",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "Mandare tre messaggi spezzati invece di uno lungo è molto più umano.",
+    "isGuestSubmitted": false,
+    "highlight": "tre messaggi spezzati"
+  },
+  {
+    "id": "takes-r08-06",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "Al primo appuntamento, dividere il conto è sempre meglio che farsi offrire tutto.",
+    "isGuestSubmitted": false,
+    "highlight": "dividere il conto"
+  },
+  {
+    "id": "takes-r08-07",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "Guardare i trailer di un film ti rovina sempre mezza esperienza.",
+    "isGuestSubmitted": false,
+    "highlight": "rovina sempre mezza"
+  },
+  {
+    "id": "takes-r08-08",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "Tenere il letto sfatto fino al pomeriggio non ha mai fatto male a nessuno.",
+    "isGuestSubmitted": false,
+    "highlight": "letto sfatto"
+  },
+  {
+    "id": "takes-r08-09",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "Le foto della cena al ristorante rovinano il momento solo se nessuno può mangiare finché non sono pronte.",
+    "isGuestSubmitted": false,
+    "highlight": "nessuno può mangiare"
+  },
+  {
+    "id": "takes-r08-10",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "In una casa condivisa, la lavastoviglie è un test di compatibilità più serio dell'oroscopo.",
+    "isGuestSubmitted": false,
+    "highlight": "la lavastoviglie"
+  },
+  {
+    "id": "takes-r08-11",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "Visualizzare un messaggio e rispondere mentalmente conta come aver già risposto a metà.",
+    "isGuestSubmitted": false,
+    "highlight": "rispondere mentalmente"
+  },
+  {
+    "id": "takes-r08-12",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "Il posto finestrino in aereo batte il corridoio solo sui voli brevi.",
+    "isGuestSubmitted": false,
+    "highlight": "posto finestrino"
+  },
+  {
+    "id": "takes-r08-13",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "I film doppiati in italiano restano comunque più comodi dei sottotitoli quando sei stanco.",
+    "isGuestSubmitted": false,
+    "highlight": "doppiati in italiano"
+  },
+  {
+    "id": "takes-r08-14",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "Le feste di compleanno a sorpresa sono belle solo nei film.",
+    "isGuestSubmitted": false,
+    "highlight": "solo nei film"
+  },
+  {
+    "id": "takes-r08-15",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "Mangiare la pizza fredda avanzata a colazione il giorno dopo è uno dei piaceri della vita.",
+    "isGuestSubmitted": false,
+    "highlight": "fredda avanzata a colazione"
+  },
+  {
+    "id": "takes-r08-16",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "Chi non lascia nemmeno un centesimo di mancia quando si è trovato benissimo è un po' taccagno.",
+    "isGuestSubmitted": false,
+    "highlight": "un po' taccagno"
+  },
+  {
+    "id": "takes-r08-17",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "Nei gruppi WhatsApp di amici, silenziare tutto a vita è un diritto fondamentale.",
+    "isGuestSubmitted": false,
+    "highlight": "silenziare tutto a vita"
+  },
+  {
+    "id": "takes-r08-18",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "Al mare, l'ombrellone in prima fila non vale mai quanto sembra alle otto del mattino.",
+    "isGuestSubmitted": false,
+    "highlight": "in prima fila"
+  },
+  {
+    "id": "takes-r08-19",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "Una serie TV cancellata senza finale è peggio di un finale brutto.",
+    "isGuestSubmitted": false,
+    "highlight": "cancellata senza finale"
+  },
+  {
+    "id": "takes-r08-20",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "Ricevere una chiamata senza un messaggio di preavviso \"posso chiamarti?\" oggi mette agitazione.",
+    "isGuestSubmitted": false,
+    "highlight": "senza un messaggio"
+  },
+  {
+    "id": "takes-r08-21",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "A Natale, ricevere soldi o un buono regalo è quasi sempre meglio di un regalo \"pensato\" male.",
+    "isGuestSubmitted": false,
+    "highlight": "soldi o un buono regalo"
+  },
+  {
+    "id": "takes-r08-22",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "Chi ordina sempre la stessa cosa nel proprio ristorante preferito ha capito tutto dalla vita.",
+    "isGuestSubmitted": false,
+    "highlight": "sempre la stessa cosa"
+  },
+  {
+    "id": "takes-r08-23",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "In casa d'altri, togliersi le scarpe all'ingresso dovrebbe essere la norma anche in Italia.",
+    "isGuestSubmitted": false,
+    "highlight": "togliersi le scarpe"
+  },
+  {
+    "id": "takes-r08-24",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "Quando un amico dice \"poi ti racconto tutto\", devi avere almeno mezz'ora libera e zero fretta.",
+    "isGuestSubmitted": false,
+    "highlight": "almeno mezz'ora libera"
+  },
+  {
+    "id": "takes-r08-25",
+    "version": 1,
+    "language": "it",
+    "reviewStatus": "verified",
+    "isDemo": false,
+    "statement": "Fare la doccia la sera prima di dormire batte di gran lunga la doccia appena svegli.",
+    "isGuestSubmitted": false,
+    "highlight": "la sera prima di dormire"
+  }
+]

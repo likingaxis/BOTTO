@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+      <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0f172a"/>
+        <stop offset="100%" stop-color="#1e3a8a"/>
+      </linearGradient>
+    </defs>
+      <rect width="640" height="360" fill="url(#sky)"/>
+      <circle cx="510" cy="74" r="34" fill="#fef08a" opacity="0.9"/>
+      <polygon points="310,120 640,40 640,170" fill="#fef08a" opacity="0.32"/>
+      <rect x="0" y="255" width="640" height="105" fill="#0369a1"/>
+      <path d="M260,260 L278,120 L322,120 L340,260 Z" fill="#f8fafc"/>
+      <rect x="272" y="160" width="56" height="22" fill="#ef4444"/>
+      <rect x="266" y="205" width="68" height="22" fill="#ef4444"/>
+      <text x="20" y="34" font-family="sans-serif" font-weight="700" font-size="16" fill="#e2e8f0" opacity="0.8">DEMO · INDIZIO 2/3</text>
+    </svg>

@@ -1,0 +1,25 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "outDir": "./dist/server",
+    "rootDir": ".",
+    "sourceMap": true
+  },
+  "include": [
+    "shared/**/*.ts",
+    "registry/**/*.ts",
+    "games/price/public.ts",
+    "games/price/types-helper.ts",
+    "games/price/server.ts",
+    "games/price/demo-content.ts",
+    "games/higher/**/*.ts",
+    "games/takes/**/*.ts",
+    "games/herd/**/*.ts",
+    "games/song/**/*.ts",
+    "games/hues/**/*.ts",
+    "games/intermezzo/**/*.ts",
+    "server/**/*.ts"
+  ],
+  "exclude": ["dist", "node_modules", "clients", "tests", "tools"]
+}

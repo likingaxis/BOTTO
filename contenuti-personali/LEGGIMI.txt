@@ -1,0 +1,46 @@
+BOTTO! · Contenuti personali (senza ricompilare)
+================================================
+
+Questa cartella sta FUORI dalla build di BOTTO! e viene conservata nei futuri
+aggiornamenti del portatile. Ogni voce valida che aggiungi qui si unisce
+automaticamente al catalogo base alla prossima partita (senza toccare le
+sessioni gia' salvate).
+
+REGOLE SEMPLICI
+---------------
+1. File di testo (.txt): 1 voce per riga. Le righe vuote o che iniziano con "#"
+   vengono ignorate.
+   - takes.txt          -> Hot Take (affermazioni da 6 a 150 caratteri)
+   - herd-gregge.txt    -> Mente alveare · Gregge
+   - herd-gemello.txt   -> Mente alveare · Gemello
+                           (opzionale: aggiungi sinonimi dopo "|" nel formato
+                            variante=canonico separati da ";")
+   - roll.txt           -> Sfida Rullino (pronto per l'espansione T08-B)
+   - sketch/<cat>.txt   -> Un tratto di troppo (es. sketch/spiaggia.txt, T08-C)
+
+2. Tabelle UTF-8 (.csv o .tsv, separatore virgola ",", punto e virgola ";" o TAB):
+   - price.csv          -> Il prezzo giusto
+                           Intestazioni: titolo,prezzo_euro,fonte,foto
+   - higher.csv         -> Alto o basso
+                           Intestazioni: voce_a,valore_a,voce_b,valore_b,metrica,periodo,fonte,foto_a,foto_b
+   - year.csv           -> Indovina l'anno (pronto per l'espansione T08-A)
+                           Intestazioni: evento,anno,categoria,fonte,foto
+
+3. Foto locali:
+   - Copia le tue immagini (.jpg, .png, .webp, .avif) SOLO dentro media/
+   - Nella colonna foto scrivi solo il nome del file (es. lampada.jpg).
+     Percorsi esterni o ".." vengono bloccati per sicurezza.
+
+4. Cartella esempi/:
+   - Contiene modelli pronti da copiare. NON viene mai mescolata alle domande
+     giocabili della serata.
+
+CONTROLLA CONTENUTI (prima della serata)
+----------------------------------------
+Apri un terminale in BOTTO\app ed esegui:
+  npm run check:custom
+
+Il comando controlla ogni file, segnala file + riga + errore preciso senza mai
+stampare prezzi o soluzioni, e mostra il conteggio reale delle voci valide.
+Se una singola riga e' sbagliata, viene scartata solo quella riga e tutto il
+resto del pacchetto continua a funzionare.

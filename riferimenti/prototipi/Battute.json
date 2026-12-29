@@ -1,0 +1,398 @@
+[
+  {
+    "id": "sorpasso",
+    "event": "Cambia il primo posto",
+    "title": "{a} supera {b}",
+    "result": "1º posto",
+    "jokes": [
+      {
+        "id": "sorpasso_1",
+        "setup": "{a}. Primo posto.",
+        "punch": "{b}. Grazie per averglielo tenuto caldo.",
+        "pause": 650
+      },
+      {
+        "id": "sorpasso_2",
+        "setup": "{b}. Guarda il lato positivo.",
+        "punch": "Adesso hai una visuale perfetta del culo di chi vince.",
+        "pause": 650
+      },
+      {
+        "id": "sorpasso_3",
+        "setup": "{a}. In testa.",
+        "punch": "Fai uno screenshot. Qui non si garantisce un cazzo.",
+        "pause": 650
+      },
+      {
+        "id": "sorpasso_4",
+        "setup": "{b}. Avevo già inciso il tuo nome sulla coppa.",
+        "punch": "Dov’è che tengo il bianchetto?",
+        "pause": 650
+      },
+      {
+        "id": "sorpasso_5",
+        "setup": "{a}. Complimenti.",
+        "punch": "Hai appena rovinato una bellissima serata a una persona sola.",
+        "pause": 650
+      }
+    ]
+  },
+  {
+    "id": "alto",
+    "event": "Lampada sovrastimata di almeno dieci volte",
+    "title": "{a} offre 4.500 €",
+    "result": "Prezzo reale  ·  45 €",
+    "jokes": [
+      {
+        "id": "alto_1",
+        "setup": "{a}. Domanda veloce.",
+        "punch": "Ti posso vendere un paio di cose?",
+        "pause": 650
+      },
+      {
+        "id": "alto_2",
+        "setup": "{a}. A quel prezzo la lampada",
+        "punch": "deve pagarti anche la bolletta.",
+        "pause": 650
+      },
+      {
+        "id": "alto_3",
+        "setup": "Il venditore ha letto la tua offerta.",
+        "punch": "Ha tolto l’annuncio. Vuole parlarti in privato.",
+        "pause": 650
+      },
+      {
+        "id": "alto_4",
+        "setup": "{a}. Chiedevamo il prezzo della lampada.",
+        "punch": "La casa era esclusa.",
+        "pause": 650
+      },
+      {
+        "id": "alto_5",
+        "setup": "{a}. Un attimo.",
+        "punch": "Controllo se vendono anche a rate.",
+        "pause": 650
+      }
+    ]
+  },
+  {
+    "id": "basso",
+    "event": "Prezzo almeno dieci volte troppo basso",
+    "title": "{a} offre 3 €",
+    "result": "Prezzo reale  ·  180 €",
+    "jokes": [
+      {
+        "id": "basso_1",
+        "setup": "{a}. Con quei soldi",
+        "punch": "ti manda la foto.",
+        "pause": 650
+      },
+      {
+        "id": "basso_2",
+        "setup": "Il venditore ha accettato.",
+        "punch": "Le scuse.",
+        "pause": 650
+      },
+      {
+        "id": "basso_3",
+        "setup": "{a}. Buone notizie.",
+        "punch": "Bastano per lo scotch.",
+        "pause": 650
+      },
+      {
+        "id": "basso_4",
+        "setup": "Il venditore è disposto a venirti incontro.",
+        "punch": "Ma solo per litigare.",
+        "pause": 650
+      }
+    ]
+  },
+  {
+    "id": "esatto",
+    "event": "Prezzo centrato al centesimo",
+    "title": "{a} offre 39,90 €",
+    "result": "Prezzo reale  ·  39,90 €",
+    "jokes": [
+      {
+        "id": "esatto_1",
+        "setup": "{a}. Anche i centesimi?",
+        "punch": "L’annuncio è tuo, vero?",
+        "pause": 650
+      },
+      {
+        "id": "esatto_2",
+        "setup": "{a}. Ti prego, dimmi che è culo.",
+        "punch": "L’alternativa è che hai questa roba in casa.",
+        "pause": 650
+      },
+      {
+        "id": "esatto_3",
+        "setup": "Il prezzo è esatto.",
+        "punch": "E adesso chi glielo spiega che non deve comprarlo?",
+        "pause": 650
+      },
+      {
+        "id": "esatto_4",
+        "setup": "{a}. Prezzo esatto.",
+        "punch": "Ora ci spieghi perché lo sapevi.",
+        "pause": 650
+      }
+    ]
+  },
+  {
+    "id": "unanime",
+    "event": "Tutti sbagliano",
+    "title": "Tutti hanno scelto «Alto»",
+    "result": "Era più basso",
+    "jokes": [
+      {
+        "id": "unanime_1",
+        "setup": "Una stanza intera. Un solo cervello.",
+        "punch": "In bagno.",
+        "pause": 650
+      },
+      {
+        "id": "unanime_2",
+        "setup": "Avete risposto tutti insieme.",
+        "punch": "Avete anche sbagliato in perfetta sincronia.",
+        "pause": 650
+      },
+      {
+        "id": "unanime_3",
+        "setup": "Avevo preparato un’animazione per chi indovinava.",
+        "punch": "Ve la descrivo?",
+        "pause": 650
+      },
+      {
+        "id": "unanime_4",
+        "setup": "Per comodità leggo solo i nomi di chi ha fatto punti.",
+        "punch": "Bene. Andiamo avanti.",
+        "pause": 1600
+      },
+      {
+        "id": "unanime_5",
+        "setup": "Il prossimo che dice «fidatevi»",
+        "punch": "lo fate giocare dal pianerottolo.",
+        "pause": 650
+      },
+      {
+        "id": "unanime_6",
+        "setup": "A chi avete copiato?",
+        "punch": "Ecco. Cambiate banco.",
+        "pause": 650
+      }
+    ]
+  },
+  {
+    "id": "solo",
+    "event": "Una sola risposta corretta",
+    "title": "Solo {a} sceglie «Basso»",
+    "result": "Risposta esatta",
+    "jokes": [
+      {
+        "id": "solo_1",
+        "setup": "Un applauso a {a}.",
+        "punch": "Gli altri possono usare le mani. Tanto il telefono non è servito.",
+        "pause": 650
+      },
+      {
+        "id": "solo_2",
+        "setup": "Un’unica risposta esatta.",
+        "punch": "{a}. Ti dispiace spiegargliela tu?",
+        "pause": 650
+      },
+      {
+        "id": "solo_3",
+        "setup": "{a}. Uno contro tutti.",
+        "punch": "È esattamente il momento di dire «ve l’avevo detto».",
+        "pause": 650
+      }
+    ]
+  },
+  {
+    "id": "gemelli",
+    "event": "Una coppia perfetta",
+    "title": "{a} e {b}",
+    "result": "Stessa parola  ·  Solo in due",
+    "jokes": [
+      {
+        "id": "gemelli_1",
+        "setup": "{a}. {b}.",
+        "punch": "Al prossimo giro vi separo.",
+        "pause": 650
+      },
+      {
+        "id": "gemelli_2",
+        "setup": "Che intesa.",
+        "punch": "Adesso guardatevi negli occhi. Dai, che peggiora.",
+        "pause": 650
+      },
+      {
+        "id": "gemelli_3",
+        "setup": "Stessa parola.",
+        "punch": "E avete pure il coraggio di chiamarla originale.",
+        "pause": 650
+      },
+      {
+        "id": "gemelli_4",
+        "setup": "{a}. {b}. Tre punti a testa.",
+        "punch": "Per il bacio potete aspettare mezzanotte.",
+        "pause": 650
+      }
+    ]
+  },
+  {
+    "id": "consenso",
+    "event": "Voto anonimo diviso quasi a metà",
+    "title": "Hot Take Anonimi",
+    "result": "8 d’accordo  ·  7 contrari",
+    "jokes": [
+      {
+        "id": "consenso_1",
+        "setup": "Otto a sette.",
+        "punch": "Ottimo. Abbiamo fatto i tavoli per il cenone.",
+        "pause": 650
+      },
+      {
+        "id": "consenso_2",
+        "setup": "Avete trenta secondi per discuterne.",
+        "punch": "Anzi, lasciamo perdere.",
+        "pause": 650
+      },
+      {
+        "id": "consenso_3",
+        "setup": "La sala è divisa in due.",
+        "punch": "Chi ha le chiavi di casa, da che parte sta?",
+        "pause": 650
+      },
+      {
+        "id": "consenso_4",
+        "setup": "La votazione resta anonima.",
+        "punch": "Le vostre facce hanno fatto un lavoro di merda.",
+        "pause": 650
+      }
+    ]
+  },
+  {
+    "id": "carte_zero",
+    "event": "La carta vuota",
+    "title": "{a} gira la carta",
+    "result": "0 punti",
+    "jokes": [
+      {
+        "id": "carte_zero_1",
+        "setup": "{a}. Hai vinto un’esperienza.",
+        "punch": "E come tutte le esperienze del cazzo, ti farà crescere.",
+        "pause": 650
+      },
+      {
+        "id": "carte_zero_2",
+        "setup": "Sentite questo rumore?",
+        "punch": "È la gente che ti ha consigliato quella carta che si fa i cazzi suoi.",
+        "pause": 1250
+      },
+      {
+        "id": "carte_zero_3",
+        "setup": "{a}. Hai mantenuto la posizione.",
+        "punch": "L’ultima.",
+        "pause": 650
+      },
+      {
+        "id": "carte_zero_4",
+        "setup": "Scusi, chi aveva detto «è quella giusta»?",
+        "punch": "Nessuno. Che strano.",
+        "pause": 1200
+      }
+    ]
+  },
+  {
+    "id": "carte_max",
+    "event": "Il premio migliore",
+    "title": "{a} gira la carta",
+    "result": "+50 punti",
+    "jokes": [
+      {
+        "id": "carte_max_1",
+        "setup": "{a}. Cinquanta punti.",
+        "punch": "Finalmente una domanda che sapevi.",
+        "pause": 650
+      },
+      {
+        "id": "carte_max_2",
+        "setup": "Un applauso a chi ha suggerito questa carta.",
+        "punch": "Interessante. Adesso sono dodici.",
+        "pause": 650
+      },
+      {
+        "id": "carte_max_3",
+        "setup": "La rimonta è iniziata.",
+        "punch": "E improvvisamente questa regola non piace più a nessuno.",
+        "pause": 650
+      },
+      {
+        "id": "carte_max_4",
+        "setup": "{a}. Vuoi cambiare carta?",
+        "punch": "Scherzo. Respira.",
+        "pause": 650
+      }
+    ]
+  },
+  {
+    "id": "colore",
+    "event": "Pistacchio, nessuno vicino in 15",
+    "title": "L’indizio era «pistacchio»",
+    "result": "Nessuno vicino",
+    "jokes": [
+      {
+        "id": "colore_1",
+        "setup": "Ora che abbiamo visto le risposte",
+        "punch": "vorrei sapere dove cazzo comprate il gelato.",
+        "pause": 650
+      },
+      {
+        "id": "colore_2",
+        "setup": "Un piccolo chiarimento.",
+        "punch": "Il pistacchio prima o dopo la digestione?",
+        "pause": 650
+      },
+      {
+        "id": "colore_3",
+        "setup": "Scusate, ho detto pistacchio.",
+        "punch": "Quanti gusti avete preso?",
+        "pause": 650
+      }
+    ]
+  },
+  {
+    "id": "finale",
+    "event": "Vittoria per un punto",
+    "title": "Vince {a}",
+    "result": "Un punto di vantaggio su {b}",
+    "jokes": [
+      {
+        "id": "finale_1",
+        "setup": "{b}. Per un punto.",
+        "punch": "Ora hai tutta la notte per capire dove l’hai perso.",
+        "pause": 650
+      },
+      {
+        "id": "finale_2",
+        "setup": "{a}. Hai vinto per un punto.",
+        "punch": "Il ricorso si presenta sul gruppo WhatsApp fino a ferragosto.",
+        "pause": 650
+      },
+      {
+        "id": "finale_3",
+        "setup": "{a}. Il premio è la gloria.",
+        "punch": "{b}. Il tuo è ripensarci sotto la doccia per sei mesi.",
+        "pause": 650
+      },
+      {
+        "id": "finale_4",
+        "setup": "Un punto di distacco.",
+        "punch": "Il primo che dice «è solo un gioco» esce.",
+        "pause": 650
+      }
+    ]
+  }
+]

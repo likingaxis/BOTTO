@@ -1,0 +1,3 @@
+# ESEMPIO — NON viene caricato in partita. Copia le righe in ../takes.txt
+La pizza con l'ananas andrebbe provata almeno una volta senza pregiudizi.
+Mangiare il gelato d'inverno e' meglio che d'estate.

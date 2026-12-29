@@ -1,0 +1,79 @@
+/* Side pockets of the three-tile row. The shelf keeps its full dimensions. */
+.spectators {
+  position: absolute;
+  inset: 31cqw 0 auto;
+  height: 15cqw;
+  pointer-events: none;
+}
+.spectators i {
+  position: absolute;
+  top: 1cqw;
+  width: 12cqw;
+  aspect-ratio: 1;
+  left: 3.3cqw;
+  background: url('./scenery/breeze.webp') calc(1600% / 31) 0 / 3200% 100% no-repeat;
+}
+.spectators i + i {
+  left: auto;
+  right: 3.3cqw;
+  transform: scaleX(-1);
+  background-image: url('./scenery/sunny.webp');
+}
+.spectators i:before {
+  content: '';
+  position: absolute;
+  inset: auto 16% 6%;
+  height: 10%;
+  background: radial-gradient(ellipse, #16334646, transparent 71%);
+  z-index: -1;
+}
+@keyframes plaza-stride {
+  0% {
+    background-position-x: 0;
+    animation-timing-function: steps(12, end);
+  }
+  75% {
+    background-position-x: calc(1200% / 31);
+    animation-timing-function: steps(4, end);
+  }
+  100% {
+    background-position-x: calc(1600% / 31);
+  }
+}
+@keyframes plaza-arrive {
+  from {
+    translate: var(--entry) 0;
+  }
+  75%,
+  to {
+    translate: 0 0;
+  }
+}
+@keyframes plaza-blink {
+  0%,
+  94%,
+  97%,
+  100% {
+    background-position-x: calc(1600% / 31);
+  }
+  95%,
+  96% {
+    background-position-x: calc(1700% / 31);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion='normal'] .spectators i {
+    --entry: -3cqw;
+    --wait: 0s;
+    --cycle: 5.7s;
+    animation:
+      plaza-arrive 0.96s linear var(--wait) backwards,
+      plaza-stride 0.96s steps(12, end) var(--wait) backwards,
+      plaza-blink var(--cycle) steps(1, end) 1.4s infinite;
+  }
+  [data-motion='normal'] .spectators i + i {
+    --entry: 3cqw;
+    --wait: 0.22s;
+    --cycle: 4.35s;
+  }
+}
