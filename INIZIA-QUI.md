@@ -1,18 +1,21 @@
 # BOTTO! · Inizia qui
 
-**Revisione 0.5 · 29 dicembre 2026**  
+**Revisione 0.6 · 29 dicembre 2026**
+
 Verificare sempre [STATO.md](STATO.md) per il turno attivo. Questa cartella è il progetto condiviso. L’archivio completo rimane nella cartella superiore. I riferimenti necessari ai turni sono inclusi qui.
 
-**Prossimo passo · Neon T06.6-B fino a T09.** [Prompt](PIANO.md) · [Roadmap](ROADMAP.md) · [Cinque espansioni](docs/Espansioni.md). Codex riceve l’insieme per il passaggio finale T10.
+[Guida rapida T10-C e prompt](T10-C-GUIDA.md)
+
+**Prossimo passo · T10-C** · Leggere la [Design Bible](BOTTO-DESIGN-BIBLE.md), il [rapporto T10-B.1](turni/T10-B.1-esito.md), il [piano T10-C](ROADMAP-T10.md) e la [ripartizione](PIANO.md). Guardare i [due giri TV e telefono](turni/prove-T10-B.1/index.html).
 
 ## Per Luca
 
-Usa il prompt per Antigravity in cima al [piano](PIANO.md). I dati passano tramite file. Per avviare il gioco leggi la [guida](GUIDA-SERATA.md). L’ora completa e le estensioni richiedono ulteriore sviluppo e prove.
+Per le responsabilità attuali vedi il [piano](PIANO.md). I dati passano tramite file. Per avviare il gioco leggi la [guida](GUIDA-SERATA.md). L’ora completa e le estensioni richiedono ulteriore sviluppo e prove.
 
 ## Per chi prende il turno
 
 1. Leggere lo [stato](STATO.md) e il rapporto collegato. Riprendere dalla riga attiva e proseguire nell’ordine del [piano](PIANO.md).
-2. Leggere la scheda pertinente. La sequenza T02-A, T02-B, T02-C sostituisce T02. Non occorre caricare tutte le immagini, i vecchi testi o le chat.
+2. Applicare le [istruzioni di progetto](AGENTS.md), la [Design Bible](BOTTO-DESIGN-BIBLE.md) e la scheda pertinente. Non è necessario ricostruire la chat.
 3. Scrivere il codice in `app/`. Usare `riferimenti/` come materiale di studio e tenere le soluzioni e i file privati fuori dalla distribuzione pubblica.
 4. Scrivere un [rapporto](turni/Modello.md) distinto e aggiornare lo stato solo dopo le prove.
 
@@ -36,4 +39,4 @@ Usa il prompt per Antigravity in cima al [piano](PIANO.md). I dati passano trami
 | Interfacce operative | [Contratti TypeScript](app/shared/contracts.ts) |
 | Prototipo precedente con interazioni simulate | [Piazza 04](riferimenti/prototipi/Piazza-04.html) |
 
-La revisione 0.5 prevale sulle bozze storiche. STATO registra il progresso. Il piano assegna l’autore. In caso di dubbio estetico prevale la guida visiva, per il funzionamento valgono le schede e i contratti. Annotare divergenze prima di cambiare interfacce usate da altri.
+La revisione 0.5 prevale sulle bozze storiche. STATO registra il progresso. Il piano assegna l’autore. In caso di dubbio estetico prevale la [Design Bible](BOTTO-DESIGN-BIBLE.md), per il funzionamento valgono le schede e i contratti. Annotare divergenze prima di cambiare interfacce usate da altri.

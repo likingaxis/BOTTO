@@ -1,8 +1,37 @@
-# BOTTO! · Piano a turni · 0.5
+# BOTTO! · Piano a turni · 0.6
 
 29 dicembre 2026 · Festa del 31 dicembre. Lo [stato](STATO.md) dice chi lavora adesso. Il [rapporto T02-A](turni/T02-A-esito.md) assegna i difetti A1–A6. La [galleria](turni/prove-T02-A/index.html) documenta la bozza. Questo piano sostituisce le vecchie stime dei turni, conservate nello [storico](turni/PIANO-pre-T02-A.md).
 
-## Prompt per Neon · mandato T06.6-B → T09
+## Prossimo turno · T11
+
+[Guida operativa e ultimo campione](T10-C-GUIDA.md).
+
+[Secondo giro di Alto o basso](turni/T10-B.1-esito.md) concluso su app. Confrontare i [due filmati](turni/prove-T10-B.1/index.html) e seguire il [piano per ciascun gioco](ROADMAP-T10.md). [Prezzo completato](turni/T10-C1-esito.md). [C2 completato](turni/T10-C2-esito.md). [C3 completato](turni/T10-C3-esito.md). [C4 completato](turni/T10-C4-esito.md). [C5 completato](turni/T10-C5-esito.md). [T10-D in app](turni/T10-D-esito.md). [T10-E completato](turni/T10-E-esito.md). Proseguire con T11, candidato portatile separato e prova generale. Tenere separati i collaudi fisici. Conservare T07 e T09 fino a T11.
+
+## Mandato storico · T10-B.1
+
+Leggere la [Design Bible](BOTTO-DESIGN-BIBLE.md) e il [piano A–G](ROADMAP-T10.md#t10-b1). [T10-A](turni/T10-A-esito.md) e [T10-B](turni/T10-B-esito.md) sono conclusi. Prima di Rullino e Disegno correggere e mostrare il secondo giro di Alto o basso. I rapporti preesistenti descrivono le versioni provate.
+
+| Lavoro | Responsabilità |
+|---|---|
+| Direzione e campione | Codex cura gerarchia, UI, asset principali, animazioni, testi, voce B di prova, ritmo, confronto con il video e verifica finale. |
+| Logica e integrazione | Se Luca avvia Neon, assegnargli catalogo ed eventi, persistenza del colore, fase pubblica prima della soluzione, tempi condivisi, prove di compatibilità e simulazioni. Documentare esattamente i file in carico. |
+| Prove ripetitive | Neon può affidarle a Helium Medium su Antigravity. Richiedere filmati, log, scatti omogenei e condizioni di riproduzione, senza dati personali. |
+| Se lavora un solo agente | Procedere nell'ordine A–G anche sul motore, entro il mandato ricevuto. Un solo autore per file. Preservare T07 e T09 fino a T11. |
+
+Prima di lavorare in parallelo registrare chi scrive i contratti condivisi e i valori pubblici e privati di ogni fase. Non anticipare il risultato sul telefono mentre la TV mostra i gruppi. Per una consegna UI usare il [modello di rapporto](turni/Modello.md) e indicare dove lo stesso difetto era presente altrove.
+
+### Archivio delle istruzioni dopo T09
+
+[Audit T10.0](turni/T10.0-esito.md) · [Roadmap T10–T11](ROADMAP-T10.md). Questa sequenza sostituisce le assegnazioni storiche qui sotto.
+
+**Per Codex.** Se Neon sta eseguendo A, iniziare T10-B su TV, telefono e asset. Altrimenti risolvere prima il difetto riprodotto in T10-A1 e proseguire con A2/A3. Conservare i portatili. Portare il campione a un giro completo prima di estendere il lavoro. T10-C/D/E e T11 seguono il piano aggiornato.
+
+**Prompt facoltativo per Neon, solo se Luca lo avvia.**
+
+> Leggi STATO.md, turni/T10.0-esito.md e la sezione T10-A di ROADMAP-T10.md. Prendi in carico A1–A3 lato dati, strumenti, motore e QA. Riproduci prima controllo-personali.mjs. Verifica gli incrementi e le immagini via HTTP, correggi la misura delle durate e dei duplicati, copri song separatamente da cards e controlla i casi sociali di Rullino. Helium Medium può produrre le prove mancanti. Lascia clients e assets a Codex, concorda modifiche ai contratti condivisi, non rigenerare T07/T09. Registra esito e limiti in turni/T10-A-esito.md e aggiorna STATO.
+
+## Archivio · mandato Neon T06.6-B → T09 concluso
 
 > Leggi STATO.md, PIANO.md e ROADMAP.md. T06.6-A è già concluso. Parti da T06.6-B e porta avanti in sequenza tutto il lavoro funzionale fino a T09 incluso, senza aspettare interventi di Codex tra le fasi. Sei responsabile anche di TV, telefono, Regia, contenuti, tutorial funzionanti, pacchetti e verifiche. Coordina Helium Medium per ricerca e QA. Per T08 segui docs/Espansioni.md e realizza i cinque giochi nell’ordine indicato. Conserva una versione stabile dei sette. Registra esito e prossimo passo dopo ogni consegna. Se mancano materiali o dispositivi reali, documenta il limite e prosegui il lavoro indipendente. Fermati prima di T10 con galleria, tempi misurati e rapporto di consegna per Codex.
 >
@@ -10,7 +39,7 @@
 >
 > **Prove per T10.** Raccogli le prove durante ogni fase sulla build effettiva. Collega al rapporto gli scatti TV e telefono dello stesso turno, i filmati con audio e le istruzioni per riprodurre i problemi. A T09 consegna a Codex un indice unico aggiornato.
 
-**Ordine vigente** · Questa assegnazione sostituisce le precedenti indicazioni di passare a Codex dopo T06.6-A, comprese quelle nei rapporti storici. Ogni turno lascia un punto di ripresa. Per le regole dettagliate seguire [ROADMAP.md](ROADMAP.md) e [le schede dei nuovi giochi](docs/Espansioni.md).
+**Ordine storico T06–T09** · Questa assegnazione sostituisce le precedenti indicazioni di passare a Codex dopo T06.6-A, comprese quelle nei rapporti storici. Ogni turno lascia un punto di ripresa. Per le regole dettagliate seguire [ROADMAP.md](ROADMAP.md) e [le schede dei nuovi giochi](docs/Espansioni.md).
 
 ## Cosa c’è già
 

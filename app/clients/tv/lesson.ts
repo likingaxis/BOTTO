@@ -1,5 +1,17 @@
 import './lesson.css'
 
+// Shared original gloved pointing hand SVG approved in T06.5-B2.
+export const GLOVE_SVG = `<svg viewBox="0 0 96 114" fill="none">
+ <defs>
+ <linearGradient id="glove-light" x2=".28" y2="1"><stop stop-color="#fff"/><stop offset=".66" stop-color="#f8fdff"/><stop offset="1" stop-color="#badfee"/></linearGradient>
+ </defs>
+ <g stroke="#174561" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+ <path fill="url(#glove-light)" d="M33 95C29 85 10 69 6 59C2 50 11 44 18 49L28 59V14C28 2 44 2 44 14V40C44 30 60 30 60 41V44C60 35 75 37 75 47V50C76 42 89 44 89 55V65Q89 81 78 96Z"/>
+ <path stroke="#92bbce" stroke-width="3" d="M44 40V48M60 44V51M75 50V55M28 59L32 65"/>
+ <rect x="28" y="91" width="54" height="18" rx="8" fill="#12c3dc"/>
+ <path d="M36 97H71" stroke="#98f5ff" stroke-width="3"/>
+ </g></svg>`
+
 // The demo never reads a question or sends an answer. One absolute timeline
 // keeps the captions, the phone and the presenter together even after a pause.
 const priceSteps = [
@@ -10,7 +22,7 @@ const priceSteps = [
   [4650, '18', 'Poi conferma la stima.'],
   [5500, '18', 'Poi conferma la stima.'],
   [6150, '18', 'Più ti avvicini, più punti fai!'],
-  [9000, '18', 'Al via, tocca a te!'],
+  [9000, '18', 'Ora iniziamo il gioco!'],
 ] as const
 
 export function updateExample(root: HTMLElement, elapsed: number) {
@@ -18,7 +30,9 @@ export function updateExample(root: HTMLElement, elapsed: number) {
   if (!stage) return
   const index = priceSteps.filter(([ms]) => elapsed >= ms).length - 1
   const step = priceSteps[index]
-  if (!step || stage.dataset.step === String(index)) return
+  if (!step) return
+  stage.dataset.beat = elapsed < 1250 ? 'intro' : elapsed >= 9000 ? 'start' : elapsed >= 7950 ? 'ready' : 'demo'
+  if (stage.dataset.step === String(index)) return
   stage.dataset.step = String(index)
   stage.dataset.focus = index === 0 ? 'object' : index < 5 ? 'phone' : index === 5 ? 'sent' : 'result'
   stage.querySelector('.example-input')!.textContent = step[1]
@@ -83,11 +97,8 @@ function pointAtKeys(stage: HTMLElement, elapsed: number, paused: boolean) {
 export function priceExample(root: HTMLElement, elapsed: number, paused: boolean, overlay: string) {
   if (!root.querySelector('.example-stage')) {
     delete root.dataset.priceKey
-    root.innerHTML = `<section class="pr-stage botto-type example-stage">
- <img class="example-logo" src="/assets/icons/prezzo-a.svg" alt="Il prezzo giusto">
- <div class="example-label">ESEMPIO</div>
- <div class="example-host"></div>
- <div class="example-plinth"></div>
+    root.innerHTML = `<section class="example-stage">
+ <div class="lesson-cue" role="status"><span>Come si gioca?</span><span>Ora iniziamo il gioco</span><strong>Inizio gioco</strong></div>
  <div class="example-photo">
  <img src="${new URL('../../content/price/media/item-23.jpg', import.meta.url).href}" alt="Annuncio reale, telefono a forma di hamburger">
  <span>Telefono a hamburger</span></div>
@@ -99,17 +110,7 @@ export function priceExample(root: HTMLElement, elapsed: number, paused: boolean
  <div class="example-confirm">Conferma stima</div>
  <div class="example-keys">${['1', '2', '3', '4', '5', '6', '7', '8', '9', ',', '0', '⌫'].map((key) => `<i>${key}</i>`).join('')}</div>
 
- <div class="example-glove" aria-hidden="true">
- <svg viewBox="0 0 96 114" fill="none">
- <defs>
- <linearGradient id="glove-light" x2=".28" y2="1"><stop stop-color="#fff"/><stop offset=".66" stop-color="#f8fdff"/><stop offset="1" stop-color="#badfee"/></linearGradient>
- </defs>
- <g stroke="#174561" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
- <path fill="url(#glove-light)" d="M33 95C29 85 10 69 6 59C2 50 11 44 18 49L28 59V14C28 2 44 2 44 14V40C44 30 60 30 60 41V44C60 35 75 37 75 47V50C76 42 89 44 89 55V65Q89 81 78 96Z"/>
- <path stroke="#92bbce" stroke-width="3" d="M44 40V48M60 44V51M75 50V55M28 59L32 65"/>
- <rect x="28" y="91" width="54" height="18" rx="8" fill="#12c3dc"/>
- <path d="M36 97H71" stroke="#98f5ff" stroke-width="3"/>
- </g></svg></div>
+ <div class="example-glove" aria-hidden="true">${GLOVE_SVG}</div>
  <div class="example-receipt"><b>✓</b>Stima ricevuta!</div>
  </div></div>
  <div class="example-diff">Solo 2 € di differenza!</div>

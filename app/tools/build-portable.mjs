@@ -17,7 +17,8 @@ import { fileURLToPath } from 'node:url'
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const appRoot = resolve(__dirname, '..')
 const bottoRoot = resolve(appRoot, '..')
-const outDir = resolve(bottoRoot, 'BOTTO-Portable-Win64')
+const outDirName = (process.env.BOTTO_PORTABLE_OUT || '').trim() || 'BOTTO-Portable-Win64'
+const outDir = resolve(bottoRoot, outDirName)
 const outAppDir = join(outDir, 'app')
 const outRuntimeDir = join(outDir, 'runtime')
 

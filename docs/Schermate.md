@@ -1,5 +1,7 @@
 # BOTTO! · Schermate e navigazione · 0.4
 
+> Per la direzione attuale prevale la [Design Bible](../BOTTO-DESIGN-BIBLE.md). Per gerarchia e gesti usare i §§04–06 e 11–12. Il [piano T10-B.1](../ROADMAP-T10.md#t10-b1) descrive il lavoro previsto.
+
 **Sezione 1 storica.** Stato effettivo nella [revisione](../turni/T02-A-esito.md). Il resto definisce l’esperienza da completare nei turni indicati. [Prova di navigazione per PC](../riferimenti/prototipi/Menu-UI.html) · [Guida visiva](Stile.md) · [Passaggi di turno](../PIANO.md)
 
 ## 1. Percorso minimo per Antigravity

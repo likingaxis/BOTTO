@@ -2,14 +2,35 @@
 
 | Campo | Valore |
 | --- | --- |
-| Specifica | 0.5 · 29 dicembre 2026 |
-| Ultimo turno completato | [T06.6-A · B1, B2–B3, B8 e contratto telefono](turni/T06.6-A-esito.md) · Neon + Helium Medium (`82/82` test + `20/20` verifiche su 2/6/15 profili simulati) |
-| Turno attivo | **T06.6-B · Neon (Antigravity)**. [Roadmap](ROADMAP.md) dal giro completo di Alto o basso fino a T09. Codex interviene a T10. |
-| Storico portatile | **T06.4 (Codex) + R09/R10 + T06.4.1 (Neon) completati e verificati.** Tutti i 12 punti estetici/UX del piano [T06.4.1-piano-rifiniture.md](turni/T06.4.1-piano-rifiniture.md) implementati e controllati visivamente in [prove-T06.4.1/index.html](turni/prove-T06.4.1/index.html) + [Cerimonia-T06.4.1.mp4](turni/prove-T06.4.1/Cerimonia-T06.4.1.mp4). Nuovi contenuti R09 (`36` coppie, `72/72` foto reali `/media/higher/` verificate HTTP 200) e R10 (`54` annunci con foto HD) integrati. Pacchetto portatile `BOTTO-Portable-Win64` rigenerato pulito con font offline `Nunito` + `Fredoka` e relative licenze. |
-| Scelte di Luca registrate | **Logo A · Cartellino** approvato; **O1** (`Marta 1`/`Marta 2`) approvato; voce B approvata per i tutorial, battute da dosare; stile Wii/Mii e rifiniture di [T06.4.1-piano-rifiniture.md](turni/T06.4.1-piano-rifiniture.md) approvati e applicati. |
-| Base portatile T06.4.1 | 7 giochi, 2 intermezzi, Giro breve (~15 min) + Serata 1 ora a 3 blocchi (~43 min timer puri / ~55–60 min reali) + estensioni `+15 min`. **77/77 test** (18 file, incluse 12 Pagelle creative reali), `0` errori console/HTTP, `72/72` foto `/media/higher/` HTTP 200, 3 bauli 3D distinti, 93 evidenziazioni curate, pacchetto portatile pulito (`146.18 MB`, `data/` vuota). Mancano secondo PC, telefoni e TV reali. |
-| Avvio | Pacchetto autonomo offline in `BOTTO-Portable-Win64/Avvia-BOTTO.bat` (Node 24 incluso) oppure `Avvia-BOTTO.bat` nella radice. [Guida operativa](GUIDA-SERATA.md). |
-| Prossima consegna | Neon integra B4/B5/B7 e verifica il giro campione. Poi continua senza attendere Codex, seguendo [PIANO](PIANO.md). |
+| Specifica | 0.6 · 29 dicembre 2026 |
+| Ultimo turno completato | [T10-E · Casse, Slot e uscita](turni/T10-E-esito.md) · 139/139 test. |
+| Ultime modifiche | [Casse](turni/prove-T10-E/casse/premio-tv.png), [Slot](turni/prove-T10-E/tris/premio-tv.png) e [ritorno alla Piazza](turni/prove-T10-E/casse/ritorno-tv.png). |
+| Campione aggiornato | [Video con musica in classifica](turni/prove-T10-B.1/raccordo/BOTTO-Alto-o-basso.mp4) · [Guida e prompt nuova chat](T10-C-GUIDA.md). La versione raccordo sostituisce la prima registrazione come riferimento T10-C. |
+| Turno attivo | **Prossimo T11** · [Candidato portatile separato e prova generale](ROADMAP-T10.md). Conservare T07 e T09. Voce B completa per Prezzo e Alto o basso, altri tutorial visivi. |
+| Direzione vigente | [BOTTO! Design Bible](BOTTO-DESIGN-BIBLE.md) · [Feedback di Luca](BOTTO-DESIGN-BIBLE.md#feedback). Piazza e sala guidano la UI. Il video T10-B documenta anche difetti da correggere. |
+| Copie portatili autonome | **Due copie separate e verificate (data/ vuote, Node 24 + Nunito/Fredoka + contenuti-personali/):**<br>1. **T07 Protetta 7 giochi (31 dic):** `BOTTO-Portable-Win64-T07-7giochi/` (`149.13 MB`, `2.341` file, [T07-esito.md](turni/T07-esito.md))<br>2. **T09 Candidato 12 giochi:** `BOTTO-Portable-Win64-T09-12giochi/` (`149.41 MB`, `2.381` file, [T09-esito.md](turni/T09-esito.md))<br>*(Copia storica `BOTTO-Portable-Win64-T05-riserva/` e salvataggi di Luca preservati.)* |
+| Scelte di Luca registrate | **Logo A · Cartellino** approvato; **O1** (`Marta 1`/`Marta 2`) approvato; voce B approvata per i tutorial, battute da dosare; stile Wii/Mii, Piazza come riferimento e rifiniture di [T06.4.1-piano-rifiniture.md](turni/T06.4.1-piano-rifiniture.md) approvati e applicati. |
+| Contenuti esterni | Risolto in **T10-A**: `loadRealAgePack()` e `loadRealFramesPack()` unificati a `check-custom-content.mjs` (`loadCustomContentReport`). [controllo-personali.mjs](turni/prove-T10.0/controllo-personali.mjs) ora **EXIT 0 PASS** su `app/`. |
+| Avvio | `BOTTO-Portable-Win64-T07-7giochi/Avvia-BOTTO.bat` (7 giochi protetti) oppure `BOTTO-Portable-Win64-T09-12giochi/Avvia-BOTTO.bat` (candidato 12 giochi). [Guida operativa](GUIDA-SERATA.md). |
+| Prossima consegna | T10-C · portare il metodo del secondo giro sugli altri giochi. Verifiche fisiche di sala e rete ancora aperte. Le copie portatili restano storiche fino a T11. |
+
+## T10-A · Completato (Neon · 29 dicembre)
+
+[Esito completo](turni/T10-A-esito.md) · [Galleria & MP4](turni/prove-T10-A/index.html) · [Risultati Edge 14/14](turni/prove-T10-A/risultati.json). Chiusi A1 (`controllo-personali.mjs` EXIT 0, `age`/`frames`/`year`/`roll`/`sketch` E2E + HTTP `200` + rimozione), A2 (tetti mani `sketch: 1`/`roll: 1`/`frames: max 2`, `extend15` mirato 12–18 min, rilevatore duplicati su veri ID contenuto del server verificato con duplicato volontario, `0` duplicati fino a `+16` blocchi con riavvio e Finale OK) e A3 (`roll` finestra voto scalata su `totalPages`, `0` voti / parità / `2,5,6,15` foto, `simulate --players 18` 12/12 + 2/2 + song audio KO, `14/14` PASS Edge CDP + `roll-rotation.mp4` + `sketch-draw.mp4`). **31 file / 115/115 test PASS**. `app/clients/`, `app/assets/`, `app/shared/`, `T07` e `T09` non toccati.
+
+## Revisione T10.0
+
+Piazza del portatile con 12 canali reali verificati, 11 in demo. La simulazione a 18 profili comprende 11 titoli e un intermezzo. Conservare T07 e T09 come copie distinte. Nessun aggiornamento del codice, dei portatili o del remoto durante questa revisione. I riferimenti ai turni precedenti sono storici.
+
+## T06.6-B → T09 · Completati (Neon · 29 dicembre)
+
+- **[T06.6-B](turni/T06.6-B-esito.md):** Alto o basso completo (B4/B5/B7, `24/24` PASS Edge CDP).
+- **[T06.6-C](turni/T06.6-C-esito.md):** Tutti i 7 giochi, 2 intermezzi, B6 «Chi gioca?» (1-tap offline + conferma takeover), volti sociali TV e classifica finale ex aequo (`12/12` PASS Edge CDP).
+- **[T06.6-D](turni/T06.6-D-esito.md):** `BOTTO/contenuti-personali/` fuori build, `npm run check:custom`, contabilizzazione esplicita 54 schede Prezzo (`1` tutorial + `3` finale + `50` ordinarie = `53` giocabili), alternanza blocchi.
+- **[T06.7](turni/T06.7-esito.md):** Tutorial animati per tutti i 7 giochi + 2 intermezzi con pausa e `reducedMotion` (`8/8` PASS Edge CDP).
+- **[T07](turni/T07-esito.md):** Copia protetta `BOTTO-Portable-Win64-T07-7giochi/` congelata e verificata dal runtime embedded.
+- **[T08](turni/T08-esito.md):** 5 espansioni integrate (`year` 36, `roll` 38, `sketch` 128, `age` 20, `frames` 4) con UI TV/Telefono Wii, 5 icone SVG, 5 mini-tutorial, Piazza 12 canali e retrocompatibilità SQLite 7 giochi.
+- **[T09](turni/T09-esito.md)** · Candidato consegnato e [galleria](turni/prove-T09/index.html). La [verifica T10.0](turni/T10.0-esito.md) rettifica le conclusioni su copertura dei giochi, durata e ripetizioni. Cinque ore restano da dimostrare.
 
 ## T06.6-A · Completato (Neon + Helium Medium · 29 dicembre)
 

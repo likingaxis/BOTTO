@@ -125,3 +125,40 @@ describe('T06 · TV', () => {
     expect(sources.map((s) => s.loop)).toEqual([false, true])
   })
 })
+
+it('keeps Bonus running into the final table without replaying the trophy',async()=>{
+  const { audio,sources }=setup()
+  audio.sync(state({phase:'awards'}),vol)
+  await drain()
+  audio.sync(state({phase:'end'}),vol)
+  await drain()
+  expect(sources).toHaveLength(1)
+  expect(sources[0]!.stop).not.toHaveBeenCalled()
+})
+it('resumes the spoken example at the correct offset and keeps recalls silent',async()=>{
+  const {audio,sources}=setup()
+  const first=state({phase:'intro',introVariant:'first',game:'price'})
+  const mix={...vol,voice:85,music:0}
+  audio.sync(first,mix,1650)
+  await drain()
+  expect(sources[0]!.start).toHaveBeenCalledWith(0,1,expect.any(Number))
+  audio.sync({...first,paused:true},mix,1650)
+  expect(sources[0]!.stop).toHaveBeenCalled()
+  audio.sync(first,mix,2650)
+  await drain()
+  expect(sources[1]!.start).toHaveBeenCalledWith(0,2,expect.any(Number))
+  audio.sync({...first,introVariant:'recall'},mix)
+  await drain()
+  expect(sources).toHaveLength(2)
+})
+
+it('marks a new clue or vote exactly once and stays quiet on reconnect',()=>{
+  for(const [game,first,next] of [['roll','upload','vote'],['sketch','discuss','vote'],['age','first','clue'],['frames','frame1','frame2'],['hues','clue','guess']] as const){
+    const c=new Cues()
+    expect(c.next(state({game,stepName:first}))).toBeNull()
+    expect(c.next(state({game,stepName:next}))).toBeTruthy()
+    expect(c.next(state({game,stepName:next}))).toBeNull()
+    c.reset()
+    expect(c.next(state({game,stepName:next}))).toBeNull()
+  }
+})

@@ -51,7 +51,7 @@ export function computePartyAwards(
     guaranteed.push({
       id: 'award.sniper',
       title: '🎯 Cecchino del prezzo',
-      subtitle: 'Ha centrato il prezzo esatto al centesimo',
+      subtitle: 'Prezzo indovinato al centesimo',
       playerIds: [...state.exactPriceHits],
     })
   } else {
@@ -72,7 +72,7 @@ export function computePartyAwards(
         item: {
           id: 'award.sniper',
           title: '🎯 Occhio di falco',
-          subtitle: `Stima più chirurgica: a soli ${formatEur(bestDiff)} € dal prezzo`,
+          subtitle: `Stima più vicina, a ${formatEur(bestDiff)} € dal prezzo`,
           playerIds: bestIds,
         },
       })
@@ -84,7 +84,7 @@ export function computePartyAwards(
     guaranteed.push({
       id: 'award.comeback',
       title: '🚀 Rientro col botto',
-      subtitle: 'Ha conquistato il bonus rientro +5',
+      subtitle: '5 punti con il bonus rientro',
       playerIds: [...state.comebackAwardedIds],
     })
   }
@@ -112,7 +112,7 @@ export function computePartyAwards(
           title: '🐌 La Lumaca',
           subtitle:
             slowest.lastCount >= 2
-              ? `Ha risposto per ultimo ${slowest.lastCount} volte (${formatSec(slowest.avgMs)} s di media)`
+              ? `Ultima risposta ${slowest.lastCount} volte (${formatSec(slowest.avgMs)} s di media)`
               : `Se l’è presa comoda: media di ${formatSec(slowest.avgMs)} s a risposta`,
           playerIds: [slowest.pid],
         },
@@ -126,7 +126,7 @@ export function computePartyAwards(
         item: {
           id: 'award.flash',
           title: '⚡ Dito più veloce',
-          subtitle: `Fulmine sul telefono: media di ${formatSec(fastest.avgMs)} s a risposta`,
+          subtitle: `In media ${formatSec(fastest.avgMs)} s a risposta`,
           playerIds: [fastest.pid],
         },
       })
@@ -151,7 +151,7 @@ export function computePartyAwards(
       item: {
         id: 'award.wildcard',
         title: '💸 Fuori scala',
-        subtitle: `Stima più pazza della serata: fuori di ${formatEur(worstDiff)} €!`,
+        subtitle: `Stima fuori di ${formatEur(worstDiff)} €!`,
         playerIds: worstIds,
       },
     })
@@ -253,7 +253,7 @@ export function computePartyAwards(
         subtitle:
           topLucky > 1
             ? `${topLucky} colpi fortunati tra Bicchieri, Slot e Casse!`
-            : 'Ha pescato il colpo fortunato della serata!',
+            : 'Un colpo fortunato nella serata!',
         playerIds: luckyIds,
       },
     })
@@ -277,7 +277,7 @@ export function computePartyAwards(
         id: 'award.showman',
         title: '🎤 Star del microfono',
         subtitle:
-          topSong > 1 ? `Ha indovinato ${topSong} brani al volo!` : 'Orecchio assoluto a Indovina la canzone!',
+          topSong > 1 ? `${topSong} brani indovinati al volo!` : 'Orecchio assoluto a Indovina la canzone!',
         playerIds: songIds,
       },
     })

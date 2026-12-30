@@ -1,3 +1,4 @@
+import { programme, tableTime } from '../shared/ceremony.js'
 import { randomBytes, randomInt, randomUUID } from 'node:crypto'
 import type {
   Answer,
@@ -44,6 +45,16 @@ import { loadHuesRounds } from '../games/hues/demo-content.js'
 import { CUPS_INTRO_DURATION_MS } from '../games/cups/public.js'
 import { computeShuffleTotalMs, cupsGameModule, type CupsRoundPrivate } from '../games/cups/server.js'
 import { loadCupsRounds } from '../games/cups/demo-content.js'
+import { yearGameModule, type YearQuestionPrivate } from '../games/year/server.js'
+import { loadDemoYearQuestions } from '../games/year/content.js'
+import { rollGameModule, type RollQuestionPrivate } from '../games/roll/server.js'
+import { loadDemoRollQuestions } from '../games/roll/content.js'
+import { sketchGameModule, type SketchQuestionPrivate } from '../games/sketch/server.js'
+import { loadDemoSketchQuestions } from '../games/sketch/content.js'
+import { ageGameModule, type AgeQuestionPrivate } from '../games/age/server.js'
+import { loadDemoAgeQuestions } from '../games/age/content.js'
+import { framesGameModule, type FramesQuestionPrivate } from '../games/frames/server.js'
+import { loadDemoFramesQuestions } from '../games/frames/content.js'
 import { INTERMEZZO_MIN_PLAYERS } from '../games/intermezzo/public.js'
 import { chestsIntermezzoModule } from '../games/intermezzo/cards-server.js'
 import { bandSlotIntermezzoModule } from '../games/intermezzo/band-slot-server.js'
@@ -103,6 +114,11 @@ export class GameEngine {
   private readonly songProvider: () => SongQuestionPrivate[]
   private readonly huesProvider: () => HuesQuestionPrivate[]
   private readonly cupsProvider: () => CupsRoundPrivate[]
+  private readonly yearProvider: () => YearQuestionPrivate[]
+  private readonly rollProvider: () => RollQuestionPrivate[]
+  private readonly sketchProvider: () => SketchQuestionPrivate[]
+  private readonly ageProvider: () => AgeQuestionPrivate[]
+  private readonly framesProvider: () => FramesQuestionPrivate[]
   private readonly now: () => number
   private readonly drawsProvider: (count: number) => number[]
   private readonly validateSelfieUrl: ((url: string) => boolean) | null
@@ -128,6 +144,10 @@ export class GameEngine {
     if (options.timings?.revealMs !== undefined && options.timings?.revealDramaticMs === undefined) {
       mergedTimings.revealDramaticMs = options.timings.revealMs
     }
+    if (options.timings?.revealMs !== undefined && options.timings.higherLockMs === undefined) mergedTimings.higherLockMs = 0
+    if (options.timings?.revealMs !== undefined && options.timings.priceLockMs === undefined) mergedTimings.priceLockMs = 0
+    if (options.timings?.revealMs !== undefined && options.timings.yearLockMs === undefined) mergedTimings.yearLockMs = 0
+    if (options.timings?.revealMs !== undefined && options.timings.cupsLockMs === undefined) mergedTimings.cupsLockMs = 0
     this.timings = mergedTimings
     this.priceProvider = options.contentProviders?.price ?? options.questionsProvider ?? loadDemoPriceQuestions
     this.higherProvider = options.contentProviders?.higher ?? loadDemoHigherQuestions
@@ -136,6 +156,11 @@ export class GameEngine {
     this.songProvider = options.contentProviders?.song ?? loadLocalSongQuestions
     this.huesProvider = options.contentProviders?.hues ?? loadHuesRounds
     this.cupsProvider = options.contentProviders?.cups ?? loadCupsRounds
+    this.yearProvider = options.contentProviders?.year ?? loadDemoYearQuestions
+    this.rollProvider = options.contentProviders?.roll ?? loadDemoRollQuestions
+    this.sketchProvider = options.contentProviders?.sketch ?? loadDemoSketchQuestions
+    this.ageProvider = options.contentProviders?.age ?? loadDemoAgeQuestions
+    this.framesProvider = options.contentProviders?.frames ?? loadDemoFramesQuestions
     this.now = options.now ?? (() => Date.now())
     this.drawsProvider =
       options.drawsProvider ??
@@ -205,13 +230,56 @@ export class GameEngine {
 
   getContentDiagnostics() {
     const queues = this.buildInitialQueues()
+    const unavailableReasons: Partial<Record<PlayableId, string>> = {}
+    if (queues.huesQueue.length === 0) unavailableReasons.hues = 'Nessuna tavolozza disponibile.'
+    if (queues.cupsQueue.length === 0) unavailableReasons.cups = 'Extra non disponibile.'
+    if (queues.priceQueue.length === 0) unavailableReasons.price = 'Nessun annuncio con foto valida disponibile.'
+    if (queues.higherQueue.length === 0) unavailableReasons.higher = 'Nessuna coppia valida disponibile.'
+    if (queues.takesQueue.length === 0) unavailableReasons.takes = 'Nessuna affermazione disponibile.'
+    if (queues.herdQueue.length === 0) unavailableReasons.herd = 'Nessuna domanda disponibile.'
+    if (queues.songQueue.length === 0) unavailableReasons.song = 'Nessuna clip audio locale pronta in content/song/media/.'
+    if (queues.yearQueue.length === 0) unavailableReasons.year = 'Nessun evento verificato disponibile.'
+    if (queues.rollQueue.length === 0) unavailableReasons.roll = 'Nessun tema Rullino disponibile.'
+    if (queues.sketchQueue.length === 0) unavailableReasons.sketch = 'Nessuna parola disegno disponibile.'
+    if (queues.ageQueue.length === 0) unavailableReasons.age = 'Nessun ritratto verificato disponibile.'
+    if (queues.framesQueue.length === 0) unavailableReasons.frames = 'Nessuna tripletta fotogrammi valida disponibile.'
     return {
       priceQuestions: queues.priceQueue.length,
       higherQuestions: queues.higherQueue.length,
       takesQuestions: queues.takesQueue.length,
       herdQuestions: queues.herdQueue.length,
       songClips: queues.songQueue.length,
+      yearQuestions: queues.yearQueue.length,
+      rollPrompts: queues.rollQueue.length,
+      sketchWords: queues.sketchQueue.length,
+      agePortraits: queues.ageQueue.length,
+      framesWorks: queues.framesQueue.length,
+      unavailableReasons,
       backupsCount: this.backupDir ? this.db.countBackups(this.backupDir) : 0,
+    }
+  }
+
+  /**
+   * Restituisce il vero ID contenuto del quesito attivo sul server (mai roundId né soluzioni).
+   * Usato da benchmark/audit per rilevare eventuali duplicati reali senza spoiler.
+   */
+  getActiveContentId(): string | null {
+    const mod = this.activeSession?.state.activeModule
+    if (!mod) return null
+    switch (mod.kind) {
+      case 'price':
+      case 'higher':
+      case 'takes':
+      case 'herd':
+      case 'song':
+      case 'year':
+      case 'roll':
+      case 'sketch':
+      case 'age':
+      case 'frames':
+        return mod.data.question.id
+      default:
+        return null
     }
   }
 
@@ -257,6 +325,7 @@ export class GameEngine {
         playerId: p.playerId,
         name: p.name,
         avatarId: p.avatarId,
+        color: session.state.profileColors?.[p.playerId],
         selfieUrl: p.selfieUrl,
         connected: p.connected,
         spectator: p.spectator,
@@ -365,6 +434,19 @@ export class GameEngine {
       avatarId: player.avatarId,
       selfieUrl: player.selfieUrl,
     }
+  }
+
+  setPlayerColor(sessionId: string, playerId: PlayerId, color: number): boolean {
+    const session = this.activeSession
+    if (!session || session.id !== sessionId || session.phase !== 'lobby' || !session.players.has(playerId)
+      || !Number.isInteger(color) || color < 0 || color >= 8) return false
+    session.state.profileColors ??= {}
+    session.state.profileColors[playerId] = color
+    session.revision++
+    session.updatedAtMs = this.now()
+    this.persistSession(session)
+    this.callbacks.onBroadcast(session.id)
+    return true
   }
 
   setPlayerSpectator(sessionId: string, playerId: PlayerId, spectator: boolean): boolean {
@@ -626,6 +708,48 @@ export class GameEngine {
     return this.getSongQuestionsCatalog().find((q) => q.clipId === clipId)?.audioPath ?? null
   }
 
+  getAgeAssetPath(assetId: string): string | null {
+    const active = this.activeSession?.state.activeModule
+    if (active?.kind === 'age' && active.data.question.assetId === assetId) {
+      return active.data.question.assetPath
+    }
+    const queued = this.activeSession?.state.ageQueue?.find((q) => q.assetId === assetId)
+    if (queued) return queued.assetPath
+    return this.ageProvider().find((q) => q.assetId === assetId)?.assetPath ?? null
+  }
+
+  getFramesAssetPath(assetId: string): string | null {
+    const matchIn = (q: FramesQuestionPrivate | undefined): string | null => {
+      if (!q) return null
+      const idx = q.assetIds.indexOf(assetId)
+      return idx >= 0 ? (q.assetPaths[idx] ?? null) : null
+    }
+    const active = this.activeSession?.state.activeModule
+    if (active?.kind === 'frames') {
+      const hit = matchIn(active.data.question)
+      if (hit) return hit
+    }
+    for (const q of this.activeSession?.state.framesQueue ?? []) {
+      const hit = matchIn(q)
+      if (hit) return hit
+    }
+    for (const q of this.framesProvider()) {
+      const hit = matchIn(q)
+      if (hit) return hit
+    }
+    return null
+  }
+
+  getYearAssetPath(assetId: string): string | null {
+    const active = this.activeSession?.state.activeModule
+    if (active?.kind === 'year' && active.data.question.assetId === assetId) {
+      return active.data.question.assetPath
+    }
+    const queued = this.activeSession?.state.yearQueue?.find((q) => q.assetId === assetId)
+    if (queued) return queued.assetPath
+    return this.yearProvider().find((q) => q.assetId === assetId)?.assetPath ?? null
+  }
+
   getActiveSessionSummary(): SavedSessionSummary | null {
     if (!this.activeSession) return null
     return this.toSessionSummary(this.activeSession)
@@ -728,6 +852,12 @@ export class GameEngine {
 
   private hydrateSession(row: SessionRow): RuntimeSession {
     const state = JSON.parse(row.state_json) as PersistedSessionState
+    // Retrocompatibilità salvataggi a 7 giochi (pre-T08): inizializza le nuove code se assenti
+    state.yearQueue ??= []
+    state.rollQueue ??= []
+    state.sketchQueue ??= []
+    state.ageQueue ??= []
+    state.framesQueue ??= []
     const playerRows = this.db.listPlayers(row.id)
     const players = new Map<PlayerId, RuntimePlayer>()
     for (const pr of playerRows) {
@@ -849,6 +979,11 @@ export class GameEngine {
       songQueue: filterAvailableSongQuestions(this.songProvider()),
       huesQueue: this.huesProvider(),
       cupsQueue: this.cupsProvider(),
+      yearQueue: this.yearProvider(),
+      rollQueue: this.rollProvider(),
+      sketchQueue: this.sketchProvider(),
+      ageQueue: this.ageProvider(),
+      framesQueue: this.framesProvider(),
     }
   }
 
@@ -868,6 +1003,16 @@ export class GameEngine {
         return queues.huesQueue.length > 0
       case 'cups':
         return queues.cupsQueue.length > 0
+      case 'year':
+        return queues.yearQueue.length > 0
+      case 'roll':
+        return queues.rollQueue.length > 0
+      case 'sketch':
+        return queues.sketchQueue.length > 0
+      case 'age':
+        return queues.ageQueue.length > 0
+      case 'frames':
+        return queues.framesQueue.length > 0
       default:
         return false
     }
@@ -908,7 +1053,9 @@ export class GameEngine {
           : 'off'
 
       const partyLength = req.mode.kind === 'party' ? (req.partyLength ?? 'short') : 'short'
-      const basePartyGames = [...readyGames]
+      // In una nuova Serata i bicchieri sono un extra singolo. Le vecchie scalette restano intatte.
+      const cupsExtra = req.mode.kind === 'party' && readyGames.includes('cups') && readyGames.some(g => g !== 'cups')
+      const basePartyGames = readyGames.filter(g => !cupsExtra || g !== 'cups')
       const scheduledGames: PlayableId[] = []
       const blockBoundaryIndices: number[] = []
       const initialBlockCount = req.mode.kind === 'party' && partyLength === 'hour' ? 3 : 1
@@ -949,6 +1096,7 @@ export class GameEngine {
           scheduleIndex: 0,
           partyLength,
           basePartyGames,
+          cupsExtra,
           blockCount: initialBlockCount,
           blockBoundaryIndices,
           lastExtendedBlock: null,
@@ -1105,6 +1253,7 @@ export class GameEngine {
       }
 
       this.db.transaction(() => {
+        rematchSession.state.profileColors = { ...source.state.profileColors }
         this.persistSession(rematchSession)
         for (const oldPlayer of source.players.values()) {
           const freshPlayer: RuntimePlayer = {
@@ -1298,6 +1447,10 @@ export class GameEngine {
     }
 
     session.players.set(playerId, player)
+    if (req.color !== undefined) {
+      session.state.profileColors ??= {}
+      session.state.profileColors[playerId] = req.color
+    }
     // Arrivo tardivo in Serata (dopo l'avvio del primo gioco): idoneo al bonus rientro +5 una tantum
     if (
       session.mode.kind === 'party' &&
@@ -1600,6 +1753,9 @@ export class GameEngine {
         const nextBoundaries: number[] = []
         for (let b = 0; b < blocks; b += 1) {
           const rot = b === 0 ? [...baseGames] : [...baseGames.slice(b % baseGames.length), ...baseGames.slice(0, b % baseGames.length)]
+          if (b === 0 && session.state.cupsExtra && activeCount >= (getRegisteredGame('cups')?.minimumPlayers ?? 2)) {
+            rot.splice(Math.min(2, rot.length), 0, 'cups')
+          }
           nextSchedule.push(...rot)
           if (b < blocks - 1) nextBoundaries.push(nextSchedule.length - 1)
         }
@@ -1717,7 +1873,8 @@ export class GameEngine {
       }
       const prevLastIdx = session.state.gameSchedule.length - 1
       const prevLastGame = prevLastIdx >= 0 ? session.state.gameSchedule[prevLastIdx]! : null
-      const appendable = this.orderGamesWithAlternation(rawAppendable, session.state.blockCount ?? 1, prevLastGame)
+      const ordered = this.orderGamesWithAlternation(rawAppendable, session.state.blockCount ?? 1, prevLastGame)
+      const appendable = this.selectDurationTargetedExtensionBlock(session, ordered)
       const boundaries = session.state.blockBoundaryIndices ?? []
       if (prevLastIdx >= 0 && !boundaries.includes(prevLastIdx)) {
         boundaries.push(prevLastIdx)
@@ -1794,7 +1951,7 @@ export class GameEngine {
           ? this.durationForCurrentOpenStep(session.state.activeModule)
           : this.timings.openMs
       case 'locked':
-        return this.timings.herdLockMergeMs
+        return this.lockDuration(session)
       case 'reveal':
         return this.timings.revealMs
       case 'standings':
@@ -1857,8 +2014,63 @@ export class GameEngine {
     return boundaries.filter((idx) => idx < session.state.scheduleIndex).length + 1
   }
 
+  private questionsForGameInParty(session: RuntimeSession, game: PlayableId): number {
+    const base = Math.max(1, session.state.questionTotal || 1)
+    if (session.mode.kind !== 'party') return base
+    if (game === 'cups' && session.state.cupsExtra) return 1
+    if (game === 'sketch') return 1 // a 15 giocatori 1 mano = ~120s di soli tratti + discussione + voto
+    if (game === 'roll') return 1 // upload 45s + galleria a pagine + voto
+    if (game === 'frames') return Math.min(base, 2) // 3 fotogrammi progressivi per opera
+    return base
+  }
+
+  private estimateGameMancheMs(session: RuntimeSession, game: PlayableId): number {
+    const activePlayers = Math.max(2, this.countEligibleLobbyPlayers(session))
+    const qCount = this.questionsForGameInParty(session, game)
+    const intro = this.timings.introRecallMs
+    const perQBase = this.timings.revealMs
+    let openPerQ = this.timings.openMs
+    switch (game) {
+      case 'higher': openPerQ = this.timings.higherOpenMs + this.timings.higherLockMs; break
+      case 'price': openPerQ = this.timings.openMs + this.timings.priceLockMs; break
+      case 'takes': openPerQ = this.timings.takesVoteMs + this.timings.takesEstimateMs; break
+      case 'herd': openPerQ = this.timings.herdOpenMs + this.timings.herdLockMergeMs; break
+      case 'hues': openPerQ = this.timings.huesClueMs + this.timings.huesGuessMs; break
+      case 'cups': openPerQ = this.timings.cupsPeekMs + this.timings.cupsLockMs + 5_000 + this.timings.cupsPickMs; break
+      case 'song': openPerQ = this.timings.songListenMs + this.timings.songVoteMs; break
+      case 'year': openPerQ = this.timings.yearOpenMs + this.timings.yearLockMs; break
+      case 'roll': openPerQ = this.timings.rollUploadMs + Math.max(this.timings.rollVoteMs, Math.ceil(activePlayers / 5) * 10_000 + 8_000); break
+      case 'sketch': openPerQ = activePlayers * this.timings.sketchTurnMs + this.timings.sketchDiscussMs + this.timings.sketchVoteMs; break
+      case 'age': openPerQ = this.timings.ageFirstMs + this.timings.ageClueMs; break
+      case 'frames': openPerQ = this.timings.framesStepMs * 3; break
+    }
+    return this.timings.drawMs + intro + qCount * (openPerQ + perQBase) + this.timings.standingsMs
+  }
+
+  /**
+   * T10-A2: seleziona un blocco estensione mirato a 12–18 minuti reali in base a partecipanti e contenuti residui.
+   * Con scalette ridotte (<= 3 giochi) mantiene tutti i giochi estendibili disponibili.
+   */
+  private selectDurationTargetedExtensionBlock(session: RuntimeSession, ordered: readonly PlayableId[]): PlayableId[] {
+    if (ordered.length <= 3) return [...ordered]
+    const TARGET_MIN_MS = 12 * 60_000
+    const TARGET_MAX_MS = 18 * 60_000
+    const picked: PlayableId[] = []
+    let accMs = 0
+    for (const gid of ordered) {
+      const est = this.estimateGameMancheMs(session, gid)
+      if (picked.length >= 2 && accMs + est > TARGET_MAX_MS) {
+        if (accMs >= TARGET_MIN_MS) break
+      }
+      picked.push(gid)
+      accMs += est
+      if (accMs >= TARGET_MIN_MS && picked.length >= 3) break
+    }
+    return picked.length > 0 ? picked : [ordered[0]!]
+  }
+
   private queuedQuestionsForGame(session: RuntimeSession, game: PlayableId): number {
-    const qTotal = Math.max(1, session.state.questionTotal || 1)
+    const qTotal = this.questionsForGameInParty(session, game)
     let queued = 0
 
     // Quesiti non ancora estratti della manche corrente
@@ -1923,14 +2135,19 @@ export class GameEngine {
       switch (g) {
         case 'higher':
         case 'cups':
+        case 'frames':
           return 'choice'
         case 'price':
+        case 'year':
+        case 'age':
           return 'estimate'
         case 'takes':
         case 'herd':
+        case 'roll':
           return 'social'
         case 'hues':
         case 'song':
+        case 'sketch':
           return 'creative'
       }
     }
@@ -2119,6 +2336,36 @@ export class GameEngine {
       if (!q) return null
       return { kind: 'cups', data: cupsGameModule.create(ctx, q) }
     }
+    if (game === 'year') {
+      const cursor = this.nextQueueCursor(session, 'year')
+      const q = session.state.yearQueue?.[cursor]
+      if (!q) return null
+      return { kind: 'year', data: yearGameModule.create(ctx, q) }
+    }
+    if (game === 'roll') {
+      const cursor = this.nextQueueCursor(session, 'roll')
+      const q = session.state.rollQueue?.[cursor]
+      if (!q || ctx.active.length < 3) return null
+      return { kind: 'roll', data: rollGameModule.create(ctx, q) }
+    }
+    if (game === 'sketch') {
+      const cursor = this.nextQueueCursor(session, 'sketch')
+      const q = session.state.sketchQueue?.[cursor]
+      if (!q || ctx.active.length < 4) return null
+      return { kind: 'sketch', data: sketchGameModule.create(ctx, q) }
+    }
+    if (game === 'age') {
+      const cursor = this.nextQueueCursor(session, 'age')
+      const q = session.state.ageQueue?.[cursor]
+      if (!q) return null
+      return { kind: 'age', data: ageGameModule.create(ctx, q) }
+    }
+    if (game === 'frames') {
+      const cursor = this.nextQueueCursor(session, 'frames')
+      const q = session.state.framesQueue?.[cursor]
+      if (!q) return null
+      return { kind: 'frames', data: framesGameModule.create(ctx, q) }
+    }
     return null
   }
 
@@ -2266,12 +2513,22 @@ export class GameEngine {
     this.callbacks.onBroadcast(session.id)
   }
 
+  private lockDuration(session: RuntimeSession): number {
+    switch (session.state.activeModule?.kind) {
+      case 'cups': return this.timings.cupsLockMs
+      case 'year': return this.timings.yearLockMs
+      case 'price': return this.timings.priceLockMs
+      case 'higher': return this.timings.higherLockMs
+      default: return this.timings.herdLockMergeMs
+    }
+  }
+
   private enterLockedPhase(session: RuntimeSession): void {
     const now = this.now()
     session.phase = 'locked'
     session.revision += 1
     session.updatedAtMs = now
-    this.schedulePhaseTimeout(session, this.timings.herdLockMergeMs, () => {
+    this.schedulePhaseTimeout(session, this.lockDuration(session), () => {
       if (session.state.activeModule?.kind === 'herd') {
         const res = herdGameModule.tick(session.state.activeModule.data, { kind: 'deadline' })
         session.state.activeModule.data = res.state
@@ -2308,6 +2565,11 @@ export class GameEngine {
     const mod = session.state.activeModule
     if (session.state.roundResolved || !mod) return
     this.clearPhaseTimer()
+    const preview = mod.kind === 'higher' || (mod.kind === 'cups' && Object.keys(mod.data.picks).length > 0) || (mod.kind === 'year' && Object.keys(mod.data.estimates).length > 0) || (mod.kind === 'price' && Object.keys(mod.data.estimates).length >= 2)
+    if (preview && session.phase === 'open' && this.lockDuration(session) > 0) {
+      this.enterLockedPhase(session)
+      return
+    }
 
     const now = this.now()
     const outcome = this.computeModuleOutcome(mod)
@@ -2557,6 +2819,10 @@ export class GameEngine {
         stepId,
         answered,
         status: rich.status,
+        groupResult: mod.kind === 'higher' ? {
+          correct: mod.data.eligible.filter(id => (outcome.fractions[id] ?? 0) > 0).length,
+          total: mod.data.eligible.length,
+        } : undefined,
         summary,
         choiceLabel: rich.choiceLabel,
         solutionLabel: rich.solutionLabel,
@@ -2587,7 +2853,23 @@ export class GameEngine {
     const eligibleCount = mod.data.eligible.length
     if (eligibleCount < 2) return this.timings.revealMs
 
+    if (mod.kind === 'roll' && this.timings.revealMs === DEFAULT_TIMINGS.revealMs) {
+      return Math.max(this.timings.revealMs, Math.ceil(mod.data.gallery.length / 5) * 4500)
+    }
     const highWinners = mod.data.eligible.filter((pid) => (outcome.fractions[pid] ?? 0) >= 0.8).length
+    if (mod.kind === 'higher' && this.timings.revealMs === DEFAULT_TIMINGS.revealMs) {
+      if (highWinners === 1 && eligibleCount >= 4) return 11_000
+      if (highWinners === 0 || highWinners === eligibleCount || highWinners === 1) return 8_000
+      return 4_800
+    }
+    if (this.timings.revealMs === DEFAULT_TIMINGS.revealMs && mod.kind !== 'roll' && mod.kind !== 'sketch') {
+      if (mod.kind === 'hues' || mod.kind === 'herd') return eligibleCount > 8 ? 8500 : 6500
+      if (mod.kind === 'song' && mod.data.performed) return 7200
+      if (highWinners === 1 && eligibleCount >= 4) return 8500
+      if (highWinners === 0 || highWinners === eligibleCount) return 6500
+      if (mod.kind === 'price' || mod.kind === 'takes') return 6200
+      return eligibleCount > 9 ? 6500 : 5300
+    }
     const allWrong = highWinners === 0
     const soloWinner = highWinners === 1 && (eligibleCount >= 3 || mod.kind === 'higher' || mod.kind === 'cups')
     if (allWrong || soloWinner) return this.timings.revealDramaticMs
@@ -2640,7 +2922,8 @@ export class GameEngine {
     const nextIndex = session.state.questionIndex + 1
     const game = this.currentScheduledGame(session)
     const remaining = game ? this.remainingQuestionsForGame(session, game) : 0
-    if (nextIndex < session.state.questionTotal && remaining > 0) {
+    const targetTotal = game ? this.questionsForGameInParty(session, game) : session.state.questionTotal
+    if (nextIndex < targetTotal && remaining > 0) {
       session.state.questionIndex = nextIndex
       this.enterOpenPhase(session)
     } else {
@@ -2664,6 +2947,16 @@ export class GameEngine {
         return session.state.huesQueue.length
       case 'cups':
         return session.state.cupsQueue.length
+      case 'year':
+        return session.state.yearQueue?.length ?? 0
+      case 'roll':
+        return session.state.rollQueue?.length ?? 0
+      case 'sketch':
+        return session.state.sketchQueue?.length ?? 0
+      case 'age':
+        return session.state.ageQueue?.length ?? 0
+      case 'frames':
+        return session.state.framesQueue?.length ?? 0
       default:
         return 0
     }
@@ -2701,7 +2994,9 @@ export class GameEngine {
     session.phase = 'standings'
     session.revision += 1
     session.updatedAtMs = now
-    this.schedulePhaseTimeout(session, this.timings.standingsMs, () => {
+    const readingMs = this.timings.standingsMs === DEFAULT_TIMINGS.standingsMs
+      ? tableTime(this.computeRankedPlayers(session).length) : this.timings.standingsMs
+    this.schedulePhaseTimeout(session, readingMs, () => {
       this.afterStandings(session)
     })
     this.persistSession(session)
@@ -2845,7 +3140,7 @@ export class GameEngine {
     const hasCustomStandings = this.timings.standingsMs !== DEFAULT_TIMINGS.standingsMs
     const awardsDurationMs = hasCustomStandings
       ? this.timings.standingsMs
-      : Math.max(this.timings.standingsMs, session.state.awards.length * 4_500 + 4_500)
+      : Math.max(1000, programme(session.state.awards).total)
     this.schedulePhaseTimeout(session, awardsDurationMs, () => {
       this.enterEndPhase(session)
     })
@@ -3147,6 +3442,7 @@ export class GameEngine {
       result.push({
         playerId: p.playerId,
         name: p.name,
+        color: session.state.profileColors?.[p.playerId],
         avatarId: p.avatarId,
         selfieUrl: p.selfieUrl,
         connected: p.connected,
@@ -3189,7 +3485,7 @@ export class GameEngine {
 
     const board: Json =
       session.phase === 'awards'
-        ? ({ kind: 'awards', awards: session.state.awards, stepMs: 4_500 } as unknown as Json)
+        ? ({ kind: 'awards', ...programme(session.state.awards) } as unknown as Json)
         : session.phase === 'finale'
           ? ({ kind: 'finale', total: session.state.finaleTotal } as unknown as Json)
           : session.phase === 'break'
@@ -3220,7 +3516,7 @@ export class GameEngine {
       players: this.computeRankedPlayers(session),
       minimumPlayers: this.minimumPlayersForSession(session),
       questionIndex: Math.min(session.state.questionIndex + 1, session.state.questionTotal),
-      questionTotal: session.state.questionTotal,
+      questionTotal: session.state.game === 'cups' && session.state.cupsExtra ? 1 : session.state.questionTotal,
       lanUrl: this.lanUrl,
       qrSvg: this.qrSvg,
       showQr:
@@ -3276,7 +3572,10 @@ export class GameEngine {
         prompt = renderModulePrompt(mod, playerId)
       }
     } else if (session.phase === 'locked') {
-      prompt = { kind: 'wait', message: 'Risposte chiuse! Controllo gruppi in corso sulla TV…' }
+      const locked = session.state.activeModule
+      if (locked?.kind === 'cups') {
+        prompt = locked.data.picks[playerId] !== undefined ? cupsGameModule.prompt(locked.data,playerId) : {kind:'wait',message:'Scelte chiuse! Guarda la TV.'}
+      } else prompt = { kind: 'wait', message: ['year','price'].includes(session.state.activeModule?.kind ?? '') ? 'Stime chiuse! Guarda la TV.' : 'Risposte chiuse! Controllo gruppi in corso sulla TV…' }
     } else if (session.phase === 'reveal') {
       prompt = { kind: 'wait', message: 'Guarda il risultato sulla TV!' }
     } else if (session.phase === 'standings') {
@@ -3284,7 +3583,7 @@ export class GameEngine {
     } else if (session.phase === 'break') {
       prompt = { kind: 'wait', message: 'Pausa tra i blocchi! Ricarica i bicchieri e guarda la TV.' }
     } else if (session.phase === 'finale') {
-      prompt = { kind: 'wait', message: 'Gran Finale in arrivo: preparati per le ultime 3 stime!' }
+      prompt = { kind: 'wait', message: 'Gran Finale · Stime da fare: ' + session.state.finaleTotal }
     } else if (session.phase === 'awards') {
       prompt = { kind: 'wait', message: 'Pagelle della serata sulla TV!' }
     } else {
@@ -3296,6 +3595,8 @@ export class GameEngine {
       role: 'player',
       playerId,
       playerName: player.name,
+      color: session.state.profileColors?.[playerId],
+      allowsOpinion: session.state.gameSchedule.includes('takes'),
       avatarId: player.avatarId,
       selfieUrl: player.selfieUrl,
       spectator: player.spectator,
@@ -3306,7 +3607,7 @@ export class GameEngine {
       tied,
       playerCount: ranked.length,
       questionIndex: Math.min(session.state.questionIndex + 1, session.state.questionTotal),
-      questionTotal: session.state.questionTotal,
+      questionTotal: session.state.game === 'cups' && session.state.cupsExtra ? 1 : session.state.questionTotal,
       lastOutcome:
         session.phase === 'reveal' || session.phase === 'standings' || session.phase === 'end'
           ? (session.state.lastPersonalOutcomes[playerId] ?? null)
@@ -3363,7 +3664,7 @@ export class GameEngine {
 
     const baseGames = session.state.basePartyGames ?? [...new Set(session.state.gameSchedule)]
     const lowReserveGames = baseGames.filter(
-      (gid) => this.availableUnscheduledQuestionsForGame(session, gid) < session.state.questionTotal,
+      (gid) => gid !== 'cups' && this.availableUnscheduledQuestionsForGame(session, gid) < session.state.questionTotal,
     )
     const currentBlock = this.currentBlockNumber(session)
     const totalBlocks = Math.max(1, session.state.blockCount ?? 1)
@@ -3378,7 +3679,7 @@ export class GameEngine {
       canStart,
       showQr: Boolean(session.state.showQrOverride),
       questionIndex: Math.min(session.state.questionIndex + 1, session.state.questionTotal),
-      questionTotal: session.state.questionTotal,
+      questionTotal: session.state.game === 'cups' && session.state.cupsExtra ? 1 : session.state.questionTotal,
       guestTakes: session.state.takesQueue
         .filter((q) => q.isGuestSubmitted)
         .map((q) => ({ id: q.id, statement: q.statement })),

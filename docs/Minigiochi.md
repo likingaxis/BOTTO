@@ -1,5 +1,7 @@
 # BOTTO! · Schede per chi sviluppa i minigiochi
 
+> Per la direzione attuale prevale la [Design Bible](../BOTTO-DESIGN-BIBLE.md). Per le regole comuni, la varietà e la nuova collocazione di Bicchieri vedere i §§11–14. Il [piano T10-B.1](../ROADMAP-T10.md#t10-b1) descrive il lavoro previsto.
+
 Leggere il [documento tecnico](Documento-tecnico.md), le [regole di integrazione](Incarichi.md) e il [contratto operativo](../app/shared/contracts.ts). Ogni scheda è assegnabile a un agente distinto. La [guida visiva](Stile.md) vale per tutti. Solo il negozio ha un set completo nella prima iterazione. Gli altri partono dalla base comune. La modalità «Un gioco solo» usa gli stessi moduli senza economia, eventi esterni o assegnazioni nella serata. Minimi iniziali proposti di due persone per prezzo, confronto e canzoni, tre per colori e quattro per Hot Take e Mente alveare. La slot delle bande e le Casse sono intermezzi alternativi della Serata. I valori numerici sono proposte da provare. Le fonti devono essere verificate prima di entrare nel pacchetto della festa. Gli esempi sintetici servono solo ai test.
 
 ## Punti e contenuti comuni

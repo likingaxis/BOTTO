@@ -3,7 +3,7 @@
 // Riporta file, riga, errore preciso e conteggio effettivo delle voci valide, ZERO spoiler su prezzi/soluzioni!
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { basename, dirname, extname, isAbsolute, relative, resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const appRoot = resolve(__dirname, '..')
@@ -222,6 +222,45 @@ function resolveTargetDir() {
 const customDir = resolveTargetDir()
 const mediaDir = resolve(customDir, 'media')
 
+// Unica definizione di «valido»: se il server compilato esiste, delega direttamente a loadCustomContentReport()
+const compiledLoaderPath = resolve(appRoot, 'dist/server/server/content-loader.js')
+if (existsSync(compiledLoaderPath)) {
+  const loaderMod = await import(pathToFileURL(compiledLoaderPath).href)
+  const report = loaderMod.loadCustomContentReport({ customContentDir: customDir, contentRoot: contentDir })
+  const basePrice = loaderMod.loadRealPricePack({ customContentDir: null, contentRoot: contentDir }).length
+  const baseHigher = loaderMod.loadRealHigherPack({ customContentDir: null, contentRoot: contentDir }).length
+  const baseHerd = loaderMod.loadRealHerdPack({ customContentDir: null, contentRoot: contentDir }).length
+  const baseTakes = loaderMod.loadRealTakesPack({ customContentDir: null, contentRoot: contentDir }).length
+
+  console.log('=== BOTTO! · Controlla contenuti personali (anti-spoiler) ===')
+  console.log(`  Cartella controllata: ${customDir}`)
+  if (!report.dirExists) {
+    console.log('  Cartella contenuti-personali non presente: attivo solo il catalogo base.')
+    console.log('=== CONTROLLO COMPLETATO (0 errori) ===')
+    process.exit(0)
+  }
+  const c = report.counts
+  console.log(`  price:  ${basePrice} base + ${c.price} personali = ${basePrice + c.price} giocabili`)
+  console.log(`  higher: ${baseHigher} base + ${c.higher} personali = ${baseHigher + c.higher} coppie`)
+  console.log(
+    `  herd:   ${baseHerd} base + ${c.herdGregge + c.herdGemello} personali (${c.herdGregge} gregge, ${c.herdGemello} gemello) = ${baseHerd + c.herdGregge + c.herdGemello} domande`,
+  )
+  console.log(`  takes:  ${baseTakes} base + ${c.takes} personali = ${baseTakes + c.takes} affermazioni`)
+  console.log(
+    `  T08:    ${c.year} year · ${c.roll} roll · ${c.sketch} sketch · ${c.age} age · ${c.frames} frames (esempi/ sempre ignorata)`,
+  )
+  const errIssues = report.issues.filter((i) => i.severity === 'error')
+  if (errIssues.length > 0) {
+    console.error(`  ERRORI TROVATI (${errIssues.length}) — le righe difettose vengono scartate preservando il resto:`)
+    for (const issue of errIssues) {
+      console.error(`   - ${issue.file}:${issue.line}: ${issue.message}`)
+    }
+    process.exit(1)
+  }
+  console.log('=== CONTROLLO CONTENUTI PERSONALI SUPERATO (0 errori) ===')
+  process.exit(0)
+}
+
 const basePrice = readJsonArray('price/pack.json')
 const basePricePlayable = basePrice.filter((q) => (q.destination ?? (q.assetId === 'item-23' ? 'tutorial' : 'ordinary')) !== 'tutorial')
 const baseHigher = readJsonArray('higher/pack.json')
@@ -243,6 +282,8 @@ const counts = {
   year: 0,
   roll: 0,
   sketch: 0,
+  age: 0,
+  frames: 0,
 }
 
 console.log('=== BOTTO! · Controlla contenuti personali (anti-spoiler) ===')
@@ -501,10 +542,12 @@ if (rollFile) {
   }
 }
 
-// 7. sketch/*.txt (pronto per T08-C)
+// 7. sketch/*.txt (T08-C)
 const sketchDir = resolve(customDir, 'sketch')
 if (existsSync(sketchDir) && statSync(sketchDir).isDirectory()) {
-  const files = readdirSync(sketchDir).filter((f) => f.toLowerCase().endsWith('.txt')).sort()
+  const files = readdirSync(sketchDir)
+    .filter((f) => f.toLowerCase().endsWith('.txt') && !f.toUpperCase().startsWith('LEGGIMI'))
+    .sort()
   for (const fname of files) {
     const relName = `sketch/${fname}`
     const seenWords = new Set()
@@ -528,13 +571,120 @@ if (existsSync(sketchDir) && statSync(sketchDir).isDirectory()) {
   }
 }
 
+// 8. age.csv / age.tsv (T08-D — zero spoiler su date o età!)
+function parseIsoDateStrict(raw) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(raw ?? '').trim())
+  if (!m) return null
+  const y = Number.parseInt(m[1], 10)
+  const mo = Number.parseInt(m[2], 10)
+  const d = Number.parseInt(m[3], 10)
+  const dt = new Date(Date.UTC(y, mo - 1, d))
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null
+  return { y, mo, d }
+}
+
+const ageFile = findFirstExisting(customDir, ['age.csv', 'age.tsv'])
+if (ageFile) {
+  const relName = basename(ageFile)
+  const table = parseUtf8Table(readFileSync(ageFile, 'utf8'))
+  const missing = ['nome', 'data_nascita', 'data_foto', 'indizio', 'fonte', 'foto'].filter(
+    (h) => !table.headers.includes(h),
+  )
+  if (table.headers.length > 0 && missing.length > 0) {
+    issues.push({ file: relName, line: 1, message: `intestazioni obbligatorie mancanti: ${missing.join(', ')}` })
+  } else {
+    const seenAge = new Set()
+    for (const row of table.rows) {
+      const nome = row.values.nome ?? ''
+      const birth = parseIsoDateStrict(row.values.data_nascita ?? '')
+      const photo = parseIsoDateStrict(row.values.data_foto ?? '')
+      const indizio = row.values.indizio ?? ''
+      const fonte = row.values.fonte ?? ''
+      const foto = row.values.foto ?? ''
+      if (nome.length < 2) {
+        issues.push({ file: relName, line: row.line, message: 'campo "nome" obbligatorio' })
+        continue
+      }
+      if (!birth || !photo) {
+        issues.push({ file: relName, line: row.line, message: 'data_nascita e data_foto devono essere date reali YYYY-MM-DD' })
+        continue
+      }
+      let computed = photo.y - birth.y
+      if (photo.mo < birth.mo || (photo.mo === birth.mo && photo.d < birth.d)) computed -= 1
+      if (computed < 0 || computed > 130) {
+        issues.push({ file: relName, line: row.line, message: 'date incoerenti tra nascita e scatto' })
+        continue
+      }
+      if (indizio.length < 4 || fonte.length < 2) {
+        issues.push({ file: relName, line: row.line, message: 'campi "indizio" e "fonte" obbligatori' })
+        continue
+      }
+      const mediaRes = resolveSafeCustomMedia(mediaDir, foto)
+      if (!mediaRes.ok) {
+        issues.push({ file: relName, line: row.line, message: mediaRes.message })
+        continue
+      }
+      const key = `${normalizeKey(nome)}|${normalizeKey(foto)}`
+      if (seenAge.has(key)) {
+        issues.push({ file: relName, line: row.line, message: 'ritratto duplicato nel file personale' })
+        continue
+      }
+      seenAge.add(key)
+      counts.age += 1
+    }
+  }
+}
+
+// 9. frames.csv / frames.tsv (T08-E — 3 foto obbligatorie in media/, zero spoiler sul titolo!)
+const framesFile = findFirstExisting(customDir, ['frames.csv', 'frames.tsv'])
+if (framesFile) {
+  const relName = basename(framesFile)
+  const table = parseUtf8Table(readFileSync(framesFile, 'utf8'))
+  const missing = ['titolo', 'categoria', 'foto_1', 'foto_2', 'foto_3', 'fonte'].filter(
+    (h) => !table.headers.includes(h),
+  )
+  if (table.headers.length > 0 && missing.length > 0) {
+    issues.push({ file: relName, line: 1, message: `intestazioni obbligatorie mancanti: ${missing.join(', ')}` })
+  } else {
+    const seenFrames = new Set()
+    for (const row of table.rows) {
+      const titolo = row.values.titolo ?? ''
+      const categoria = row.values.categoria ?? ''
+      const fonte = row.values.fonte ?? ''
+      if (titolo.length < 2 || categoria.length < 2 || fonte.length < 2) {
+        issues.push({ file: relName, line: row.line, message: 'campi "titolo", "categoria" e "fonte" obbligatori' })
+        continue
+      }
+      let mediaBad = false
+      for (const col of ['foto_1', 'foto_2', 'foto_3']) {
+        const res = resolveSafeCustomMedia(mediaDir, row.values[col] ?? '')
+        if (!res.ok) {
+          issues.push({ file: relName, line: row.line, message: `${col}: ${res.message}` })
+          mediaBad = true
+          break
+        }
+      }
+      if (mediaBad) continue
+      const key = normalizeKey(titolo)
+      if (seenFrames.has(key)) {
+        issues.push({ file: relName, line: row.line, message: 'opera duplicata nel file personale' })
+        continue
+      }
+      seenFrames.add(key)
+      counts.frames += 1
+    }
+  }
+}
+
 console.log(`  price:  ${basePricePlayable.length} base + ${counts.price} personali = ${basePricePlayable.length + counts.price} giocabili`)
 console.log(`  higher: ${baseHigher.length} base + ${counts.higher} personali = ${baseHigher.length + counts.higher} coppie`)
 console.log(
   `  herd:   ${baseHerd.length} base + ${counts.herdGregge + counts.herdGemello} personali (${counts.herdGregge} gregge, ${counts.herdGemello} gemello) = ${baseHerd.length + counts.herdGregge + counts.herdGemello} domande`,
 )
 console.log(`  takes:  ${baseTakes.length} base + ${counts.takes} personali = ${baseTakes.length + counts.takes} affermazioni`)
-console.log(`  futuri: ${counts.year} year · ${counts.roll} roll · ${counts.sketch} sketch (esempi/ sempre ignorata)`)
+console.log(
+  `  T08:    ${counts.year} year · ${counts.roll} roll · ${counts.sketch} sketch · ${counts.age} age · ${counts.frames} frames (esempi/ sempre ignorata)`,
+)
 
 if (issues.length > 0) {
   console.error(`  ERRORI TROVATI (${issues.length}) — le righe difettose vengono scartate preservando il resto:`)

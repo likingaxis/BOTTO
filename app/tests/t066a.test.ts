@@ -214,7 +214,7 @@ describe('T06.6-A · B1 (voto 1ª domanda), B3 (QR/pausa), B8 (ritmo +10s) e con
     }
   })
 
-  it('B8 + Contratto telefono: tempi dinamici 7s/11s, classifica 8s, Regia "Altri 10 s" solo dopo chiusura, compagni pubblici e zero leak su Hot Take', () => {
+  it('B8 + Contratto telefono: tempi dinamici 4,8s/8s, classifica 8s, Regia "Altri 10 s" solo dopo chiusura, compagni pubblici e zero leak su Hot Take', () => {
     let fakeNow = 1_700_000_000_000
     const dbPath = makeTempDb()
     const db = new BottoDatabase(dbPath)
@@ -273,9 +273,19 @@ describe('T06.6-A · B1 (voto 1ª domanda), B3 (QR/pausa), B8 (ritmo +10s) e con
     engine.handleAnswer(p3.playerId, { kind: 'answer', game: 'higher', sessionId: sid, roundId: open1.roundId!, stepId: open1.stepId!, commandId: 'a3', payload: { pick: wrong0 } })
     engine.handleAnswer(p4.playerId, { kind: 'answer', game: 'higher', sessionId: sid, roundId: open1.roundId!, stepId: open1.stepId!, commandId: 'a4', payload: { pick: wrong0 } })
 
+    const locked = engine.getTvSnapshot()!
+    expect(locked.phase).toBe('locked')
+    expect((locked.closesAtMs ?? 0) - fakeNow).toBe(1700)
+    expect(locked.board).toMatchObject({reveal:null,lockedPicks:{[p1.playerId]:correct0,[p3.playerId]:wrong0}})
+    expect(JSON.stringify(locked)).not.toMatch(/correctPick|valueB|winnerPlayerIds/)
+    expect(locked.players.every(p=>p.points===0 && p.lastDelta===0)).toBe(true)
+    expect(engine.getPlayerSnapshot(p1.playerId)!.lastOutcome).toBeNull()
+    expect(engine.getAdminSnapshot()!.actions).not.toContain('extendReveal10')
+    expect(db.listLedger(sid)).toHaveLength(0)
+    engine.handleAdminControl({kind:'admin',sessionId:sid,commandId:'lock1',expectedRevision:locked.revision,action:'skip'})
     const rev1 = engine.getTvSnapshot()!
     expect(rev1.phase).toBe('reveal')
-    expect((rev1.closesAtMs ?? 0) - fakeNow).toBe(11_000)
+    expect((rev1.closesAtMs ?? 0) - fakeNow).toBe(4_800)
     expect(engine.getAdminSnapshot()!.actions).toContain('extendReveal10')
 
     // Verifica compagni con stessa scelta sul telefono (Alice vede Bruno, Chiara vede Dario)
@@ -297,7 +307,7 @@ describe('T06.6-A · B1 (voto 1ª domanda), B3 (QR/pausa), B8 (ritmo +10s) e con
       action: 'extendReveal10',
     })
     expect(ext1.ok).toBe(true)
-    expect((engine.getTvSnapshot()!.closesAtMs ?? 0) - fakeNow).toBe(19_000)
+    expect((engine.getTvSnapshot()!.closesAtMs ?? 0) - fakeNow).toBe(12_800)
 
     // Pausa e ripresa in reveal: zero doppio accredito!
     const ledgerBeforePause = db.listLedger(sid).length
@@ -305,7 +315,7 @@ describe('T06.6-A · B1 (voto 1ª domanda), B3 (QR/pausa), B8 (ritmo +10s) e con
     engine.handleAdminControl({ kind: 'admin', sessionId: sid, commandId: 'r-rev', expectedRevision: 1, action: 'resume' })
     expect(db.listLedger(sid).length).toBe(ledgerBeforePause)
 
-    // Q2: tutti indovinano (esito ordinario) -> reveal = 7s!
+    // Q2: tutti indovinano (unanimità) -> 8s
     engine.handleAdminControl({ kind: 'admin', sessionId: sid, commandId: 'adv-q2', expectedRevision: 1, action: 'skip' })
     const open2 = engine.getTvSnapshot()!
     expect(open2.phase).toBe('open')
@@ -320,9 +330,12 @@ describe('T06.6-A · B1 (voto 1ª domanda), B3 (QR/pausa), B8 (ritmo +10s) e con
         payload: { pick: correct1 },
       })
     }
+    expect(engine.getTvSnapshot()!.phase).toBe('locked')
+    expect(engine.getPlayerSnapshot(p1.playerId)!.lastOutcome).toBeNull()
+    engine.handleAdminControl({kind:'admin',sessionId:sid,commandId:'lock2',expectedRevision:engine.getTvSnapshot()!.revision,action:'skip'})
     const rev2 = engine.getTvSnapshot()!
     expect(rev2.phase).toBe('reveal')
-    expect((rev2.closesAtMs ?? 0) - fakeNow).toBe(7_000)
+    expect((rev2.closesAtMs ?? 0) - fakeNow).toBe(8_000)
 
     // Classifica -> 8s!
     engine.handleAdminControl({ kind: 'admin', sessionId: sid, commandId: 'adv-std', expectedRevision: 1, action: 'skip' })

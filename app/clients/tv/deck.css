@@ -456,8 +456,49 @@
 .shelf [data-game='cups'] .art {
   --wash: #9fcaff;
 }
+.shelf [data-game='year'] .art {
+  --wash: #ffe699;
+}
+.shelf [data-game='roll'] .art {
+  --wash: #99ebff;
+}
+.shelf [data-game='sketch'] .art {
+  --wash: #ffd2b3;
+}
+.shelf [data-game='age'] .art {
+  --wash: #ffdf9e;
+}
+.shelf [data-game='frames'] .art {
+  --wash: #b8d3ff;
+}
 .shelf:is([data-count='5'], [data-count='6']) {
   width: 78%;
+}
+.shelf:is([data-count='8'], [data-count='9'], [data-count='10'], [data-count='11'], [data-count='12']) {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 11.4cqw;
+  align-items: stretch;
+  gap: 1.05cqw;
+  width: 91%;
+}
+.shelf:is([data-count='8'], [data-count='9'], [data-count='10'], [data-count='11'], [data-count='12']) .tile {
+  width: 100%;
+  height: 11.4cqw;
+  border-radius: 1.75cqw;
+  padding: 0.24cqw;
+}
+.shelf:is([data-count='8'], [data-count='9'], [data-count='10'], [data-count='11'], [data-count='12']) .art {
+  height: 58%;
+  border-radius: 1.5cqw 1.5cqw 0.7cqw 0.7cqw;
+}
+.shelf:is([data-count='8'], [data-count='9'], [data-count='10'], [data-count='11'], [data-count='12']) .tile strong {
+  font-size: 1.42cqw;
+  margin: 0.42cqw 0 0.14cqw;
+  letter-spacing: -0.04cqw;
+}
+.shelf:is([data-count='8'], [data-count='9'], [data-count='10'], [data-count='11'], [data-count='12']) .tile small {
+  font-size: 1.02cqw;
 }
 .shelf:is([data-count='1'], [data-count='2'], [data-count='3']) .tile {
   width: 27cqw;
@@ -702,6 +743,14 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.5cqw;
   width: 100%;
+}
+.preferences .tv-game-toggles.is-many {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.36cqw;
+}
+.preferences .tv-game-toggles.is-many .tv-game-toggle {
+  font-size: 1.05cqw;
+  padding: 0.25cqw 0.35cqw;
 }
 .preferences .tv-game-toggle {
   display: flex;

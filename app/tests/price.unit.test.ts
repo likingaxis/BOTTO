@@ -98,7 +98,7 @@ describe('priceGameModule pure rules & privacy', () => {
     expect(outcome.facts.some((f) => f.id === 'price.exact')).toBe(true)
   })
 
-  it('never leaks priceCents, sourceUrl, or other estimates before reveal', () => {
+  it('keeps a single estimate private and hides the solution until reveal', () => {
     let state = priceGameModule.create(
       {
         sessionId: 's1',
@@ -119,6 +119,15 @@ describe('priceGameModule pure rules & privacy', () => {
       expect(boardJson).not.toContain('4200')
       expect(boardJson).toContain('"reveal":null')
     }
+
+    state = priceGameModule.answer(state, 'p2', { cents: 100000000 }).state
+    expect(priceGameModule.board(state, 'open')).not.toHaveProperty('preview')
+    const locked = priceGameModule.board(state, 'locked')
+    expect(locked).toMatchObject({
+      reveal: null,
+      preview: [{ playerId: 'p1', cents: 4200 }, { playerId: 'p2', cents: 100000000 }],
+    })
+    expect(JSON.stringify(locked)).not.toMatch(/5000|secret-listing|diffCents|closestPlayerIds/)
 
     const revealBoard = JSON.stringify(priceGameModule.board(state, 'reveal'))
     expect(revealBoard).toContain('"targetPriceCents":5000')

@@ -119,6 +119,21 @@
 .tile[data-game='price'] {
   --panorama: url(/assets/icons/party/carnival.webp);
 }
+.tile[data-game='year'] {
+  --panorama: url(/assets/icons/party/theatre.webp);
+}
+.tile[data-game='roll'] {
+  --panorama: url(/assets/icons/party/beach.webp);
+}
+.tile[data-game='sketch'] {
+  --panorama: url(/assets/icons/party/atelier.webp);
+}
+.tile[data-game='age'] {
+  --panorama: url(/assets/icons/party/diner.webp);
+}
+.tile[data-game='frames'] {
+  --panorama: url(/assets/icons/party/disco.webp);
+}
 .tile[data-action='start-party'] {
   --panorama: url(/assets/icons/party/theatre.webp);
 }

@@ -1,5 +1,7 @@
 # BOTTO! · Documento tecnico e direzione artistica
 
+> Per la direzione attuale prevale la [Design Bible](../BOTTO-DESIGN-BIBLE.md). Per i dati effettivi resta valido il contratto operativo del progetto. Il [piano T10-B.1](../ROADMAP-T10.md#t10-b1) descrive il lavoro previsto.
+
 **Revisione 0.4 · 28 dicembre 2026 · Festa del 31 dicembre 2026**  
 Per Luca, per chi cura l’integrazione e per gli agenti incaricati dei singoli moduli. Il documento descrive il gioco da costruire. La [revisione T02-A](../turni/T02-A-esito.md) distingue le funzioni provate dalle specifiche ancora da realizzare.
 

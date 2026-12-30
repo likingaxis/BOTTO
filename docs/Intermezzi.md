@@ -1,5 +1,7 @@
 # BOTTO! · La slot delle bande
 
+> Per la direzione attuale prevale la [Design Bible](../BOTTO-DESIGN-BIBLE.md). Il §14 distingue Bicchieri come extra previsto, la slot con gratta e vinci e il comando del dado. Il [piano T10-B.1](../ROADMAP-T10.md#t10-b1) descrive il lavoro previsto.
+
 **Scelta approvata da Luca · proposta 3 · logica implementata, rifinitura T04.** Intermezzo per la Serata, obiettivo 20 secondi, attualmente 22 a timer pieni. Si gioca con almeno tre partecipanti idonei. I valori di bilanciamento restano da collaudare.
 
 ## Come si gioca

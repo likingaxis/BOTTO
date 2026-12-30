@@ -1,0 +1,3 @@
+nome,data_nascita,data_foto,indizio,fonte,foto
+# ESEMPIO — NON viene caricato in partita. Copia in ../age.csv e metti la foto in ../media/
+"Marco Esempio",1990-05-15,2020-08-20,"Personaggio fittizio di prova","Archivio demo",esempio-ritratto.jpg

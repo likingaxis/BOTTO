@@ -1,7 +1,15 @@
+import './pointer/index.js'
+import { HIGHER_INTRO_DURATION_MS } from '../../games/higher/public.js'
+import './album.css'
+import './social.css'
+import './spotlight.css'
+import './cups.css'
+import { awardScene } from '../../shared/ceremony.js'
+import { playerInk } from '../../shared/controller.js'
 import { priceExample, updateExample } from './lesson.js'
 import { PRICE_EXAMPLE_MS } from '../../games/price/public.js'
 import { guide, head, lessonBody, symbol } from './lessons.js'
-import { GAME_TUTORIAL_SLOTS, type LessonId } from './copy.js'
+import { type LessonId } from './copy.js'
 import './deck.css'
 import './show.css'
 import './motion.css'
@@ -10,6 +18,10 @@ import './scenery.css'
 import './console.css'
 import './spectators.css'
 import './studio.css'
+import './belvedere.css'
+import './channels.css'
+import './curtain.css'
+import './bonus.css'
 import { navigate, rememberTile, installTilt } from './navigation.js'
 import { priceView } from './price.js'
 import type {
@@ -157,8 +169,8 @@ async function fetchHostInfo(): Promise<void> {
   render()
 }
 
-async function sendSessionRequest(body: Record<string, unknown>): Promise<void> {
-  if (busyAction) return
+async function sendSessionRequest(body: Record<string, unknown>): Promise<boolean> {
+  if (busyAction) return false
   busyAction = true
   uiError = null
   render()
@@ -171,11 +183,12 @@ async function sendSessionRequest(body: Record<string, unknown>): Promise<void> 
     const data = (await res.json()) as { ok: boolean; message?: string }
     if (!data.ok) {
       uiError = data.message ?? 'Operazione non riuscita.'
-    } else {
-      await fetchHostInfo()
     }
+    await fetchHostInfo()
+    return data.ok
   } catch {
     uiError = 'Errore di comunicazione con il server locale.'
+    return false
   } finally {
     busyAction = false
     render()
@@ -286,7 +299,7 @@ function renderSettings(): string {
   } else if (settingsTab === 'party') {
     const enabledSet = new Set(d.party.enabledGames ?? ALL_PARTY_GAMES)
     const selectableGames = (hostInfo?.availableGames ?? []).map((g) => g.id)
-    const gameList = selectableGames.length > 0 ? selectableGames : ALL_PARTY_GAMES
+    const gameList = hostInfo ? selectableGames : ALL_PARTY_GAMES
     body = `
 
       <label class="tv-setting-row">
@@ -317,15 +330,15 @@ function renderSettings(): string {
         </select>
       </label>
       <div class="tv-setting-row game-picker">
-        <span>Includi nella Serata</span>
-        <div class="tv-game-toggles">
+        <span>Includi nella Serata (${gameList.filter(g => g !== "cups").length} giochi${gameList.includes("cups") ? " + extra" : ""})</span>
+        <div class="tv-game-toggles ${gameList.length > 7 ? 'is-many' : ''}">
           ${gameList
             .map((gid) => {
               const checked = enabledSet.has(gid)
               return `
                 <label class="tv-game-toggle ${checked ? 'on' : ''}">
                   <input type="checkbox" data-toggle-game="${escapeHtml(gid)}" ${checked ? 'checked' : ''} />
-                  <img alt="" src="${escapeHtml(GAME_ICONS[gid] ?? '')}"><span>${escapeHtml(GAME_TITLES[gid] ?? gid)}</span><i aria-hidden="true">${checked ? '✓' : '–'}</i>
+                  <img alt="" src="${escapeHtml(GAME_ICONS[gid] ?? '')}"><span>${gid === "cups" ? "Extra · " : ""}${escapeHtml(GAME_TITLES[gid] ?? gid)}</span><i aria-hidden="true">${checked ? '✓' : '–'}</i>
                 </label>
               `
             })
@@ -336,7 +349,8 @@ function renderSettings(): string {
   } else {
     body = `
       <div class="tv-setting-row"><span>Indirizzo LAN telefoni</span><strong style="color:#006e90;">${escapeHtml(hostInfo?.lanUrl ?? '—')}</strong></div>
-      <div class="tv-setting-row"><span>Contenuti pronti</span><span class="tv-subtitle">Prezzo: ${diag?.priceQuestions ?? 0} · Alto/basso: ${diag?.higherQuestions ?? 0} · Hot Take: ${diag?.takesQuestions ?? 0} · Alveare: ${diag?.herdQuestions ?? 0}</span></div>
+      <div class="tv-setting-row"><span>Giochi storici</span><span class="tv-subtitle">Prezzo: ${diag?.priceQuestions ?? 0} · Alto/basso: ${diag?.higherQuestions ?? 0} · Hot Take: ${diag?.takesQuestions ?? 0} · Alveare: ${diag?.herdQuestions ?? 0}</span></div>
+      <div class="tv-setting-row"><span>Espansioni T08</span><span class="tv-subtitle">Anno: ${diag?.yearQuestions ?? 0} · Rullino: ${diag?.rollPrompts ?? 0} · Tratto: ${diag?.sketchWords ?? 0} · Età: ${diag?.agePortraits ?? 0} · Fotogrammi: ${diag?.framesWorks ?? 0}</span></div>
       <div class="tv-setting-row"><span>Clip audio Canzoni</span><span class="tv-subtitle">${diag?.songClips ?? 0} clip locali ${(diag?.songClips ?? 0) === 0 ? '(canale nascosto automaticamente)' : ''}</span></div>
       <div class="tv-setting-row"><span>Salvataggi automatici</span><span class="tv-subtitle">${diag?.backupsCount ?? 0} copie locali</span></div>
     `
@@ -498,9 +512,12 @@ function renderSavedSessions(): string {
 }
 
 function renderPiazza(): string {
-  const games = hostInfo?.availableGames ?? []
+  const games = (hostInfo?.availableGames ?? []).filter(g => g.id !== 'cups')
+  const inGrid = [3, 5, 7, 11].includes(games.length)
+  const dice = games.length < 2 ? '' : `<button class="${inGrid ? 'tile' : 'btn'} lucky" data-action="lucky" ${busyAction ? 'disabled' : ''}>
+    <div class="art"><i aria-hidden="true"></i></div><strong>A caso</strong>${inGrid ? '<small>Un gioco a sorpresa</small>' : ''}</button>`
   return `${head('La Piazza', soundButton())}
-    <div class="shelf" data-count="${games.length}">
+    <div class="shelf" data-count="${games.length + Number(inGrid)}">
       ${
         games
           .map(
@@ -513,10 +530,11 @@ function renderPiazza(): string {
           )
           .join('') || '<p>Nessun gioco disponibile.</p>'
       }
+      ${inGrid ? dice : ''}
     </div>
     ${games.length >= 5 && games.length <= 7 ? '<div class="spectators" aria-hidden="true"><i></i><i></i></div>' : ''}
     <footer class="dock"><button class="btn" data-action="back-home">${symbol('back')} Indietro</button>
-    <span>${escapeHtml(uiError ?? 'Scegli un gioco per aprire la sala.')}</span>
+    ${!inGrid && dice && !uiError ? dice : `<span>${escapeHtml(uiError ?? (games.length ? 'Scegli un gioco per aprire la sala.' : 'Controlla i contenuti in Impostazioni.'))}</span>`}
     <button class="btn" data-action="open-settings">${symbol('settings')}Impostazioni</button></footer>`
 }
 
@@ -577,7 +595,7 @@ function renderLobby(snap: TvSnapshot): string {
       const statusLabel = statusKind === 'offline' ? 'Offline' : statusKind === 'paused' ? 'In pausa' : ''
       return `<div class="guest ${p.name.length > 15 ? 'long-name' : ''} ${previousGuests.has(p.playerId) ? '' : 'arrived'} ${statusKind ? 'away' : ''}">
       <div class="figurine">${renderAvatarVisual(p, 'var(--face)', 'calc(var(--face)*.65)')}</div>
-      <span class="guest-name" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</span>${statusKind ? `<small class="guest-status status-${statusKind}">${statusLabel}</small>` : ''}</div>`
+      <span class="guest-name" style="color:${playerInk(p)}" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</span>${statusKind ? `<small class="guest-status status-${statusKind}">${statusLabel}</small>` : ''}</div>`
     })
     .join('')
   previousGuests = new Set(snap.players.map((p) => p.playerId))
@@ -621,6 +639,31 @@ function renderQrOverlay(snap: TvSnapshot): string {
   `
 }
 
+// Use the step clock, so a quiet room still turns pages and a pause freezes the album.
+let albumClock: { key: string; total: number; left: number } | undefined
+const studioDuration: Record<string,number> = { roll:9000, sketch:11000, takes:12000, herd:8000, hues:8000, song:7000, year:7000, frames:8000, age:8000, cups:6000 }
+function syncStudioCue(snap: TvSnapshot) {
+  const cue = uiLayer.querySelector<HTMLElement>('.studio-tutorial')
+  if (!cue) return
+  const left = snap.paused ? snap.remainingMs ?? 0 : (snap.closesAtMs ?? 0) - clock.now()
+  const duration = studioDuration[snap.game ?? ''] ?? 0
+  const beat = left > duration - 1050 ? 'intro' : left <= 850 ? 'start' : left <= 1750 ? 'ready' : 'demo'
+  if (cue.dataset.beat !== beat) cue.dataset.beat = beat
+}
+
+function syncAlbum(snap: TvSnapshot) {
+  const pages = uiLayer.querySelectorAll<HTMLElement>('.album-page')
+  if (pages.length < 2) return
+  const key = [snap.sessionId, snap.roundId, snap.stepId, snap.phase].join('/')
+  const left = snap.paused ? snap.remainingMs ?? 0 : Math.max(0, (snap.closesAtMs ?? 0) - clock.now())
+  if (albumClock?.key !== key) albumClock = {key, total: left, left}
+  if (left > albumClock.left + 500) albumClock.total += left - albumClock.left
+  albumClock.left = left
+  const interval = snap.phase === 'reveal' ? albumClock.total / pages.length : 5000
+  const index = Math.floor(Math.max(0,albumClock.total-left) / Math.max(1,interval)) % pages.length
+  pages.forEach((p,i) => { if (p.hidden !== (i !== index)) p.hidden = i !== index })
+}
+
 function renderGame(snap: TvSnapshot): string {
   const secs = clock.remainingSeconds(snap.closesAtMs, snap.paused, snap.remainingMs)
   const urgent = secs !== null && secs <= 5 && snap.phase === 'open' && !snap.paused
@@ -651,7 +694,7 @@ function renderGame(snap: TvSnapshot): string {
         <div class="brand-mark tv-brand">BOTTO!</div>
         ${snap.paused ? `<span class="pill tv-pill pill-paused" role="status">IN PAUSA</span>` : isDemo ? `<span class="pill tv-pill pill-demo">DEMO LOCALE</span>` : ''}
       </div>
-      <div class="game-name">${escapeHtml(heading)}${showQuestionCounter ? `<small>${snap.questionIndex} / ${snap.questionTotal}</small>` : ''}</div>
+      <div class="game-name">${snap.game==='cards' && ['open','reveal'].includes(snap.phase)?`<img src="/assets/icons/party/${isSlot?'cherry':'chest'}.webp" alt="">`:''}${(snap.game === 'higher' || studioDuration[snap.game ?? '']) && ['open','locked','reveal'].includes(snap.phase) ? `<img src="/assets/icons/${snap.game}.svg" alt="">` : ''}${escapeHtml(heading)}${showQuestionCounter ? `<small>${snap.questionIndex} / ${snap.questionTotal}</small>` : ''}</div>
       <div class="tv-timer-ring tabular ${urgent ? 'urgent' : ''} ${snap.paused ? 'paused' : ''}">
         ${secs !== null ? secs : '–'}
       </div>
@@ -666,13 +709,15 @@ function renderGame(snap: TvSnapshot): string {
 
     <footer class="tv-footer" style="height:8.2cqw;">
       <div class="tv-bottom-pill">
-        <p class="tv-question-text">${escapeHtml(promptText)}</p>
+        <p class="tv-question-text" data-length="${promptText.length > 50 ? 'xl' : promptText.length > 35 ? 'long' : 'short'}">${escapeHtml(promptText)}</p>
         <div class="tv-counter-badge tabular">${escapeHtml(counterText)}</div>
       </div>
     </footer>
   `
 }
 
+let priorOrder:string[]=[]
+let sourceOrder:string[]=[]
 let previousRanks = new Map<string, number>()
 let gains = new Map<string, number>()
 let lastTable = '',
@@ -681,16 +726,19 @@ function rankings(s: TvSnapshot, end: boolean) {
   const key = [s.sessionId, s.roundId, s.stepId, s.phase].join('/')
   if (lastSession !== s.sessionId) {
     previousRanks.clear()
+    priorOrder=[]
     lastSession = s.sessionId
   }
   const rows = [...s.players].sort((a, b) => a.rank - b.rank)
   if (key !== lastTable) {
     gains = new Map(rows.map((p) => [p.playerId, (previousRanks.get(p.playerId) ?? p.rank) - p.rank]))
+    sourceOrder = priorOrder
+    priorOrder = rows.map(p=>p.playerId)
     lastTable = key
   }
   previousRanks = new Map(rows.map((p) => [p.playerId, p.rank]))
   const top = rows.filter((p) => p.rank <= 3)
-  const rest = top.length <= 3 ? rows.slice(top.length) : rows
+  const champions = rows.filter((p) => p.rank === 1)
   // The biggest positive movement gets the single reaction. Ties follow the displayed order.
   const fastest = rows.reduce<(typeof rows)[number] | undefined>((best, p) => {
     const climb = gains.get(p.playerId) ?? 0
@@ -706,24 +754,59 @@ function rankings(s: TvSnapshot, end: boolean) {
     const gain = gains.get(p.playerId) ?? 0
     return `<em>${gain > 0 ? '▲ ' + gain : ''}</em><small>${p.lastDelta > 0 ? '+' + p.lastDelta : p.lastDelta || ''}${p.lastDelta ? ' pt' : ''}</small>`
   }
-  const podium =
-    top.length <= 3
-      ? [top[1], top[0], top[2]]
-          .map((p) =>
-            p
-              ? `<article data-place="${p.rank}" data-reaction="${reaction(p)}">
+
+  // Classifica finale: valorizza sempre il vincitore o TUTTI gli ex aequo (anche se > 3!) prima della lista completa.
+  const useFinalTieHero = end && (champions.length >= 2 || top.length > 3 || rows.length===1)
+  const usePodium = end && !useFinalTieHero && top.length <= 3 && top.length > 0
+  const rest = useFinalTieHero ? rows.filter(p=>p.rank!==1) : usePodium ? rows.slice(top.length) : rows
+
+  let heroHtml = ''
+  if (useFinalTieHero && champions.length > 0) {
+    const faceSize = champions.length <= 3 ? '5.1cqw' : champions.length <= 6 ? '4.1cqw' : '3.2cqw'
+    const fontSize = champions.length <= 3 ? '2.6cqw' : champions.length <= 6 ? '2.1cqw' : '1.7cqw'
+    heroHtml = `<div class="final-champions-banner ${champions.length > 4 ? 'is-many' : ''}">
+      <div class="final-champions-head">
+        <img src="/assets/icons/party/crown.webp" alt="">
+        <span>${champions.length > 1 ? `Vincitori a pari merito (${champions.length})` : 'Campione della serata!'}</span>
+        <strong class="tabular">${champions[0]!.points} pt</strong>
+      </div>
+      <div class="final-champions-row" data-many="${champions.length>6}">
+        ${champions
+          .map(
+            (c) => `<div class="final-champion-card">
+              <div class="final-champion-face">${renderAvatarVisual(c, faceSize, fontSize)}</div>
+              <b>${escapeHtml(c.name)}</b>
+            </div>`,
+          )
+          .join('')}
+      </div>
+    </div>`
+  }
+
+  const podium = usePodium
+    ? [top[1], top[0], top[2]]
+        .map((p) =>
+          p
+            ? `<article data-place="${p.rank}" data-reaction="${reaction(p)}">
     <div class="portrait">${renderAvatarVisual(p, '6cqw', '3cqw')}</div>
     <div class="podium-name"><b>${escapeHtml(p.name)}</b><strong>${p.points} pt</strong></div>
     <i>${p.rank}°</i><div class="movers">${change(p)}</div></article>`
-              : '',
-          )
-          .join('')
-      : ''
-  return `<div class="chart ${end ? 'final-chart' : ''}">
+            : '',
+        )
+        .join('')
+    : ''
+
+  const ladderCols = rest.length > 6 ? 2 : 1
+  return `<div class="chart ${end ? 'final-chart' : ''} ${useFinalTieHero ? 'has-tie-hero' : ''}">
     ${!end && fastest ? `<div class="leap" role="status">${renderAvatarVisual(fastest, '2.65cqw', '1.65cqw')}<b>${escapeHtml(fastest.name)}</b><span>▲ ${gains.get(fastest.playerId)} ${gains.get(fastest.playerId) === 1 ? 'posizione' : 'posizioni'}</span></div>` : ''}
+    ${heroHtml}
     ${podium ? `<div class="rostrum">${podium}</div>` : ''}
-    <div class="ladder" style="--lines:${Math.max(1, Math.ceil(rest.length / (rest.length > 8 ? 2 : 1)))}">
-    ${rest.map((p) => `<div class="entry" data-place="${p.rank}" data-reaction="${reaction(p)}"><i>${p.rank}°</i>${renderAvatarVisual(p, '2.18cqw', '1.4cqw')}<b>${escapeHtml(p.name)}</b>${change(p)}<strong>${p.points} pt</strong></div>`).join('')}</div>
+    ${
+      rest.length > 0
+        ? `<div class="ladder" data-cols="${ladderCols}" style="--lines:${Math.max(1, Math.ceil(rest.length / ladderCols))}">
+    ${rest.map((p, index) => `<div class="entry" data-from="${sourceOrder.indexOf(p.playerId)}" data-total="${p.points}" data-delta="${p.lastDelta}" style="--arrival:${(index % Math.ceil(rest.length / ladderCols)) * 55}ms" data-place="${p.rank}" data-reaction="${reaction(p)}"><i>${p.rank}°</i>${renderAvatarVisual(p, end ? '2.18cqw' : ladderCols === 1 ? '4.4cqw' : '3.55cqw', '1.9cqw')}<b style="color:${playerInk(p)}" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</b>${change(p)}<strong>${p.points} pt</strong></div>`).join('')}</div>`
+        : ''
+    }
     </div>`
 }
 
@@ -768,6 +851,7 @@ function renderStandingsOrEnd(snap: TvSnapshot): string {
             </button>
           `
               : `
+            <button class="btn tv-btn" data-action="end-to-piazza" data-session-id="${escapeHtml(snap.sessionId)}" ${busyAction?'disabled':''}>Torna alla Piazza</button>
             <button class="btn btn-primary tv-btn" data-action="end-to-home" data-session-id="${escapeHtml(snap.sessionId)}" ${busyAction ? 'disabled' : ''}>
               Fine · Torna alla Home
             </button>
@@ -781,7 +865,7 @@ function renderStandingsOrEnd(snap: TvSnapshot): string {
 
     <footer class="tv-footer">
       <div class="tv-subtitle">
-        ${isEnd ? '★  Applausi al podio!  ★' : '▲ Posizioni guadagnate · + Punti della manche'}
+        ${isEnd ? escapeHtml(uiError ?? '★  Applausi al podio!  ★') : '▲ Posizioni guadagnate · + Punti della manche'}
       </div>
       <span class="pill tv-pill">${snap.players.length} giocatori</span>
     </footer>
@@ -836,32 +920,35 @@ function prepareShow() {
 let lastScoreMarkup = ''
 let lastStageMarkup = ''
 function cueAward(snap: TvSnapshot) {
-  const stage = uiLayer.querySelector<HTMLElement>('.ceremony')
+  const stage = uiLayer.querySelector<HTMLElement>('.curtain-call')
   if (!stage) return
-  const step = Number(stage.dataset.stepMs)
-  const rows = stage.querySelectorAll<HTMLElement>('.tv-award-card')
-  const remaining = snap.paused
-    ? snap.remainingMs
-    : snap.closesAtMs === null
-      ? null
-      : snap.closesAtMs - clock.now()
-  const index =
-    remaining == null || step <= 0 ? rows.length : Math.max(0, rows.length + 1 - Math.ceil(remaining / step))
-  const scene = Math.min(index, rows.length)
-  if (stage.dataset.scene === String(scene)) return
-  stage.dataset.scene = String(scene)
-  stage.classList.toggle('spotlight', scene < rows.length)
-  rows.forEach((card, i) => {
-    card.hidden = scene < rows.length && i !== scene
-  })
-  const message = uiLayer.querySelector('.tv-question-text')
-  if (message)
-    message.textContent =
-      scene < rows.length ? 'Pagella ' + (scene + 1) + ' di ' + rows.length : 'Le pagelle della serata'
+  const rows = [...stage.querySelectorAll<HTMLElement>('.honour')]
+  if (!rows.length) return
+  const left = snap.paused ? snap.remainingMs ?? 0 : (snap.closesAtMs ?? 0) - clock.now()
+  const durations = rows.map(r=>Number(r.dataset.ms))
+  const scene = awardScene(durations,left)
+  const champion = rows[scene]!.dataset.title === 'true'
+  if (stage.dataset.scene !== String(scene)) {
+    const elapsed = durations.slice(scene).reduce((a,b)=>a+b,0)-left
+    if (!snap.paused && elapsed >= 0 && elapsed < 400 && (stage.dataset.scene !== undefined || elapsed < 200))
+      tvAudio.music?.play(champion ? 'win' : 'choose')
+    stage.dataset.scene = String(scene)
+    rows.forEach((card,i)=>{card.hidden = i!==scene})
+  }
+  const msg=uiLayer.querySelector('.tv-question-text')
+  const label=champion?'Il trofeo della serata':`Pagella ${scene+1} di ${rows.filter(r=>r.dataset.title!=='true').length}`
+  if(msg && msg.textContent!==label)msg.textContent=label
 }
+function syncHigherLesson(demo: HTMLElement, elapsed: number) {
+  const beat = elapsed < 1350 ? 'intro' : elapsed < 4100 ? 'one' : elapsed < 6250 ? 'two'
+    : elapsed < 8350 ? 'tap' : elapsed < 10200 ? 'answer' : elapsed < 11700 ? 'ready' : 'start'
+  if (demo.dataset.beat !== beat) demo.dataset.beat = beat
+}
+
 function exampleTime(s: TvSnapshot) {
   const left = s.paused ? s.remainingMs : s.closesAtMs === null ? null : s.closesAtMs - clock.now()
-  return Math.max(0, PRICE_EXAMPLE_MS - (left ?? PRICE_EXAMPLE_MS))
+  const duration = s.game === 'higher' ? HIGHER_INTRO_DURATION_MS : PRICE_EXAMPLE_MS
+  return Math.max(0, duration - (left ?? duration))
 }
 
 function render(): void {
@@ -884,7 +971,7 @@ function render(): void {
   frame.dataset.quality = hostInfo?.settings?.screen.quality ?? 'auto'
   const example = snap?.phase === 'intro' && snap.game === 'price' && snap.introVariant === 'first'
   if (sceneHost) {
-    sceneHost.sync(example && exampleTime(snap) < 9000 ? null : snap)
+    sceneHost.sync(snap?.game === 'price' && (snap.phase === 'draw' || (snap.phase === 'intro' && (!example || exampleTime(snap) < 9000))) ? null : snap)
   }
   syncMix()
   tvAudio.syncSongAudio(snap, socket, hostInfo?.settings?.audio?.quiz ?? 80)
@@ -892,11 +979,11 @@ function render(): void {
   if (origin === 'settings' && (snap || localScreen !== 'settings')) tvAudio.stopTests()
   if (snap) previousMenu = ''
   const tutorial =
-    snap?.phase === 'intro' && snap.game && snap.game !== 'price' && snap.game !== 'cards' ? snap.game : null
+    snap?.phase === 'intro' && snap.game && snap.game !== 'cards' ? snap.game : null
   const scene =
     snap?.phase === 'standings' || snap?.phase === 'end'
       ? 'scores'
-      : (snap?.phase === 'draw' && snap.game !== 'price') || snap?.phase === 'awards'
+      : snap?.phase === 'draw' || snap?.phase === 'awards' || snap?.phase === 'finale'
         ? snap.phase
         : (snap?.game ?? '')
   const previousSet = uiLayer.dataset.show
@@ -916,13 +1003,7 @@ function render(): void {
         : 'play'
   uiLayer.classList.toggle('botto-type', uiLayer.dataset.surface !== 'play')
   if (snap?.phase !== 'lobby') previousGuests.clear()
-  if (example) {
-    priceExample(uiLayer, exampleTime(snap), snap.paused, renderQrOverlay(snap))
-    renderDevBar()
-    syncCupsAnimation(snap, uiLayer, clock)
-    return
-  }
-  const handled = priceView(
+  const handled = !tutorial && snap?.phase !== 'draw' && snap?.phase !== 'finale' && priceView(
     uiLayer,
     snap,
     snap ? clock.remainingSeconds(snap.closesAtMs, snap.paused, snap.remainingMs) : null,
@@ -932,15 +1013,6 @@ function render(): void {
     uiLayer.querySelector(':scope > .tv-qr-overlay')?.remove()
     const badge = uiLayer.querySelector('.pr-overlay .tv-qr-overlay')
     if (badge) uiLayer.append(badge)
-    if (snap?.phase === 'intro') {
-      const message = uiLayer.querySelector('.pr-stage footer strong')
-      const lesson = GAME_TUTORIAL_SLOTS.price
-      if (message)
-        message.textContent =
-          snap.introVariant === 'recall'
-            ? lesson.recall
-            : 'Scrivi il prezzo e conferma. Più ti avvicini, più punti fai!'
-    }
     renderDevBar()
     syncCupsAnimation(snap, uiLayer, clock)
     return
@@ -968,15 +1040,47 @@ function render(): void {
     const recall = snap.introVariant === 'recall'
     const id = [snap.sessionId, snap.roundId, tutorial, snap.introVariant].join('/')
     if (uiLayer.querySelector<HTMLElement>('.tutorial')?.dataset.lesson !== id) {
-      uiLayer.innerHTML = `${head(GAME_TITLES[tutorial]!, recall ? 'Promemoria' : 'Come si gioca')}
-        <div class="guide-sheet tutorial" data-lesson="${escapeHtml(id)}">${lessonBody(tutorial, recall)}</div>
+      uiLayer.innerHTML = `${head(recall ? 'Promemoria' : 'Come si gioca', GAME_TITLES[tutorial]!)}
+        <div class="guide-sheet tutorial" data-lesson="${escapeHtml(id)}">${example ? '' : lessonBody(tutorial, recall)}</div>
         <footer class="dock"><span class="time-track" aria-hidden="true"><i></i></span><b>Si parte fra <span class="tv-timer-ring"></span> s</b></footer><div class="lesson-overlay"></div>`
     }
     const timeTrack = uiLayer.querySelector<HTMLElement>('.time-track')!
     const remaining = snap.paused
       ? (snap.remainingMs ?? 0)
       : Math.max(0, (snap.closesAtMs ?? clock.now()) - clock.now())
-    const total = Math.max(Number(timeTrack.dataset.total ?? 0), remaining, 1)
+    if (!recall && studioDuration[tutorial]) {
+      const body = uiLayer.querySelector<HTMLElement>('.tutorial')!
+      if (!body.querySelector('.studio-tutorial')) {
+        const studio = document.createElement('div')
+        studio.className = 'studio-tutorial'
+        studio.append(...body.childNodes)
+        studio.insertAdjacentHTML('beforeend', '<div class="lesson-cue" role="status"><span>Come si gioca?</span><span>Ora iniziamo il gioco</span><strong>Inizio gioco</strong></div>')
+        body.append(studio)
+      }
+      syncStudioCue(snap)
+      const elapsed=Math.max(0,studioDuration[tutorial]! - remaining)
+      for (const animation of body.getAnimations({subtree:true})) {
+        if (animation instanceof CSSAnimation && animation.animationName.startsWith('tuto-')) {
+          animation.currentTime=elapsed
+          if(snap.paused) animation.pause()
+          else animation.play()
+        }
+      }
+    }
+    if (example) priceExample(uiLayer.querySelector<HTMLElement>('.tutorial')!, exampleTime(snap), snap.paused, '')
+    if (tutorial === 'higher' && !recall) {
+      const elapsed = exampleTime(snap)
+      const demo = uiLayer.querySelector<HTMLElement>('.tuto-higher')!
+      syncHigherLesson(demo, elapsed)
+      for (const animation of demo.getAnimations({subtree: true})) {
+        if (animation instanceof CSSAnimation && animation.animationName.startsWith('lessonBay')) {
+          animation.currentTime = elapsed
+          if (snap.paused) animation.pause()
+          else animation.play()
+        }
+      }
+    }
+    const total = example ? PRICE_EXAMPLE_MS : tutorial === 'higher' && !recall ? HIGHER_INTRO_DURATION_MS : !recall && studioDuration[tutorial] ? studioDuration[tutorial]! : Math.max(Number(timeTrack.dataset.total ?? 0), remaining, 1)
     timeTrack.dataset.total = String(total)
     timeTrack.style.setProperty('--time-left', String(remaining / total))
     uiLayer.querySelector('.tv-timer-ring')!.textContent = String(secs ?? '–')
@@ -994,6 +1098,30 @@ function render(): void {
       lastScoreMarkup = scoreBody
       const chart = uiLayer.querySelector<HTMLElement>('.chart')!
       chart.dataset.stamp = stamp
+      if (!replay && snap.phase==='standings' && !snap.paused &&
+        frame.dataset.motion==='normal' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const entries=Array.from(chart.querySelectorAll<HTMLElement>('.entry'))
+        const positions=entries.map(e=>[e.offsetLeft,e.offsetTop] as const)
+        const reorder=entries.length===sourceOrder.length && entries.every(e=>Number(e.dataset.from)>=0)
+        const start=performance.now()
+        const count=(now:number)=>{
+          if (!chart.isConnected) return
+          const t=Math.max(0,Math.min(1,(now-start-140)/700))
+          entries.forEach(e=>{
+            const total=Number(e.dataset.total)
+            const label=e.querySelector('strong')
+            if(label) label.textContent=String(total-Math.round(Number(e.dataset.delta)*(1-t)**2))+' pt'
+          })
+          if(t<1) requestAnimationFrame(count)
+        }
+        requestAnimationFrame(count)
+        if(reorder) entries.forEach((e,i)=>{
+          const a=positions[Number(e.dataset.from)]!, b=positions[i]!
+          if(a===b)return
+          e.animate([{transform:'translate('+(a[0]-b[0])+'px,'+(a[1]-b[1])+'px)'},{transform:'none'}],
+            {delay:850,duration:620,fill:'backwards',easing:'cubic-bezier(.22,.8,.25,1)'})
+        })
+      }
       if (replay) {
         chart.classList.add('still-chart')
         uiLayer.querySelector('.streamers')?.remove()
@@ -1034,7 +1162,16 @@ function render(): void {
     } else {
       uiLayer.replaceChildren(next.content)
     }
+    if (snap.game === 'roll') syncAlbum(snap)
     if (!keepStage) {
+      if (snap.game === 'sketch' && !snap.paused && old?.dataset.key !== stable) {
+        const line = stage.querySelector<SVGPolylineElement>('.sketch-board-svg polyline:last-child')
+        if (line && (snap.stepName === 'draw' || snap.stepName === 'discuss') && snap.phase === 'open')
+          line.classList.add('trace-ink')
+      }
+      // Only animate on phase entry. Rejoining players and the QR toggle must not replay the verdict.
+      if (snap.game === 'higher' && !snap.paused && old?.dataset.key !== stable)
+        stage.classList.add('bay-enter')
       lastStageMarkup = markup
       if (freshDraw && !snap.paused) {
         const ms = (snap.closesAtMs ?? clock.now()) - clock.now()
@@ -1092,12 +1229,17 @@ uiLayer.addEventListener('click', (ev) => {
     const availableIds = new Set((hostInfo?.availableGames ?? []).map((g) => g.id))
     const enabledSet = new Set(s.party.enabledGames ?? ALL_PARTY_GAMES)
     const partyGames = ALL_PARTY_GAMES.filter(
-      (id) => enabledSet.has(id) && (availableIds.size === 0 || availableIds.has(id)),
+      (id) => enabledSet.has(id) && (!hostInfo || availableIds.has(id)),
     )
+    if (!partyGames.some(g => g !== 'cups')) {
+      uiError = 'Seleziona almeno un gioco in Impostazioni.'
+      render()
+      return
+    }
     void sendSessionRequest({
       action: 'start',
       mode: { kind: 'party' },
-      partyGames: partyGames.length > 0 ? [...partyGames] : ['higher', 'price', 'takes', 'herd'],
+      partyGames,
       partyLength: s.party.partyLength ?? 'short',
       intermezzo: s.party.intermezzo,
       comebackBonus: s.party.comebackBonus,
@@ -1201,6 +1343,11 @@ uiLayer.addEventListener('click', (ev) => {
     localScreen = 'home'
     render()
     uiLayer.querySelector<HTMLElement>(`[data-action="${origin}"]`)?.focus()
+  } else if (action === 'lucky') {
+    if (busyAction || localScreen !== 'piazza') return
+    const pool = (hostInfo?.availableGames ?? []).filter(g => g.id !== 'cups')
+    const game = pool[Math.floor(Math.random() * pool.length)]
+    if (game && pool.length > 1) void sendSessionRequest({ action: 'start', mode: { kind: 'single', game: game.id }, questionCount: 1 })
   } else if (action === 'start-single') {
     const game = target.dataset.game ?? 'price'
     void sendSessionRequest({ action: 'start', mode: { kind: 'single', game }, questionCount: 1 })
@@ -1212,14 +1359,13 @@ uiLayer.addEventListener('click', (ev) => {
     if (sessionId) void sendSessionRequest({ action: 'rematch', sessionId })
   } else if (action === 'end-to-piazza') {
     const sessionId = target.dataset.sessionId
-    localScreen = 'piazza'
-    if (sessionId) {
-      void sendSessionRequest({ action: 'returnToLobby', sessionId }).then(() => {
-        localScreen = 'piazza'
-        liveSnapshot = null
-        render()
-      })
-    }
+    if (!sessionId || !confirm('Tornare alla Piazza? Le foto della partita conclusa verranno eliminate.')) return
+    void sendSessionRequest({ action:'returnToLobby',sessionId }).then(ok=>{
+      if(!ok)return
+      localScreen='piazza'
+      liveSnapshot=null
+      render()
+    })
   } else if (action === 'end-to-home' || action === 'leave-to-home') {
     if (
       !confirm(
@@ -1230,17 +1376,19 @@ uiLayer.addEventListener('click', (ev) => {
     )
       return
     const sessionId = target.dataset.sessionId ?? liveSnapshot?.sessionId
-    localScreen = 'home'
     if (sessionId) {
       void sendSessionRequest({
         action: 'returnToLobby',
         sessionId,
         purgeMedia: action === 'end-to-home',
-      }).then(() => {
+      }).then((ok) => {
+        if (!ok) return
+        localScreen = 'home'
         liveSnapshot = null
         render()
       })
     } else {
+      localScreen = 'home'
       liveSnapshot = null
       render()
     }
@@ -1440,7 +1588,14 @@ setInterval(() => {
       // Warm up the real set behind the final caption, after the voice has finished.
       if (elapsed >= 9000 && canvasEl.style.display === 'none') sceneHost?.sync(snap)
     }
+    if (snap.phase === 'intro' && studioDuration[snap.game ?? '']) syncStudioCue(snap)
+    if (snap.game === 'roll') syncAlbum(snap)
     if (snap.phase === 'awards') cueAward(snap)
+    const demo = uiLayer.querySelector<HTMLElement>('.tutorial .tuto-higher')
+    if (demo) {
+      const elapsed = exampleTime(snap)
+      syncHigherLesson(demo, elapsed)
+    }
     const ring = uiLayer.querySelector('.tv-timer-ring')
     if (ring) {
       const secs = clock.remainingSeconds(snap.closesAtMs, snap.paused, snap.remainingMs)

@@ -58,6 +58,9 @@ export function navigate(root: HTMLElement, origin?: string, emblem?: DOMRect) {
     '.tile, .waiting>.guide-sheet,.guide-page>nav,.guide-page>.guide-sheet',
   )
   const first = pressed?.box
+  const manyTiles = items.length > 6
+  const staggerMs = manyTiles ? 14 : 32
+  const durMs = manyTiles ? 240 : 420
   items.forEach((el, i) => {
     const box = el.getBoundingClientRect()
     const gather = first && origin === 'home' && view === 'piazza'
@@ -71,7 +74,7 @@ export function navigate(root: HTMLElement, origin?: string, emblem?: DOMRect) {
         { transform: 'translate(0) scale(1.012)', offset: 0.79 },
         { transform: 'none' },
       ],
-      { duration: 420, delay: i * 32, easing: ease, fill: 'backwards' },
+      { duration: durMs, delay: i * staggerMs, easing: ease, fill: 'backwards' },
     )
   })
   const badge = root.querySelector<HTMLElement>('.room-game')

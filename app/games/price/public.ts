@@ -8,7 +8,7 @@ export const PRICE_MAX_CENTS = 100_000_000 // 1.000.000,00 €
 export const PRICE_OPEN_DURATION_MS = 18_000
 export const PRICE_EXAMPLE_MS = 10_000
 export const PRICE_INTRO_DURATION_MS = 5_000
-export const PRICE_DRAW_DURATION_MS = 2_500
+export const PRICE_DRAW_DURATION_MS = 4_300
 export const PRICE_REVEAL_DURATION_MS = 7_000
 export const PRICE_REVEAL_DRAMATIC_DURATION_MS = 11_000
 export const PRICE_STANDINGS_DURATION_MS = 8_000
@@ -40,6 +40,7 @@ export interface PriceBoardView {
   aspectRatio: AspectRatioKind
   answeredCount: number
   eligibleCount: number
+  preview?: { playerId: PlayerId; cents: number }[]
   reveal: PriceRevealData | null
 }
 

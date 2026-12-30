@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 120 120" role="img">
+  <title>Fotogrammi</title>
+  <defs>
+    <linearGradient id="fr-edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#355d87"/>
+      <stop offset="100%" stop-color="#132b47"/>
+    </linearGradient>
+    <linearGradient id="fr-slate" x1="0.1" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#487bb0"/>
+      <stop offset="55%" stop-color="#234873"/>
+      <stop offset="100%" stop-color="#163152"/>
+    </linearGradient>
+    <linearGradient id="fr-gold" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#fff49a"/>
+      <stop offset="55%" stop-color="#ffbe26"/>
+      <stop offset="100%" stop-color="#df790a"/>
+    </linearGradient>
+    <linearGradient id="fr-cyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7ef2ff"/>
+      <stop offset="55%" stop-color="#00b4d8"/>
+      <stop offset="100%" stop-color="#00739c"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(-5 60 62)">
+    <!-- 3D bottom bevel -->
+    <rect x="17" y="45" width="90" height="62" rx="16" fill="url(#fr-edge)"/>
+    <!-- Clapper slate body -->
+    <rect x="14" y="40" width="90" height="62" rx="16" fill="url(#fr-slate)" stroke="#ffffff" stroke-width="3.2"/>
+    <!-- Hinged top clapper arm -->
+    <g transform="rotate(-11 22 40)">
+      <rect x="14" y="21" width="90" height="19" rx="9" fill="url(#fr-slate)" stroke="#ffffff" stroke-width="3"/>
+      <path d="M27 23l-6 15h12l6-15ZM51 23l-6 15h12l6-15ZM75 23l-6 15h12l6-15Z" fill="url(#fr-gold)"/>
+    </g>
+    <!-- Lower stripe bar -->
+    <rect x="16" y="42" width="86" height="12" fill="#183457"/>
+    <path d="M24 42l6 12h12l-6-12ZM48 42l6 12h12l-6-12ZM72 42l6 12h12l-6-12Z" fill="#eef9ff"/>
+    <!-- Bright cyan play medallion in center -->
+    <circle cx="59" cy="77" r="17" fill="url(#fr-cyan)" stroke="#ffffff" stroke-width="3"/>
+    <path d="M54 69l14 8-14 8Z" fill="#ffffff" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+  </g>
+</svg>

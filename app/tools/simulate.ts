@@ -1,8 +1,13 @@
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { io, type Socket } from 'socket.io-client'
 import { createBottoServer } from '../server/app.js'
-import type { JoinResponse, PairResponse, Receipt, Snapshot } from '../shared/contracts.js'
+import type { SongQuestionPrivate } from '../games/song/server.js'
+import type { JoinResponse, PairResponse, PlayableId, Receipt, Snapshot } from '../shared/contracts.js'
 
 type TvSnapshot = Extract<Snapshot, { role: 'tv' }>
+type PlayerSnapshot = Extract<Snapshot, { role: 'player' }>
 
 function parsePlayersArg(): number {
   const idx = process.argv.indexOf('--players')
@@ -13,52 +18,74 @@ function parsePlayersArg(): number {
   return 3
 }
 
-function waitForTv(socket: Socket, predicate: (snap: TvSnapshot) => boolean, timeoutMs = 10000): Promise<TvSnapshot> {
-  return new Promise((res, rej) => {
-    const timer = setTimeout(() => {
-      socket.off('snapshot', handler)
-      rej(new Error('Timeout in attesa snapshot TV'))
-    }, timeoutMs)
-    const handler = (snap: TvSnapshot | null) => {
-      if (snap && predicate(snap)) {
-        clearTimeout(timer)
-        socket.off('snapshot', handler)
-        res(snap)
-      }
-    }
-    socket.on('snapshot', handler)
-  })
+function makeTinyJpegDataUrl(): string {
+  const buf = Buffer.from([0xff, 0xd8, 0xff, 0xda, 0x00, 0x02, 0x11, 0x22, 0xff, 0xd9])
+  return `data:image/jpeg;base64,${buf.toString('base64')}`
 }
 
-async function main(): Promise<void> {
-  const playerCount = parsePlayersArg()
-  const isFullParty = process.argv.includes('--party') || playerCount >= 10
-  console.log(
-    `[simulate] Avvio simulazione ${isFullParty ? 'Serata multi-gioco' : 'Il prezzo giusto'} con ${playerCount} giocatori...`,
-  )
-
+async function runPartyPass(params: {
+  playerCount: number
+  partyGames: PlayableId[]
+  intermezzo: 'bandSlot' | 'chests' | 'off'
+  songFailAudio?: boolean
+}): Promise<{ playedGames: string[]; playedIntermezzo: string | null; endSnap: TvSnapshot }> {
+  const simTmpDir = mkdtempSync(join(tmpdir(), 'botto-sim-song-'))
+  const simAudioPath = join(simTmpDir, 'clip-sim-01.mp3')
+  writeFileSync(simAudioPath, Buffer.from('SIM-MP3-DEMO-BYTES'))
+  const songCatalog: SongQuestionPrivate[] = [
+    {
+      id: 'song-sim-demo-01',
+      version: 1,
+      language: 'it',
+      reviewStatus: 'demo',
+      isDemo: true,
+      clipId: 'clip-sim-01',
+      audioPath: simAudioPath,
+      title: 'Canzone Demo Simulazione',
+      artist: 'Artista Demo',
+      aliases: ['Canzone Demo'],
+    },
+  ]
   const server = await createBottoServer({
     port: 0,
     dbPath: ':memory:',
+    contentProviders: {
+      song: () => songCatalog,
+    },
     timings: {
-      drawMs: 80,
-      introMs: 80,
-      openMs: 3000,
-      higherOpenMs: 3000,
-      takesVoteMs: 3000,
-      takesEstimateMs: 3000,
-      herdOpenMs: 3000,
-      herdLockMergeMs: 120,
-      huesClueMs: 3000,
-      huesGuessMs: 3000,
-      cupsPeekMs: 80,
-      cupsShuffleMsOverride: 80,
-      cupsPickMs: 3000,
-      bandScratchMs: 3000,
-      bandPullMs: 3000,
-      bandSpinMs: 120,
-      revealMs: 120,
-      standingsMs: 120,
+      drawMs: 40,
+      introMs: 40,
+      openMs: 4000,
+      higherOpenMs: 4000,
+      takesVoteMs: 4000,
+      takesEstimateMs: 4000,
+      herdOpenMs: 4000,
+      herdLockMergeMs: 60,
+      songPrepareMs: 2000,
+      songListenMs: 4000,
+      songInviteMs: 4000,
+      songPerformMs: 4000,
+      songVoteMs: 4000,
+      huesClueMs: 4000,
+      huesGuessMs: 4000,
+      cupsPeekMs: 40,
+      cupsShuffleMsOverride: 40,
+      cupsPickMs: 4000,
+      yearOpenMs: 4000,
+      rollUploadMs: 4000,
+      rollVoteMs: 4000,
+      sketchTurnMs: 4000,
+      sketchDiscussMs: 50,
+      sketchVoteMs: 4000,
+      ageFirstMs: 4000,
+      ageClueMs: 4000,
+      framesStepMs: 4000,
+      chestsChooseMs: 4000,
+      bandScratchMs: 4000,
+      bandPullMs: 4000,
+      bandSpinMs: 60,
+      revealMs: 60,
+      standingsMs: 60,
       tvDisconnectGraceMs: 5000,
     },
   })
@@ -79,25 +106,19 @@ async function main(): Promise<void> {
     })
     if (!pairRes.ok) throw new Error('Pairing regia fallito')
 
-    const startRes = isFullParty
-      ? server.engine.handleSessionRequest({
-          commandId: 'sim-start',
-          action: 'start',
-          mode: { kind: 'party' },
-          partyGames: ['higher', 'price', 'takes', 'herd', 'hues', 'cups'],
-          intermezzo: 'bandSlot',
-          questionCount: 1,
-        })
-      : server.engine.handleSessionRequest({
-          commandId: 'sim-start',
-          action: 'start',
-          mode: { kind: 'single', game: 'price' },
-          questionCount: 1,
-        })
-    if (!startRes.ok) throw new Error('Avvio sessione fallito')
+    const startRes = server.engine.handleSessionRequest({
+      commandId: `sim-start-${params.intermezzo}`,
+      action: 'start',
+      mode: { kind: 'party' },
+      partyGames: params.partyGames,
+      intermezzo: params.intermezzo,
+      questionCount: 1,
+    })
+    if (!startRes.ok) throw new Error(`Avvio sessione fallito: ${startRes.message}`)
+    const sid = startRes.sessionId
 
-    const players: { sock: Socket, join: JoinResponse }[] = []
-    for (let i = 0; i < playerCount; i += 1) {
+    const players: { sock: Socket; join: JoinResponse }[] = []
+    for (let i = 0; i < params.playerCount; i += 1) {
       const sock = io(baseUrl, { transports: ['websocket'] })
       await new Promise<void>((r) => sock.once('connect', r))
       const join = await new Promise<JoinResponse>((resolve) => {
@@ -107,157 +128,253 @@ async function main(): Promise<void> {
       players.push({ sock, join })
     }
 
-    const sendAll = async (snap: TvSnapshot, game: string, payloadFn: (idx: number) => unknown) => {
-      await Promise.all(
-        players.map(
-          (p, idx) =>
-            new Promise<void>((resolve, reject) => {
-              p.sock.emit(
-                'answer',
-                {
-                  kind: 'answer',
-                  game,
-                  sessionId: startRes.sessionId,
-                  roundId: snap.roundId,
-                  stepId: snap.stepId,
-                  commandId: `sim-${game}-${snap.stepId}-${idx}`,
-                  payload: payloadFn(idx),
-                },
-                (receipt: Receipt) => {
-                  if (!receipt.ok) reject(new Error(`Ricevuta fallita (${game}) per ${p.join.name}: ${receipt.code}`))
-                  else resolve()
-                },
-              )
-            }),
-        ),
-      )
-    }
+    const rollUp = await fetch(`${baseUrl}/api/roll/photo`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ dataUrl: makeTinyJpegDataUrl() }),
+    })
+    const rollJson = (await rollUp.json()) as { ok: true; url: string }
+    const simRollPhotoUrl = rollJson.url
 
-    if (!isFullParty) {
-      const openP = waitForTv(tvSocket, (s) => s.phase === 'open')
-      const endP = waitForTv(tvSocket, (s) => s.phase === 'end')
-      adminSocket.emit('admin', {
-        kind: 'admin',
-        sessionId: startRes.sessionId,
-        commandId: 'sim-start-round',
-        expectedRevision: 1,
-        action: 'startRound',
-      })
-      const openSnap = await openP
-      const estimates = [5000, 4000, 6000]
-      await sendAll(openSnap, 'price', (idx) => ({ cents: estimates[idx] ?? 3000 + idx * 500 }))
-      const endSnap = await endP
-      console.log('[simulate] Classifica finale:')
-      for (const p of endSnap.players) {
-        console.log(`  ${p.rank}°  ${p.name.padEnd(14)} ${p.points} pt`)
+    let latestTv: TvSnapshot | null = null
+    tvSocket.on('snapshot', (snap: TvSnapshot | null) => {
+      if (snap) latestTv = snap
+    })
+
+    adminSocket.emit('admin', {
+      kind: 'admin',
+      sessionId: sid,
+      commandId: 'sim-start-round',
+      expectedRevision: 1,
+      action: 'startRound',
+    })
+
+    const playedGames = new Set<string>()
+    let playedIntermezzo: string | null = null
+    const handledSteps = new Set<string>()
+    let cmdSeq = 0
+    const startedAt = Date.now()
+
+    while (Date.now() - startedAt < 30_000) {
+      const tv = (latestTv ?? server.engine.getTvSnapshot()) as TvSnapshot | null
+      if (!tv) {
+        await new Promise((r) => setTimeout(r, 15))
+        continue
       }
-    } else {
-      const higherP = waitForTv(tvSocket, (s) => s.game === 'higher' && s.phase === 'open')
-      adminSocket.emit('admin', {
-        kind: 'admin',
-        sessionId: startRes.sessionId,
-        commandId: 'sim-start-round',
-        expectedRevision: 1,
-        action: 'startRound',
-      })
+      if (tv.phase === 'end') break
+      if (tv.game) {
+        if (tv.game === 'cards') playedIntermezzo = params.intermezzo
+        else playedGames.add(tv.game)
+      }
 
-      const higherSnap = await higherP
-      const priceP = waitForTv(tvSocket, (s) => s.game === 'price' && s.phase === 'open')
-      await sendAll(higherSnap, 'higher', (i) => ({ pick: i % 2 === 0 ? 'lower' : 'higher' }))
+      const stepKey = `${tv.game}|${tv.roundId}|${tv.stepId}|${tv.stepName}`
+      if (tv.phase === 'open' && tv.game && tv.roundId && tv.stepId && !handledSteps.has(stepKey)) {
+        handledSteps.add(stepKey)
 
-      const priceSnap = await priceP
-      const bandScratchP = waitForTv(tvSocket, (s) => s.game === 'cards' && s.phase === 'open' && s.stepName === 'scratch')
-      await sendAll(priceSnap, 'price', (i) => ({ cents: 3500 + i * 250 }))
+        // Segnale audio TV per Indovina la canzone (sia caso OK sia caso audio mancante!)
+        if (tv.game === 'song' && tv.stepName === 'prepare') {
+          tvSocket.emit('tv:audio', {
+            sessionId: sid,
+            roundId: tv.roundId,
+            status: params.songFailAudio ? 'failed' : 'started',
+          })
+          await new Promise((r) => setTimeout(r, 25))
+          continue
+        }
 
-      const bandScratch = await bandScratchP
-      const bandPullP = waitForTv(tvSocket, (s) => s.game === 'cards' && s.phase === 'open' && s.stepName === 'pull')
-      await sendAll(bandScratch, 'cards', () => ({ bandAction: 'reveal' }))
+        const emissions: Promise<void>[] = []
+        for (let i = 0; i < players.length; i += 1) {
+          const p = players[i]!
+          const ps = server.engine.getPlayerSnapshot(p.join.playerId)
+          if (!ps || ps.answered) continue
 
-      const bandPull = await bandPullP
-      const spinnerId = (bandPull.board as { spinnerId: string }).spinnerId
-      const spinner = players.find((p) => p.join.playerId === spinnerId)!
-      const takesVoteP = waitForTv(tvSocket, (s) => s.game === 'takes' && s.phase === 'open' && s.stepName === 'vote')
-      spinner.sock.emit('answer', {
-        kind: 'answer',
-        game: 'cards',
-        sessionId: startRes.sessionId,
-        roundId: bandPull.roundId,
-        stepId: bandPull.stepId,
-        commandId: 'sim-spin',
-        payload: { bandAction: 'spin' },
-      })
+          let payload: unknown = null
+          switch (ps.prompt.kind) {
+            case 'money':
+              payload = { cents: 3500 + i * 250 }
+              break
+            case 'buttons': {
+              const choice = ps.prompt.choices[i % ps.prompt.choices.length]
+              if (tv.game === 'higher' && choice) payload = { pick: choice.id }
+              else if (tv.game === 'takes') payload = { vote: i % 3 !== 0 }
+              else if (tv.game === 'cups' && choice) payload = { slot: Number(choice.id) }
+              else if (tv.game === 'song') {
+                if (tv.stepName === 'invite') payload = { sing: true }
+                else if (tv.stepName === 'perform') payload = { finished: true }
+                else if (tv.stepName === 'vote') payload = { good: i % 4 !== 0 }
+              }
+              break
+            }
+            case 'percent':
+              payload = { percent: 45 + (i % 6) * 8 }
+              break
+            case 'text':
+              if (tv.game === 'song') {
+                // Giocatore 0 invia il titolo demo corretto per completare ascolto -> canto -> voto
+                const demoTitle = songCatalog[0]?.title ?? 'Azzurro'
+                if (i === 0) payload = { title: demoTitle }
+              } else {
+                payload = { word: i % 2 === 0 ? 'Margherita' : 'Diavola' }
+              }
+              break
+            case 'clue':
+              payload = { clueReady: true }
+              break
+            case 'grid':
+              payload = { row: i % 6, col: (i + 2) % 6 }
+              break
+            case 'cards':
+              payload = { slot: 1 }
+              break
+            case 'bandScratch':
+              if (!ps.prompt.revealed) payload = { bandAction: 'reveal' }
+              break
+            case 'bandSpin':
+              if (ps.prompt.canSpin) payload = { bandAction: 'spin' }
+              break
+            case 'year':
+              payload = { year: 2002 + (i % 10) }
+              break
+            case 'rollUpload':
+              payload = i % 5 === 0 ? { pass: true } : { photoUrl: simRollPhotoUrl }
+              break
+            case 'rollVote':
+              if (ps.prompt.choices.length > 0) {
+                payload = { votePhotoNumber: ps.prompt.choices[i % ps.prompt.choices.length]!.photoNumber }
+              }
+              break
+            case 'sketchDraw':
+              payload = { points: [{ x: 0.1 + (i % 4) * 0.1, y: 0.2 }, { x: 0.8, y: 0.7 }] }
+              break
+            case 'sketchVote':
+              if (ps.prompt.candidates.length > 0) {
+                payload = { accusePlayerId: ps.prompt.candidates[i % ps.prompt.candidates.length]! }
+              }
+              break
+            case 'ageDial':
+              payload = { bandIndex: 3 + (i % 3), step: ps.prompt.stepName }
+              break
+            case 'framesGuess':
+              payload = { title: i === 0 ? 'Il faro di carta' : 'Tentativo simulato', step: ps.prompt.stepName }
+              break
+            default:
+              break
+          }
 
-      const takesVote = await takesVoteP
-      const takesEstP = waitForTv(tvSocket, (s) => s.game === 'takes' && s.phase === 'open' && s.stepName === 'estimate')
-      await sendAll(takesVote, 'takes', (i) => ({ vote: i % 3 !== 0 }))
-
-      const takesEst = await takesEstP
-      const herdP = waitForTv(tvSocket, (s) => s.game === 'herd' && s.phase === 'open')
-      await sendAll(takesEst, 'takes', (i) => ({ percent: 45 + (i % 6) * 8 }))
-
-      const herdSnap = await herdP
-      const huesClueP = waitForTv(tvSocket, (s) => s.game === 'hues' && s.phase === 'open' && s.stepName === 'clue')
-      await sendAll(herdSnap, 'herd', (i) => ({ word: i % 2 === 0 ? 'Margherita' : 'Diavola' }))
-
-      const huesClue = await huesClueP
-      const clueGiverId = (huesClue.board as { clueGiverId: string }).clueGiverId
-      const clueGiver = players.find((p) => p.join.playerId === clueGiverId)!
-      const huesGuessP = waitForTv(tvSocket, (s) => s.game === 'hues' && s.phase === 'open' && s.stepName === 'guess')
-      clueGiver.sock.emit('answer', {
-        kind: 'answer',
-        game: 'hues',
-        sessionId: startRes.sessionId,
-        roundId: huesClue.roundId,
-        stepId: huesClue.stepId,
-        commandId: 'sim-hues-clue',
-        payload: { clueReady: true },
-      })
-
-      const huesGuess = await huesGuessP
-      const cupsPickP = waitForTv(tvSocket, (s) => s.game === 'cups' && s.phase === 'open' && s.stepName === 'pick')
-      await Promise.all(
-        players
-          .filter((p) => p.join.playerId !== clueGiverId)
-          .map(
-            (p, idx) =>
+          if (payload !== null) {
+            emissions.push(
               new Promise<void>((resolve, reject) => {
                 p.sock.emit(
                   'answer',
                   {
                     kind: 'answer',
-                    game: 'hues',
-                    sessionId: startRes.sessionId,
-                    roundId: huesGuess.roundId,
-                    stepId: huesGuess.stepId,
-                    commandId: `sim-hues-guess-${idx}`,
-                    payload: { row: idx % 6, col: (idx + 2) % 6 },
+                    game: tv.game,
+                    sessionId: sid,
+                    roundId: tv.roundId,
+                    stepId: tv.stepId,
+                    commandId: `sim-${++cmdSeq}`,
+                    payload,
                   },
                   (receipt: Receipt) => {
-                    if (!receipt.ok) reject(new Error(`Ricevuta fallita (hues) per ${p.join.name}: ${receipt.code}`))
-                    else resolve()
+                    if (!receipt.ok && receipt.code !== 'stale' && receipt.code !== 'closed') {
+                      reject(new Error(`Ricevuta fallita (${tv.game}) per ${p.join.name}: ${receipt.code}`))
+                    } else {
+                      resolve()
+                    }
                   },
                 )
               }),
-          ),
-      )
-
-      const cupsPick = await cupsPickP
-      const cupCount = (cupsPick.board as { cupCount: number }).cupCount
-      const endP = waitForTv(tvSocket, (s) => s.phase === 'end')
-      await sendAll(cupsPick, 'cups', (i) => ({ slot: i % cupCount }))
-
-      const endSnap = await endP
-      console.log(`[simulate] Serata completata con ${playerCount} giocatori! Classifica finale:`)
-      for (const p of endSnap.players) {
-        console.log(`  ${String(p.rank).padStart(2)}°  ${p.name.padEnd(14)} ${p.points} pt`)
+            )
+          }
+        }
+        await Promise.all(emissions)
       }
+
+      await new Promise((r) => setTimeout(r, 15))
+    }
+
+    const endSnap = server.engine.getTvSnapshot()
+    if (!endSnap || endSnap.phase !== 'end') {
+      throw new Error(`Simulazione non terminata in tempo (fase: ${endSnap?.phase}, gioco: ${endSnap?.game})`)
     }
 
     tvSocket.disconnect()
     adminSocket.disconnect()
     for (const p of players) p.sock.disconnect()
+
+    return {
+      playedGames: [...playedGames].sort(),
+      playedIntermezzo,
+      endSnap,
+    }
   } finally {
     await server.close()
+    rmSync(simTmpDir, { recursive: true, force: true })
+  }
+}
+
+async function main(): Promise<void> {
+  const playerCount = parsePlayersArg()
+  const isFullParty = process.argv.includes('--party') || playerCount >= 10
+  console.log(
+    `[simulate] Avvio simulazione ${isFullParty ? 'completa (12 giochi + 2 intermezzi + song audio KO)' : 'Il prezzo giusto'} con ${playerCount} giocatori...`,
+  )
+
+  if (!isFullParty) {
+    const res = await runPartyPass({
+      playerCount,
+      partyGames: ['price'],
+      intermezzo: 'off',
+    })
+    console.log('[simulate] Classifica finale:')
+    for (const p of res.endSnap.players) {
+      console.log(`  ${p.rank}°  ${p.name.padEnd(14)} ${p.points} pt`)
+    }
+    return
+  }
+
+  // Pass 1: Tutti i 12 giochi giocabili (incluso song completo: ascolto -> titolo -> canto -> voto) + bandSlot
+  const all12: PlayableId[] = [
+    'higher',
+    'price',
+    'takes',
+    'herd',
+    'hues',
+    'cups',
+    'song',
+    'year',
+    'roll',
+    'sketch',
+    'age',
+    'frames',
+  ]
+  const pass1 = await runPartyPass({
+    playerCount,
+    partyGames: all12,
+    intermezzo: 'bandSlot',
+  })
+
+  // Pass 2: Secondo intermezzo ('chests') + caso song con audio mancante (annullamento pulito senza penalità)
+  const pass2 = await runPartyPass({
+    playerCount: Math.min(playerCount, 6),
+    partyGames: ['higher', 'song', 'price'],
+    intermezzo: 'chests',
+    songFailAudio: true,
+  })
+
+  if (pass1.playedGames.length !== 12) {
+    throw new Error(`Copertura giochi incompleta: attesi 12, giocati ${pass1.playedGames.length} (${pass1.playedGames.join(', ')})`)
+  }
+  if (pass1.playedIntermezzo !== 'bandSlot' || pass2.playedIntermezzo !== 'chests') {
+    throw new Error(`Intermezzi non coperti entrambi: ${pass1.playedIntermezzo}, ${pass2.playedIntermezzo}`)
+  }
+
+  console.log(
+    `[simulate] Copertura verificata: 12/12 giochi (${pass1.playedGames.join(', ')}) + 2/2 intermezzi (bandSlot, chests) + song audio KO!`,
+  )
+  console.log(`[simulate] Classifica finale (${playerCount} giocatori):`)
+  for (const p of pass1.endSnap.players) {
+    console.log(`  ${String(p.rank).padStart(2)}°  ${p.name.padEnd(14)} ${p.points} pt`)
   }
 }
 

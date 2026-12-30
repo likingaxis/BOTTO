@@ -116,6 +116,13 @@ export const priceGameModule: GameModule<'price', PriceState, PriceQuestionPriva
       eligibleCount: state.eligible.length,
       reveal: showReveal ? buildReveal(state) : null,
     }
+    // Pick the widest spread without consulting the answer. Keep seat order on TV.
+    if (phase === 'locked' && view.answeredCount >= 2) {
+      const bids = state.eligible.filter(id => id in state.estimates)
+        .map(playerId => ({ playerId, cents: state.estimates[playerId]! }))
+      const sorted = [...bids].sort((a, b) => a.cents - b.cents)
+      view.preview = bids.filter(b => b === sorted[0] || b === sorted.at(-1))
+    }
     return view as unknown as Json
   },
 

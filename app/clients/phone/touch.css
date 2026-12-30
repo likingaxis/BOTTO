@@ -538,3 +538,404 @@ button[data-band-action='spin'] {
     font-size: 12px;
   }
 }
+
+/* ==================== B6 («Chi gioca?») + SHELL PIAZZA TUTTI I GIOCHI ==================== */
+
+.piazza-hero-banner {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(242, 251, 255, 0.76) 82%, #f4fbff 100%),
+    var(--hero-img, url('/assets/icons/party/bay.webp')) center 42% / cover no-repeat;
+}
+
+.who-sheet {
+  text-align: center;
+}
+
+.who-head h1 {
+  margin: 0;
+  font-size: 26px;
+  color: #103252;
+}
+
+.who-head p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.who-new-btn {
+  width: 100%;
+  min-height: 54px !important;
+  font-family: var(--font-display);
+  font-size: 19px !important;
+  font-weight: 700;
+}
+
+.who-back-btn {
+  align-self: flex-start;
+  min-height: 36px !important;
+  padding: 6px 12px !important;
+  font-size: 13px !important;
+}
+
+.who-section-label {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: #365a75;
+  text-align: left;
+  margin-top: 2px;
+}
+
+.who-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.who-profile-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 12px 8px 10px;
+  border-radius: 20px;
+  border: 1.5px solid #b8d7e8;
+  background: linear-gradient(180deg, #ffffff 35%, #edf8fe 100%);
+  box-shadow:
+    inset 0 0 0 2px #ffffff,
+    0 3px 0 #b3d2e3,
+    0 6px 14px rgba(17, 63, 102, 0.08);
+  cursor: pointer;
+  color: #103252;
+  min-width: 0;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.who-profile-btn:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+.who-profile-btn.is-selected {
+  border-color: #f09e1f;
+  background: linear-gradient(180deg, #fffdf4 25%, #fff2cc 100%);
+  box-shadow:
+    0 0 0 2px #f6b83e,
+    0 3px 0 #d98c12;
+}
+
+.who-avatar {
+  width: 50px !important;
+  height: 50px !important;
+  font-size: 26px !important;
+  border-radius: 50%;
+  border: 2.5px solid #ffffff;
+  box-shadow:
+    0 0 0 1.5px #88cce2,
+    0 3px 8px rgba(15, 65, 102, 0.16);
+  object-fit: cover;
+}
+
+.who-profile-name {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.who-profile-pts {
+  font-size: 12px;
+  font-weight: 800;
+  color: #3f6078;
+}
+
+.who-status-pill {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.who-status-pill.is-offline {
+  background: #dcfce8;
+  color: #0e6f3d;
+}
+
+.who-status-pill.is-online {
+  background: #fff0cc;
+  color: #8f4c00;
+}
+
+.who-takeover-box {
+  padding: 12px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #fffaf0 0%, #ffefc7 100%);
+  border: 1.5px solid #f0aa38;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.who-takeover-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: #6b3400;
+}
+
+.who-takeover-desc {
+  font-size: 13px;
+  color: #5d3a14;
+}
+
+.who-takeover-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.cups-phone-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.phone-card .cups-choice-btn {
+  min-height: 58px;
+  border-radius: 18px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.percent-readout-big {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 46px;
+  font-weight: 700;
+  color: #046d8c;
+  line-height: 1.05;
+}
+
+.chest-icon-img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  display: block;
+}
+
+.final-phone-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 6px 0 4px;
+}
+
+.final-phone-trophy {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(180, 110, 0, 0.25));
+}
+
+.final-phone-portrait :is(.avatar-photo, .avatar-badge) {
+  width: 74px !important;
+  height: 74px !important;
+  font-size: 38px !important;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  box-shadow:
+    0 0 0 2.5px #f2ad24,
+    0 6px 14px rgba(15, 65, 102, 0.18);
+  object-fit: cover;
+}
+
+/* ==================== T08 · CONTROLLI TELEFONO (YEAR, ROLL, SKETCH, AGE, FRAMES) ==================== */
+
+.year-input-box {
+  display: flex;
+  justify-content: center;
+}
+.phone-card .year-digits-input {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 34px;
+  letter-spacing: 0.12em;
+  min-height: 62px;
+  border-width: 2px;
+  border-color: #6dc3dc;
+}
+
+.roll-upload-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 22px 14px;
+  border-radius: 20px;
+  border: 2px dashed #00a8cb;
+  background: linear-gradient(180deg, #effbff, #dff5fe);
+  color: #0b5d78;
+  text-align: center;
+  cursor: pointer;
+}
+.roll-upload-drop img {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+}
+.roll-preview-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.roll-preview-img {
+  width: 100%;
+  max-height: 210px;
+  object-fit: contain;
+  border-radius: 16px;
+  border: 2px solid #9bd5ea;
+  background: #eaf6fb;
+}
+.roll-preview-note {
+  font-size: 12px;
+  font-weight: 700;
+  color: #4a6b82;
+  text-align: center;
+}
+.roll-upload-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.roll-vote-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.roll-vote-btn {
+  position: relative;
+  padding: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid #98cfe3;
+  background: #e8f6fb;
+  aspect-ratio: 4 / 3;
+  cursor: pointer;
+}
+.roll-vote-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.roll-vote-num {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 7px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  background: linear-gradient(180deg, #ffea78, #ffaf12);
+  color: #4d2400;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 5px rgba(16, 48, 82, 0.3);
+}
+
+.sketch-role-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 9px 12px;
+  border-radius: 16px;
+  text-align: center;
+}
+.sketch-role-banner.is-artist {
+  background: #e2faed;
+  border: 1.5px solid #5ac98c;
+  color: #0b5d33;
+}
+.sketch-role-banner.is-infiltrator {
+  background: #ffe8e6;
+  border: 1.5px solid #ec685e;
+  color: #8f1d14;
+}
+.sketch-role-banner span {
+  font-size: 12px;
+  font-weight: 700;
+}
+.sketch-role-banner strong {
+  font-family: var(--font-display);
+  font-size: 20px;
+}
+.sketch-pad-wrap {
+  width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2px solid #96cce0;
+  background: #ffffff;
+  box-shadow: inset 0 2px 6px rgba(16, 48, 82, 0.08);
+}
+.sketch-pad-svg {
+  width: 100%;
+  aspect-ratio: 5 / 3;
+  display: block;
+  touch-action: none;
+  user-select: none;
+  cursor: crosshair;
+}
+.sketch-pad-actions {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+}
+
+.age-phone-clue {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #fff4d6;
+  border: 1.5px solid #f0b23c;
+  font-size: 14px;
+  font-weight: 700;
+  color: #5c3200;
+  text-align: center;
+}
+.age-dial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+.age-band-btn {
+  min-height: 44px;
+  border-radius: 14px;
+  border: 1.5px solid #b5d5e6;
+  background: linear-gradient(180deg, #ffffff 30%, #edf8fe 100%);
+  box-shadow: 0 2px 0 #b0d0e0;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: #103252;
+  cursor: pointer;
+}
+.age-band-btn.selected {
+  color: #ffffff;
+  border-color: #057f9a;
+  background: linear-gradient(180deg, #28cbe3, #0689a6);
+  box-shadow: 0 0 0 2px #7fe9fa, 0 3px 0 #045f75;
+}

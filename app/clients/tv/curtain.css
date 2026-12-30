@@ -1,0 +1,78 @@
+#tv-ui-layer:is([data-show=awards],[data-show=finale]) {
+  background:linear-gradient(#0b285026,#18396855),url(/assets/icons/party/theatre.webp) center/cover;
+  & .tv-center {position:absolute;inset:6.8cqw 0 8.3cqw;width:100%;height:auto}
+  & .tv-game-stage,.curtain-call {display:grid;place-items:center;width:100%;height:100%}
+  & .tv-header .game-name {font-size:2cqw}
+  & .tv-counter-badge {display:none}
+  & .tv-question-text {text-align:center}
+  & :is(.honour,.last-call) {display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1.55cqw;text-align:center;color:#103959;font-weight:900;line-height:1.1}
+  & .honour[hidden] {display:none}
+  & :is(.honour header,.honour strong,.last-call div) {
+    display:flex;align-items:center;gap:1cqw;padding:.85cqw 2.4cqw;border:.25cqw solid white;
+    background:linear-gradient(white 45%,#daeeff);border-radius:4cqw;box-shadow:0 .4cqw #82b7da,0 .7cqw 1cqw #132e5955
+  }
+  & .honour[data-title=true] header {background:linear-gradient(#ffffef,#ffda66);box-shadow:0 .4cqw #cd8420,0 .7cqw 1cqw #132e5955}
+  & .honour header :is(img,svg) {width:4cqw;height:4cqw;object-fit:contain}
+  & .honour h2,.last-call h2 {margin:0;font-size:3.3cqw;color:#103959}
+  & .honour strong {max-width:84cqw;font-size:2.1cqw;text-wrap:balance}
+  & .honourees {display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));width:88cqw;gap:1.1cqw;align-items:center}
+  & .honourees>div {display:grid;justify-items:center;gap:.45cqw;min-width:0}
+  & .honourees :is(.avatar-photo,.avatar-badge) {box-sizing:border-box;border:.35cqw solid white;border-radius:100%;box-shadow:0 .5cqw 1cqw #00275c59;object-fit:cover}
+  & [data-title=true] .honourees :is(.avatar-photo,.avatar-badge) {border-color:#ffdf74}
+  & .honourees b {font-size:calc(var(--diam)*.16 + .8cqw);padding:.25cqw 1cqw;border-radius:2cqw;color:white;background:#103959;max-width:100%;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  & .last-call {flex-direction:row;gap:3cqw}
+  & .last-call img {width:24cqw;filter:drop-shadow(0 1cqw .8cqw #16336955)}
+  & .last-call div {flex-direction:column;padding:3cqw}
+  & .last-call h2 {font-size:4.7cqw}
+  & .last-call small {font-size:2.2cqw;color:#1173a6}
+  & .last-call strong {font-size:2cqw}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .tv-frame[data-motion=normal] #tv-ui-layer[data-freeze=no] {
+    & .honour:not([hidden]) header, & .last-call img {animation:stage-up .36s ease-out backwards}
+    & .honour:not([hidden]) .honourees {animation:stage-up .36s .13s ease-out backwards}
+    & .honour:not([hidden]) strong {animation:stage-up .3s .28s ease-out backwards}
+  }
+}
+@keyframes stage-up {from{translate:0 1.4cqw;opacity:.72;scale:.95}}
+#tv-ui-layer[data-show=scores] .chart .ladder .entry {position:relative}
+
+#tv-ui-layer[data-surface=play]:is([data-show=awards],[data-show=finale]) {
+  --set:url(/assets/icons/party/theatre.webp);
+  background:linear-gradient(#0b285012,#18396833),var(--set) center/cover;
+  & .honourees b {font-size:clamp(1.48cqw,calc(var(--diam)*.18),3cqw);padding:.35cqw .8cqw;white-space:normal;overflow-wrap:anywhere;text-wrap:balance}
+  & .honour[data-title=true] .honourees>div {position:relative}
+  & .honourees:has(>:nth-child(13)) b {font-size:1.32cqw}
+  & .honourees:has(>:nth-child(13)) {gap:.6cqw}
+  & .honour[data-title=true] .honourees>div:after {
+    content:"";position:absolute;top:-.5cqw;left:calc(50% + var(--diam)*.22);width:calc(var(--diam)*.32);aspect-ratio:1;
+    background:url(/assets/icons/party/crown.webp) center/contain no-repeat;transform:rotate(22deg)
+  }
+}
+#tv-ui-layer[data-show=scores] {
+  & .tv-footer .tv-subtitle {font-size:1.55cqw}
+  & .chart.final-chart {width:92cqw;max-width:none;gap:1.1cqw}
+  & .final-chart .rostrum {display:flex;align-items:end;gap:1cqw;min-height:0}
+  & .final-chart .rostrum article {width:28cqw;height:11cqw;grid-template-columns:7cqw minmax(0,1fr);padding:.8cqw}
+  & .final-chart .rostrum article[data-place="1"] {height:14cqw}
+  & .final-chart .rostrum article[data-place="3"] {height:10cqw}
+  & .final-chart .podium-name {min-width:0}
+  & .final-chart .rostrum b {font-size:2cqw;white-space:normal;overflow-wrap:anywhere;line-height:1.05}
+  & .final-chart .rostrum strong {font-size:2.4cqw}
+  & .final-chart .ladder {display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--lines),1fr);grid-template-columns:1fr 1fr;width:90cqw;gap:.45cqw 1cqw;max-height:none}
+  & .final-chart .ladder[data-cols="1"] {grid-template-columns:1fr;width:68cqw}
+  & .final-chart .entry {display:flex;align-items:center;gap:.65cqw;min-width:0;height:3.05cqw;padding:0 1.3cqw 0 .45cqw}
+  & .final-chart .entry :is(i,b,strong) {font-size:1.68cqw;line-height:1.05}
+  & .final-chart .entry i {width:4cqw}
+  & .final-chart .entry b {flex:1;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  & .final-chart .ladder[data-cols="1"]:not(:has(>:nth-child(5))) .entry {height:4.55cqw}
+  & .final-chart .ladder[data-cols="1"]:not(:has(>:nth-child(5))) .entry :is(b,i,strong) {font-size:2.15cqw}
+  & .final-champions-banner {width:90cqw;box-sizing:border-box}
+  & .final-champions-head {font-size:2cqw}
+  & .final-champions-row {width:100%;display:flex;justify-content:center;gap:1cqw}
+  & .final-champion-card {flex:1;min-width:0;max-width:23cqw}
+  & .final-champion-card b {font-size:1.65cqw}
+  & .final-champions-row[data-many=true] {display:grid;grid-template-columns:repeat(6,1fr);gap:.45cqw}
+  & .final-champions-row[data-many=true] .final-champion-card {max-width:100%;flex-direction:row;gap:.3cqw}
+  & .final-champions-row[data-many=true] b {font-size:1.35cqw}
+}

@@ -1,3 +1,4 @@
+import { buildRichPersonalOutcomeData } from '../server/module-dispatch.js'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -95,6 +96,8 @@ describe('Intermezzi · Casse (cards) e La slot delle bande (T05)', () => {
     // Giro automatico se nessuno preme -> spin -> resolve
     st15 = bandSlotIntermezzoModule.tick(st15, { kind: 'deadline' }).state
     expect(st15.stepName).toBe('spin')
+    expect(bandSlotIntermezzoModule.prompt(st15,'p15')).toMatchObject({kind:'bandSpin',canSpin:false,symbol:st15.assignments.p15})
+    expect(bandSlotIntermezzoModule.board(st15,'open')).toMatchObject({reels:null,reveal:null})
     st15 = bandSlotIntermezzoModule.tick(st15, { kind: 'deadline' }).state
     expect(st15.resolved).toBe(true)
 
@@ -236,4 +239,50 @@ describe('Intermezzi · Casse (cards) e La slot delle bande (T05)', () => {
       db3b.close()
     }
   })
+})
+
+it('reports the chosen chest and its actual value to the room without awarding bystanders',()=>{
+  const state=chestsIntermezzoModule.create({
+    sessionId:'s',roundId:'c',mode:{kind:'party'},active:['a','b','c'],
+    priorScores:{a:80,b:50,c:10},draws:[.1,.4,.7,.5]
+  },{variant:'chests',priorIntermezzoCounts:{}})
+  expect(chestsIntermezzoModule.board(state,'open')).toMatchObject({reveal:null})
+  const slot=state.prizes.indexOf(50) as 0|1|2
+  const picked=chestsIntermezzoModule.answer(state,'c',{slot}).state
+  const outcome=chestsIntermezzoModule.score(picked)
+  const details=(playerId:string)=>buildRichPersonalOutcomeData({
+    mod:{kind:'cards',variant:'chests',data:picked},playerId,outcome,wasEligible:true,answered:true,
+    delta:playerId==='c'?50:0,fraction:null,isCancelled:false,playersById:new Map()
+  })
+  expect(details('c').choiceLabel).toBe('Cassa '+(slot+1))
+  expect(details('a').choiceLabel).toBeNull()
+  expect(details('a').solutionLabel).toContain('+50 pt')
+  expect(outcome.cardBonus).toMatchObject({playerId:'c',points:50})
+  const expired=chestsIntermezzoModule.tick(state,{kind:'deadline'}).state
+  expect(chestsIntermezzoModule.board(expired,'reveal')).toMatchObject({reveal:{selectedSlot:null,awardedPoints:0}})
+})
+
+it('preserves a suspended party when returning to the Piazza after a separate game',()=>{
+  const db=new BottoDatabase(makeTempDb())
+  const engine=new GameEngine({db,lanUrl:'http://127.0.0.1:3000',qrSvg:'<svg/>'})
+  try{
+    const req={action:'start' as const,commandId:'party-e',mode:{kind:'party' as const},partyGames:['price' as const],questionCount:1}
+    const start=engine.handleSessionRequest(req)
+    if(!start.ok)throw Error(start.message)
+    const sessionId=start.sessionId
+    for(const name of ['Luca','Irene','Marco'])engine.joinPlayer({name,avatarId:'smile'})
+    const ctrl=(action:'startRound'|'skip')=>engine.handleAdminControl({kind:'admin',sessionId,commandId:'e-'+action,expectedRevision:engine.getTvSnapshot()!.revision,action})
+    expect(ctrl('startRound').ok).toBe(true)
+    expect(ctrl('skip').ok).toBe(true)
+    const before=engine.getTvSnapshot()!
+    expect(engine.handleSessionRequest({action:'returnToLobby',commandId:'save-e',sessionId}).ok).toBe(true)
+    const other=engine.handleSessionRequest({action:'start',mode:{kind:'single',game:'price'},commandId:'other-e',questionCount:1})
+    if(!other.ok)throw Error(other.message)
+    expect(engine.handleSessionRequest({action:'returnToLobby',commandId:'other-back',sessionId:other.sessionId}).ok).toBe(true)
+    expect(engine.handleSessionRequest({action:'resumeSession',commandId:'restore-e',sessionId}).ok).toBe(true)
+    const restored=engine.getTvSnapshot()!
+    expect(restored).toMatchObject({sessionId,paused:true,phase:before.phase,roundId:before.roundId})
+    expect(restored.players.map(p=>p.playerId)).toEqual(before.players.map(p=>p.playerId))
+    expect(restored.remainingMs).toBeGreaterThan(0)
+  }finally{engine.dispose();db.close()}
 })

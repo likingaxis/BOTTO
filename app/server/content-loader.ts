@@ -12,6 +12,17 @@ import { normalizeHerdWord } from '../games/herd/public.js'
 import type { TakesQuestionPrivate } from '../games/takes/server.js'
 import { loadDemoTakesQuestions } from '../games/takes/demo-content.js'
 import { filterAvailableSongQuestions, type SongQuestionPrivate } from '../games/song/server.js'
+import { loadYearPack } from '../games/year/content.js'
+import type { YearQuestionPrivate } from '../games/year/server.js'
+import { loadRollPack } from '../games/roll/content.js'
+import type { RollQuestionPrivate } from '../games/roll/server.js'
+import { loadSketchPack } from '../games/sketch/content.js'
+import type { SketchQuestionPrivate } from '../games/sketch/server.js'
+import { loadAgePack } from '../games/age/content.js'
+import { calculateAgeAtDate } from '../games/age/public.js'
+import type { AgeQuestionPrivate } from '../games/age/server.js'
+import { loadFramesPack } from '../games/frames/content.js'
+import type { FramesQuestionPrivate } from '../games/frames/server.js'
 import type { ContentProviders } from './engine.js'
 
 function shuffleArray<T>(items: readonly T[]): T[] {
@@ -196,6 +207,8 @@ export interface CustomContentReport {
   year: CustomYearEntry[]
   roll: CustomRollEntry[]
   sketch: CustomSketchEntry[]
+  age: AgeQuestionPrivate[]
+  frames: FramesQuestionPrivate[]
   issues: CustomContentIssue[]
   counts: {
     price: number
@@ -206,6 +219,8 @@ export interface CustomContentReport {
     year: number
     roll: number
     sketch: number
+    age: number
+    frames: number
     errors: number
     warnings: number
   }
@@ -670,6 +685,8 @@ export function loadCustomContentReport(options: ContentLoadOptions = {}): Custo
     year: [],
     roll: [],
     sketch: [],
+    age: [],
+    frames: [],
     issues: [],
     counts: {
       price: 0,
@@ -680,6 +697,8 @@ export function loadCustomContentReport(options: ContentLoadOptions = {}): Custo
       year: 0,
       roll: 0,
       sketch: 0,
+      age: 0,
+      frames: 0,
       errors: 0,
       warnings: 0,
     },
@@ -1132,7 +1151,7 @@ export function loadCustomContentReport(options: ContentLoadOptions = {}): Custo
   const sketchDir = resolve(customDir, 'sketch')
   if (existsSync(sketchDir) && statSync(sketchDir).isDirectory()) {
     const files = readdirSync(sketchDir)
-      .filter((f) => f.toLowerCase().endsWith('.txt'))
+      .filter((f) => f.toLowerCase().endsWith('.txt') && !f.toUpperCase().startsWith('LEGGIMI'))
       .sort()
     for (const fname of files) {
       const category = basename(fname, extname(fname)).trim()
@@ -1175,6 +1194,212 @@ export function loadCustomContentReport(options: ContentLoadOptions = {}): Custo
     }
   }
 
+  // 8. Age (age.csv / age.tsv — T08-D, verifica rigorosa YYYY-MM-DD + foto in media/)
+  const age: AgeQuestionPrivate[] = []
+  const ageFile = findFirstExisting(customDir, ['age.csv', 'age.tsv'])
+  if (ageFile) {
+    const relName = basename(ageFile)
+    const table = parseUtf8Table(readFileSync(ageFile, 'utf8'))
+    const required = ['nome', 'data_nascita', 'data_foto', 'indizio', 'fonte', 'foto']
+    const missingHeaders = required.filter((h) => !table.headers.includes(h))
+    if (table.headers.length > 0 && missingHeaders.length > 0) {
+      issues.push({
+        file: relName,
+        line: 1,
+        severity: 'error',
+        code: 'CSV_HEADERS_MISSING',
+        message: `intestazioni obbligatorie mancanti: ${missingHeaders.join(', ')}`,
+      })
+    } else {
+      const baseAgeKeys = new Set(
+        loadAgePack(options.contentRoot).map((q) => `${normalizeKey(q.personName)}|${normalizeKey(q.photoDate)}`),
+      )
+      const seenAge = new Set<string>()
+      for (const row of table.rows) {
+        const personName = row.values['nome'] ?? ''
+        const birthDate = (row.values['data_nascita'] ?? '').trim()
+        const photoDate = (row.values['data_foto'] ?? '').trim()
+        const clue = row.values['indizio'] ?? ''
+        const sourceLabel = row.values['fonte'] ?? ''
+        const foto = row.values['foto'] ?? ''
+
+        if (personName.length < 2 || personName.length > 120) {
+          issues.push({
+            file: relName,
+            line: row.line,
+            severity: 'error',
+            code: 'AGE_NAME_INVALID',
+            message: 'campo "nome" obbligatorio (tra 2 e 120 caratteri)',
+          })
+          continue
+        }
+        const computedAge = calculateAgeAtDate(birthDate, photoDate)
+        if (computedAge === null) {
+          issues.push({
+            file: relName,
+            line: row.line,
+            severity: 'error',
+            code: 'AGE_DATES_INVALID',
+            message: 'data_nascita e data_foto devono essere date reali YYYY-MM-DD coerenti',
+          })
+          continue
+        }
+        if (clue.length < 4 || clue.length > 200 || sourceLabel.length < 2 || sourceLabel.length > 160) {
+          issues.push({
+            file: relName,
+            line: row.line,
+            severity: 'error',
+            code: 'AGE_FIELDS_INVALID',
+            message: 'campi "indizio" e "fonte" obbligatori',
+          })
+          continue
+        }
+        const mediaRes = resolveSafeCustomMedia(mediaDir, foto)
+        if (!mediaRes.ok) {
+          issues.push({
+            file: relName,
+            line: row.line,
+            severity: 'error',
+            code: mediaRes.code,
+            message: mediaRes.message,
+          })
+          continue
+        }
+        const baseKey = `${normalizeKey(personName)}|${normalizeKey(photoDate)}`
+        const fileKey = `${normalizeKey(personName)}|${normalizeKey(foto)}`
+        if (baseAgeKeys.has(baseKey) || seenAge.has(fileKey) || seenAge.has(baseKey)) {
+          issues.push({
+            file: relName,
+            line: row.line,
+            severity: 'error',
+            code: 'DUPLICATE_ENTRY',
+            message: 'ritratto duplicato (già presente nel catalogo base o nel file personale)',
+          })
+          continue
+        }
+        seenAge.add(fileKey)
+        seenAge.add(baseKey)
+
+        const id = `custom-age-${stableIdHash([personName, birthDate, photoDate, foto])}`
+        age.push({
+          id,
+          version: 1,
+          language: 'it',
+          reviewStatus: 'verified',
+          isDemo: false,
+          personName,
+          birthDate,
+          photoDate,
+          ageAtPhoto: computedAge,
+          assetId: id,
+          assetPath: mediaRes.fullPath,
+          clue,
+          sourceUrl: sourceLabel,
+          license: 'Personale',
+        })
+      }
+    }
+  }
+
+  // 9. Frames (frames.csv / frames.tsv — T08-E, 3 foto ordinate obbligatorie in media/)
+  const frames: FramesQuestionPrivate[] = []
+  const framesFile = findFirstExisting(customDir, ['frames.csv', 'frames.tsv'])
+  if (framesFile) {
+    const relName = basename(framesFile)
+    const table = parseUtf8Table(readFileSync(framesFile, 'utf8'))
+    const required = ['titolo', 'categoria', 'foto_1', 'foto_2', 'foto_3', 'fonte']
+    const missingHeaders = required.filter((h) => !table.headers.includes(h))
+    if (table.headers.length > 0 && missingHeaders.length > 0) {
+      issues.push({
+        file: relName,
+        line: 1,
+        severity: 'error',
+        code: 'CSV_HEADERS_MISSING',
+        message: `intestazioni obbligatorie mancanti: ${missingHeaders.join(', ')}`,
+      })
+    } else {
+      const baseFrameKeys = new Set(loadFramesPack(options.contentRoot).map((q) => normalizeKey(q.title)))
+      const seenFrames = new Set<string>()
+      for (const row of table.rows) {
+        const title = row.values['titolo'] ?? ''
+        const category = row.values['categoria'] ?? ''
+        const variantsRaw = row.values['varianti'] ?? ''
+        const sourceLabel = row.values['fonte'] ?? ''
+        const foto1 = row.values['foto_1'] ?? ''
+        const foto2 = row.values['foto_2'] ?? ''
+        const foto3 = row.values['foto_3'] ?? ''
+
+        if (title.length < 2 || title.length > 120 || category.length < 2 || sourceLabel.length < 2) {
+          issues.push({
+            file: relName,
+            line: row.line,
+            severity: 'error',
+            code: 'FRAMES_FIELDS_INVALID',
+            message: 'campi "titolo", "categoria" e "fonte" obbligatori',
+          })
+          continue
+        }
+
+        const resolvedPaths: string[] = []
+        let mediaErr = false
+        for (const [col, fname] of [
+          ['foto_1', foto1],
+          ['foto_2', foto2],
+          ['foto_3', foto3],
+        ] as const) {
+          const mediaRes = resolveSafeCustomMedia(mediaDir, fname)
+          if (!mediaRes.ok) {
+            issues.push({
+              file: relName,
+              line: row.line,
+              severity: 'error',
+              code: mediaRes.code,
+              message: `${col}: ${mediaRes.message}`,
+            })
+            mediaErr = true
+            break
+          }
+          resolvedPaths.push(mediaRes.fullPath)
+        }
+        if (mediaErr) continue
+
+        const key = normalizeKey(title)
+        if (baseFrameKeys.has(key) || seenFrames.has(key)) {
+          issues.push({
+            file: relName,
+            line: row.line,
+            severity: 'error',
+            code: 'DUPLICATE_ENTRY',
+            message: 'opera duplicata (già presente nel catalogo base o nel file personale)',
+          })
+          continue
+        }
+        seenFrames.add(key)
+
+        const aliases = variantsRaw
+          .split(';')
+          .map((s) => s.trim())
+          .filter((s) => s.length > 0)
+        const id = `custom-frames-${stableIdHash([title, foto1, foto2, foto3])}`
+        frames.push({
+          id,
+          version: 1,
+          language: 'it',
+          reviewStatus: 'verified',
+          isDemo: false,
+          title,
+          year: null,
+          category,
+          aliases: [title, ...aliases],
+          assetIds: [`${id}-1`, `${id}-2`, `${id}-3`],
+          assetPaths: resolvedPaths,
+          sourceUrl: sourceLabel,
+          license: 'Personale',
+        })
+      }
+    }
+  }
+
   const herdGregge = herd.filter((h) => h.variant === 'gregge').length
   const herdGemello = herd.filter((h) => h.variant === 'gemello').length
   const errors = issues.filter((i) => i.severity === 'error').length
@@ -1190,6 +1415,8 @@ export function loadCustomContentReport(options: ContentLoadOptions = {}): Custo
     year,
     roll,
     sketch,
+    age,
+    frames,
     issues,
     counts: {
       price: price.length,
@@ -1200,6 +1427,8 @@ export function loadCustomContentReport(options: ContentLoadOptions = {}): Custo
       year: year.length,
       roll: roll.length,
       sketch: sketch.length,
+      age: age.length,
+      frames: frames.length,
       errors,
       warnings,
     },
@@ -1303,6 +1532,64 @@ export function loadRealSongPack(customContentRoot?: string): SongQuestionPrivat
   return filterAvailableSongQuestions(mapped)
 }
 
+export function loadRealYearPack(options: ContentLoadOptions = {}): YearQuestionPrivate[] {
+  const base = loadYearPack(options.contentRoot)
+  const custom = loadCustomContentReport(options).year.map<YearQuestionPrivate>((y) => ({
+    id: y.id,
+    version: 1,
+    language: 'it',
+    reviewStatus: 'verified',
+    isDemo: false,
+    event: y.event,
+    year: y.year,
+    category: y.category,
+    sourceLabel: y.sourceLabel,
+    assetId: y.assetId,
+    assetPath: y.assetPath,
+  }))
+  return custom.length > 0 ? [...base, ...custom] : base
+}
+
+export function loadRealRollPack(options: ContentLoadOptions = {}): RollQuestionPrivate[] {
+  const base = loadRollPack(options.contentRoot)
+  const custom = loadCustomContentReport(options).roll.map<RollQuestionPrivate>((r) => ({
+    id: r.id,
+    version: 1,
+    language: 'it',
+    reviewStatus: 'verified',
+    isDemo: false,
+    prompt: r.promptText,
+    category: 'Personale',
+  }))
+  return custom.length > 0 ? [...base, ...custom] : base
+}
+
+export function loadRealSketchPack(options: ContentLoadOptions = {}): SketchQuestionPrivate[] {
+  const base = loadSketchPack(options.contentRoot)
+  const custom = loadCustomContentReport(options).sketch.map<SketchQuestionPrivate>((s) => ({
+    id: s.id,
+    version: 1,
+    language: 'it',
+    reviewStatus: 'verified',
+    isDemo: false,
+    category: s.category,
+    word: s.word,
+  }))
+  return custom.length > 0 ? [...base, ...custom] : base
+}
+
+export function loadRealAgePack(options: ContentLoadOptions = {}): AgeQuestionPrivate[] {
+  const base = loadAgePack(options.contentRoot)
+  const custom = loadCustomContentReport(options).age
+  return custom.length > 0 ? [...base, ...custom] : base
+}
+
+export function loadRealFramesPack(options: ContentLoadOptions = {}): FramesQuestionPrivate[] {
+  const base = loadFramesPack(options.contentRoot)
+  const custom = loadCustomContentReport(options).frames
+  return custom.length > 0 ? [...base, ...custom] : base
+}
+
 export function createRealContentProviders(options: ContentLoadOptions = {}): ContentProviders {
   return {
     price: () => shuffleArray(loadRealPricePack(options)),
@@ -1310,5 +1597,10 @@ export function createRealContentProviders(options: ContentLoadOptions = {}): Co
     herd: () => shuffleArray(loadRealHerdPack(options)),
     takes: () => shuffleArray(loadRealTakesPack(options)),
     song: () => shuffleArray(loadRealSongPack(options.contentRoot)),
+    year: () => shuffleArray(loadRealYearPack(options)),
+    roll: () => shuffleArray(loadRealRollPack(options)),
+    sketch: () => shuffleArray(loadRealSketchPack(options)),
+    age: () => shuffleArray(loadRealAgePack(options)),
+    frames: () => shuffleArray(loadRealFramesPack(options)),
   }
 }

@@ -3,7 +3,7 @@ import type { PlayerId } from '../../shared/contracts.js'
 export const HIGHER_GAME_ID = 'higher' as const
 export const HIGHER_MIN_PLAYERS = 2
 export const HIGHER_OPEN_DURATION_MS = 8_000
-export const HIGHER_INTRO_DURATION_MS = 6_000
+export const HIGHER_INTRO_DURATION_MS = 13_000
 
 export type HigherPick = 'higher' | 'lower'
 
@@ -30,5 +30,7 @@ export interface HigherBoardView {
   periodLabel: string
   answeredCount: number
   eligibleCount: number
+  abstainedIds?: PlayerId[]
+  lockedPicks?: Record<PlayerId, HigherPick>
   reveal: HigherRevealData | null
 }

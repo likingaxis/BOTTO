@@ -1,7 +1,20 @@
 // BOTTO! · Copia operativa dei contratti v0.2 + estensioni T01 e Blocco A (multi-gioco e intermezzi).
 // Le interfacce base derivano fedelmente da BOTTO/docs/contratti.ts e restano retrocompatibili con T01/T02.
 
-export type GameId = 'higher' | 'price' | 'takes' | 'herd' | 'cards' | 'hues' | 'song' | 'cups'
+export type GameId =
+  | 'higher'
+  | 'price'
+  | 'takes'
+  | 'herd'
+  | 'cards'
+  | 'hues'
+  | 'song'
+  | 'cups'
+  | 'year'
+  | 'roll'
+  | 'sketch'
+  | 'age'
+  | 'frames'
 // cards identifica il canale intermezzo (varianti: Casse o La slot delle bande), mai selezionabile come gioco autonomo.
 export type PlayableId = Exclude<GameId, 'cards'>
 export type IntermezzoVariant = 'off' | 'chests' | 'bandSlot'
@@ -64,6 +77,11 @@ export interface InputMap {
   cards: { slot: 0 | 1 | 2 } | { bandAction: 'reveal' } | { bandAction: 'spin' }
   hues: { clueReady: true } | { row: number, col: number }
   cups: { slot: number }
+  year: { year: number }
+  roll: { photoUrl: string } | { pass: true } | { votePhotoNumber: number }
+  sketch: { points: { x: number, y: number }[] } | { accusePlayerId: PlayerId }
+  age: { bandIndex: number, step?: 'first' | 'clue' }
+  frames: { title: string, step?: 'frame1' | 'frame2' | 'frame3' }
 }
 
 export type Answer = {
@@ -110,6 +128,28 @@ export type Prompt =
   | { kind: 'bandSpin', symbol: BandSymbol, label: string, canSpin: boolean }
   | { kind: 'clue', swatch: string }
   | { kind: 'grid', swatches: string[][] }
+  | { kind: 'year', minYear: number, maxYear: number, title?: string }
+  | { kind: 'rollUpload', prompt: string, allowPass: true }
+  | { kind: 'rollVote', choices: { photoNumber: number, photoId: string, url: string }[] }
+  | {
+      kind: 'sketchDraw'
+      category: string
+      secretWord: string | null
+      color: string
+      maxPoints: number
+      strokes: { playerId: PlayerId, color: string, turnIndex: number, points: { x: number, y: number }[] }[]
+    }
+  | { kind: 'sketchVote', category: string, isRunoff: boolean, candidates: PlayerId[] }
+  | {
+      kind: 'ageDial'
+      clueLimit: number
+      stepName: 'first' | 'clue'
+      title: string
+      clueText: string | null
+      bands: { index: number, min: number, max: number | null, label: string }[]
+      maxScorePercent: number
+    }
+  | { kind: 'framesGuess', stepName: 'frame1' | 'frame2' | 'frame3', frameIndex: 1 | 2 | 3, maxLength: number }
 
 export interface Clock {
   sessionId: Id
@@ -130,6 +170,7 @@ export interface PlayerPublicInfo {
   playerId: PlayerId
   name: string
   avatarId: string
+  color?: number
   selfieUrl: string | null
   connected: boolean
   spectator: boolean
@@ -159,6 +200,7 @@ export interface HigherOutcomeDetail {
 export type PersonalOutcomeStatus = 'correct' | 'partial' | 'wrong' | 'missed' | 'spectator'
 
 export interface PlayerPersonalOutcome {
+  groupResult?: { correct: number; total: number }
   game: GameId
   roundId: Id
   stepId: Id
@@ -204,6 +246,8 @@ export type Snapshot = Clock & (
       playerId: PlayerId
       playerName: string
       avatarId: string
+      color?: number
+      allowsOpinion?: boolean
       selfieUrl?: string | null
       spectator: boolean
       prompt: Prompt
@@ -301,6 +345,7 @@ export interface TvScene {
 export interface JoinRequest {
   name: string
   avatarId: string
+  color?: number
   selfieUrl?: string | null
   resumeToken?: string
   sessionId?: Id
@@ -378,6 +423,11 @@ export interface HostInfoResponse {
     takesQuestions: number
     herdQuestions: number
     songClips: number
+    yearQuestions?: number
+    rollPrompts?: number
+    sketchWords?: number
+    agePortraits?: number
+    framesWorks?: number
     backupsCount: number
   }
 }

@@ -1,5 +1,7 @@
 # BOTTO! · Guida visiva per Codex e Antigravity
 
+> Per la direzione attuale prevale la [Design Bible](../BOTTO-DESIGN-BIBLE.md). Le tavole e le proporzioni storiche sono esempi da interpretare. Per lo stile partire dalla Piazza e dalla sala. Il [piano T10-B.1](../ROADMAP-T10.md#t10-b1) descrive il lavoro previsto.
+
 **T02-A.** La [galleria attuale](../turni/prove-T02-A/index.html) documenta una bozza. Usare [T02-B](../turni/T02-B.md) per fissare il primo esempio giocabile. La Piazza attuale ha sette canali con Bicchieri matti, la slot è l’intermezzo di base e le Casse sono alternative. Le immagini storiche restano riferimenti.
 
 **Campione aggiornato** · [Cartellino del prezzo](../riferimenti/prototipi/Prezzo.svg). Spalle e angoli più rotondi, bordo inferiore spesso e simbolo in rilievo. È lo stesso SVG nei due prototipi HTML. Le altre icone e le vecchie schermate statiche restano invariate. Per il modello 3D di T02 controllare la leggibilità alla dimensione della tessera.

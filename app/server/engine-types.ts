@@ -20,7 +20,7 @@ import {
   PRICE_STANDINGS_DURATION_MS,
 } from '../games/price/public.js'
 import type { PriceQuestionPrivate, PriceState } from '../games/price/server.js'
-import { HIGHER_OPEN_DURATION_MS } from '../games/higher/public.js'
+import { HIGHER_OPEN_DURATION_MS, HIGHER_INTRO_DURATION_MS } from '../games/higher/public.js'
 import type { HigherQuestionPrivate, HigherState } from '../games/higher/server.js'
 import { TAKES_ESTIMATE_DURATION_MS, TAKES_VOTE_DURATION_MS } from '../games/takes/public.js'
 import type { TakesQuestionPrivate, TakesState } from '../games/takes/server.js'
@@ -38,6 +38,20 @@ import { HUES_CLUE_DURATION_MS, HUES_GUESS_DURATION_MS } from '../games/hues/pub
 import type { HuesQuestionPrivate, HuesState } from '../games/hues/server.js'
 import { CUPS_PEEK_DURATION_MS, CUPS_PICK_DURATION_MS } from '../games/cups/public.js'
 import type { CupsRoundPrivate, CupsState } from '../games/cups/server.js'
+import { YEAR_OPEN_DURATION_MS } from '../games/year/public.js'
+import type { YearQuestionPrivate, YearState } from '../games/year/server.js'
+import { ROLL_UPLOAD_DURATION_MS, ROLL_VOTE_DURATION_MS } from '../games/roll/public.js'
+import type { RollQuestionPrivate, RollState } from '../games/roll/server.js'
+import {
+  SKETCH_DISCUSS_DURATION_MS,
+  SKETCH_TURN_DURATION_MS,
+  SKETCH_VOTE_DURATION_MS,
+} from '../games/sketch/public.js'
+import type { SketchQuestionPrivate, SketchState } from '../games/sketch/server.js'
+import { AGE_CLUE_DURATION_MS, AGE_FIRST_DURATION_MS } from '../games/age/public.js'
+import type { AgeQuestionPrivate, AgeState } from '../games/age/server.js'
+import { FRAMES_STEP_DURATION_MS } from '../games/frames/public.js'
+import type { FramesQuestionPrivate, FramesState } from '../games/frames/server.js'
 import {
   BAND_PULL_DURATION_MS,
   BAND_SCRATCH_DURATION_MS,
@@ -56,6 +70,8 @@ export interface TimingConfig {
   takesVoteMs: number
   takesEstimateMs: number
   herdOpenMs: number
+  priceLockMs: number
+  higherLockMs: number
   herdLockMergeMs: number
   songPrepareMs: number
   songListenMs: number
@@ -65,9 +81,20 @@ export interface TimingConfig {
   songCooldownMs: number
   huesClueMs: number
   huesGuessMs: number
+  cupsLockMs: number
   cupsPeekMs: number
   cupsPickMs: number
   cupsShuffleMsOverride?: number
+  yearLockMs: number
+  yearOpenMs: number
+  rollUploadMs: number
+  rollVoteMs: number
+  sketchTurnMs: number
+  sketchDiscussMs: number
+  sketchVoteMs: number
+  ageFirstMs: number
+  ageClueMs: number
+  framesStepMs: number
   chestsChooseMs: number
   bandScratchMs: number
   bandPullMs: number
@@ -81,13 +108,18 @@ export interface TimingConfig {
 }
 
 export const GAME_FIRST_INTRO_MS: Record<PlayableId, number> = {
-  higher: 6_000,
+  higher: HIGHER_INTRO_DURATION_MS,
   price: PRICE_EXAMPLE_MS,
   takes: 12_000,
   herd: 8_000,
   hues: 8_000,
   song: 7_000,
   cups: 6_000,
+  year: 7_000,
+  roll: 9_000,
+  sketch: 11_000,
+  age: 8_000,
+  frames: 8_000,
 }
 
 export const DEFAULT_TIMINGS: TimingConfig = {
@@ -98,6 +130,8 @@ export const DEFAULT_TIMINGS: TimingConfig = {
   takesVoteMs: TAKES_VOTE_DURATION_MS,
   takesEstimateMs: TAKES_ESTIMATE_DURATION_MS,
   herdOpenMs: HERD_OPEN_DURATION_MS,
+  priceLockMs: 2_000,
+  higherLockMs: 1_700,
   herdLockMergeMs: HERD_LOCK_MERGE_DURATION_MS,
   songPrepareMs: 6_000,
   songListenMs: SONG_LISTEN_DURATION_MS,
@@ -107,8 +141,19 @@ export const DEFAULT_TIMINGS: TimingConfig = {
   songCooldownMs: SONG_ATTEMPT_COOLDOWN_MS,
   huesClueMs: HUES_CLUE_DURATION_MS,
   huesGuessMs: HUES_GUESS_DURATION_MS,
+  cupsLockMs: 2000,
   cupsPeekMs: CUPS_PEEK_DURATION_MS,
   cupsPickMs: CUPS_PICK_DURATION_MS,
+  yearLockMs: 1800,
+  yearOpenMs: YEAR_OPEN_DURATION_MS,
+  rollUploadMs: ROLL_UPLOAD_DURATION_MS,
+  rollVoteMs: ROLL_VOTE_DURATION_MS,
+  sketchTurnMs: SKETCH_TURN_DURATION_MS,
+  sketchDiscussMs: SKETCH_DISCUSS_DURATION_MS,
+  sketchVoteMs: SKETCH_VOTE_DURATION_MS,
+  ageFirstMs: AGE_FIRST_DURATION_MS,
+  ageClueMs: AGE_CLUE_DURATION_MS,
+  framesStepMs: FRAMES_STEP_DURATION_MS,
   chestsChooseMs: CHESTS_CHOOSE_DURATION_MS,
   bandScratchMs: BAND_SCRATCH_DURATION_MS,
   bandPullMs: BAND_PULL_DURATION_MS,
@@ -129,6 +174,11 @@ export type ActiveModuleState =
   | { kind: 'song', data: SongState }
   | { kind: 'hues', data: HuesState }
   | { kind: 'cups', data: CupsState }
+  | { kind: 'year', data: YearState }
+  | { kind: 'roll', data: RollState }
+  | { kind: 'sketch', data: SketchState }
+  | { kind: 'age', data: AgeState }
+  | { kind: 'frames', data: FramesState }
   | { kind: 'cards', variant: 'chests', data: ChestsState }
   | { kind: 'cards', variant: 'bandSlot', data: BandSlotState }
 
@@ -158,6 +208,8 @@ export interface PersistedSessionState {
   scheduleIndex: number
   partyLength?: PartyLength
   basePartyGames?: PlayableId[]
+  cupsExtra?: boolean
+  profileColors?: Record<string, number>
   blockCount?: number
   blockBoundaryIndices?: number[]
   lastExtendedBlock?: number | null
@@ -193,6 +245,11 @@ export interface PersistedSessionState {
   songQueue: SongQuestionPrivate[]
   huesQueue: HuesQuestionPrivate[]
   cupsQueue: CupsRoundPrivate[]
+  yearQueue: YearQuestionPrivate[]
+  rollQueue: RollQuestionPrivate[]
+  sketchQueue: SketchQuestionPrivate[]
+  ageQueue: AgeQuestionPrivate[]
+  framesQueue: FramesQuestionPrivate[]
   activeModule: ActiveModuleState | null
   roundResolved: boolean
   roundFractionSums: Record<PlayerId, number>
@@ -247,6 +304,11 @@ export interface ContentProviders {
   song?: () => SongQuestionPrivate[]
   hues?: () => HuesQuestionPrivate[]
   cups?: () => CupsRoundPrivate[]
+  year?: () => YearQuestionPrivate[]
+  roll?: () => RollQuestionPrivate[]
+  sketch?: () => SketchQuestionPrivate[]
+  age?: () => AgeQuestionPrivate[]
+  frames?: () => FramesQuestionPrivate[]
 }
 
 export interface VoteDiagnosticEntry {

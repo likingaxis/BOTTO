@@ -1,0 +1,158 @@
+/* Belvedere • the same cove marks the channel and the play surface. */
+#tv-ui-layer .shelf .tile[data-game="higher"] {
+  --panorama: url(/assets/icons/party/belvedere.webp);
+}
+#tv-ui-layer .shelf .tile {
+  & strong { font-weight: 850; font-size: 1.48cqw; color: #14365a; }
+  & small { font-weight: 700; color: #375470; }
+  &:is(:focus-visible,:hover):enabled {
+    outline: .24cqw dashed #00abc8;
+    outline-offset: .21cqw;
+    z-index: 3;
+    background: linear-gradient(white 68%,#dbfaff);
+    box-shadow: 0 .4cqw #4eabc5,0 .7cqw 1.2cqw #004a7366;
+  }
+}
+#tv-ui-layer[data-show="higher"]:has(.higher-stage) {
+  background: url(/assets/icons/party/belvedere.webp) center / cover;
+  & .live-set, & .tv-brand, & .tv-higher-row::after { display:none }
+}
+/* Shared channel and clock for photographic rounds. */
+#tv-ui-layer:is([data-show="higher"]:has(.higher-stage),[data-show="price"]:has(.pr-live),[data-show="roll"][data-surface=play],[data-show="sketch"][data-surface=play],:is([data-show=takes],[data-show=herd],[data-show=hues],[data-show=song],[data-show=frames],[data-show=year],[data-show=age],[data-show=cups],[data-show=cards])[data-surface=play]) {
+  & .tv-header {
+    position:absolute; inset:1.55cqw 3cqw auto;
+    height:4.15cqw; width:auto; padding:0;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  & .tv-header > div:first-child { position:absolute; right:10cqw }
+  & .tv-header .game-name, & .tv-timer-ring {
+    position:static; translate:none; transform:none; margin:0;
+    display:flex; align-items:center; gap:.68cqw;
+    border-radius:4cqw; height:4.1cqw; padding:0 1.25cqw;
+    border:.18cqw solid white; box-shadow:0 .22cqw #76adc9,0 .38cqw .65cqw #17293d54;
+    background:linear-gradient(#fff 26%,#dfedf8);
+    font-size:1.88cqw;
+  }
+  & .game-name img {width:3.85cqw; margin-left:-.7cqw; filter:drop-shadow(0 .15cqw .15cqw #1236)}
+  & .tv-timer-ring {
+    color:white; width:8cqw; font-size:2.28cqw; justify-content:center;
+    background:linear-gradient(#10acd8,#0370a8 62%,#026597);
+  }
+  & .tv-timer-ring.urgent {background:linear-gradient(#ff8267,#ce3439)}
+  & .tv-timer-ring:before {
+    content:''; width:1.45cqw; height:1.45cqw; flex:none;
+    border:.21cqw solid; border-radius:50%;
+    background:linear-gradient(white,white) center 24% / .15cqw 40% no-repeat,
+               linear-gradient(white,white) 74% center / 38% .15cqw no-repeat;
+  }
+}
+#tv-ui-layer[data-show="higher"]:has(.higher-stage) {
+  & .tv-center { position:absolute; inset:7.45cqw 0 7cqw; height:auto; width:100%; margin:0 }
+  & .tv-game-stage { height:100%; width:100%; overflow:visible }
+  & .higher-stage { position:relative; gap:1.25cqw; justify-content:center; }
+  & .higher-question-head {
+    position:absolute; top:-5.85cqw; left:25%; right:19%; height:4cqw;
+    gap:.45cqw; flex-wrap:nowrap;
+  }
+  & .higher-question-title {
+    background:none; box-shadow:none; border:none; padding:0;
+    color:white; font-size:2.35cqw; text-shadow:0 .17cqw .22cqw #13466b;
+    -webkit-text-stroke:.35cqw #164b73; paint-order:stroke fill; line-height:1.04;
+  }
+  & .higher-period-pill { max-width:14cqw; text-align:center; font-size:1.17cqw; }
+  & .tv-higher-row { width:73cqw; gap:4cqw; margin:0; align-items:stretch }
+  & .tv-higher-row .tv-higher-card {
+    position:relative; background:linear-gradient(#fff 75%,#ecf5fa);
+    border:.16cqw solid white; border-radius:1.1cqw;
+    box-shadow:0 .28cqw #c1d5e0,0 .7cqw 1.15cqw #152f4c70;
+    padding:.75cqw; gap:.58cqw; min-width:0;
+    transform:rotate(-2.6deg); justify-content:center;
+  }
+  & .tv-higher-row .tv-higher-card.card-b { transform:rotate(2.6deg) }
+  & .comparison-photo-frame { border-radius:.58cqw; width:100%; border:0; box-shadow:none; flex:none }
+  & .higher-stage.is-open .comparison-photo-frame { height:23.1cqw }
+  & .higher-stage.is-reveal .comparison-photo-frame { height:15.9cqw }
+  & .comparison-photo-bg {opacity:.53}
+  & .tv-higher-row .tv-higher-term {font-size:2.32cqw; margin:auto 0 0; overflow-wrap:anywhere}
+  & .tv-higher-row .tv-higher-val {
+    padding:.12cqw .4cqw; width:88%; background:linear-gradient(#cbe9ff,#eef9ff);
+    color:#123554; font-size:3.52cqw; box-shadow:inset 0 .14cqw .25cqw #12375d40;
+  }
+  & .tv-higher-row[data-pick=pending] .tv-higher-card .result {
+    background:linear-gradient(#ffe383,#fff4c4); animation:none; color:#634117;
+  }
+  & .tv-higher-row .result {animation:none}
+  & .tv-higher-row:not([data-pick=pending]) .card-b .result {
+    color:var(--direction); background:linear-gradient(white,var(--wash))
+  }
+  & .bay-direction {font-size:1.85cqw; align-self:center}
+  & .higher-stage.is-reveal .tv-higher-card {transform:none; gap:.34cqw;padding:.62cqw}
+  & .higher-stage.is-reveal .tv-higher-term {font-size:1.93cqw}
+  & .higher-stage.is-reveal .tv-higher-val {font-size:2.84cqw}
+  & .higher-social {width:80cqw; gap:1.5cqw}
+  & .higher-lane.is-wrong {opacity:1}
+  & .higher-faces-row {gap:.56cqw}
+  & .higher-face-chip {flex:1 1 0}
+  & .higher-face-chip > span:last-child {font-size:1.14cqw}
+  & .higher-lane-label {font-size:1.35cqw}
+  & .higher-lone-hero { justify-content:center }
+  & .higher-lone-copy {min-width:0}
+}
+#tv-ui-layer:is([data-show=higher]:has(.higher-stage),[data-show=roll],[data-show=sketch],[data-show=takes],[data-show=herd],[data-show=hues],[data-show=song],[data-show=frames],[data-show=year],[data-show=age],[data-show=cups],[data-show=cards]) {
+  & .tv-footer {position:absolute; inset:auto 0 .65cqw; width:100%; height:5.25cqw!important; padding:0}
+  & .tv-bottom-pill {
+    margin-inline:auto; width:83cqw; padding:.78cqw 2cqw; min-height:4.6cqw; border-radius:4cqw;
+    border:.17cqw solid white; background:linear-gradient(#fff 40%,#deeffb);
+    box-shadow:0 .25cqw #77bed9,0 .48cqw .72cqw #17243755;
+  }
+  & .tv-question-text {flex:1; text-align:center; font-size:2.18cqw; font-weight:800; line-height:1.08}
+  & .tv-counter-badge {font-size:1.63cqw; color:#0e4867}
+  &[data-phase=open] .tv-counter-badge:before {
+    content:''; display:inline-block; width:2.6cqw; height:1.8cqw; vertical-align:middle; margin-right:.6cqw;
+    background:radial-gradient(circle at 30% 23%,#039fba 16%,transparent 18%),
+      radial-gradient(circle at 70% 23%,#039fba 16%,transparent 18%),
+      radial-gradient(ellipse at 30% 95%,#039fba 31%,transparent 32%),
+      radial-gradient(ellipse at 70% 95%,#039fba 31%,transparent 32%);
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  [data-motion=normal] #tv-ui-layer[data-show=higher][data-freeze=no] .bay-enter {
+    & .is-open .tv-higher-card {animation:bay-arrive .43s cubic-bezier(.18,.8,.32,1.14) backwards}
+    & .is-open .card-b {animation-delay:.09s}
+    & .is-reveal .tv-higher-row .card-b .result {animation:bay-answer .44s ease-out backwards}
+    & .higher-lane {animation:bay-arrive .36s .32s ease-out backwards}
+    & .higher-face-chip {animation:bay-arrive .3s .49s ease-out backwards}
+    & .higher-face-chip:nth-child(even) {animation-delay:.58s}
+    & .higher-lone-hero {animation:bay-arrive .38s .75s backwards}
+    & .higher-lone-crown {animation:bay-crown .5s 1s backwards}
+  }
+}
+@keyframes bay-arrive {from{translate:0 2cqw; opacity:0}to{translate:none; opacity:1}}
+@keyframes bay-answer {from{scale:1 .1; opacity:0}70%{scale:1.09}to{scale:1}}
+@keyframes bay-crown {from{translate:0 -4cqw; opacity:0}65%{translate:0 .32cqw}to{translate:none}}
+/* Let the worked example use the same pair of postcards as the round. */
+#tv-ui-layer[data-surface=tutorial]:has(.tuto-higher) {
+  background:url(/assets/icons/party/belvedere.webp) center / cover;
+}
+#tv-ui-layer .tuto-higher {
+  background:transparent;
+  & .tuto-compare-card {
+    border:.22cqw solid white; background:#fff; gap:.68cqw;
+    box-shadow:0 .24cqw #adc8df,0 .6cqw .65cqw #1236;
+    border-radius:.9cqw; transform:rotate(-3deg)
+  }
+  & .tuto-compare-card.is-second {transform:rotate(3deg)}
+  & .tuto-compare-card small {display:none}
+  & .tuto-compare-card:before {
+    content:''; width:100%; height:5.7cqw; border-radius:.45cqw;
+    background:url(/assets/icons/party/diner.webp) center / cover;
+  }
+  & .tuto-compare-card.is-second:before {background-image:url(/assets/icons/party/beach.webp)}
+  & .tuto-compare-card b {width:100%; text-align:center; background:#d8eeff; border-radius:.8cqw; color:#123653}
+  & .is-second b {background:#ffe5a0}
+  & .tuto-screen {background:linear-gradient(transparent 25%,white 25%),url(/assets/icons/party/belvedere.webp) top center/100% 30% no-repeat}
+  & .tuto-ph-btn {border-radius:4cqw; padding:.78cqw .4cqw; font-size:1.55cqw}
+  & .tuto-ph-btn.is-up {background:linear-gradient(#24ccba,#008576)}
+  & .tuto-ph-btn.is-down {background:linear-gradient(#ff8175,#d8383e)}
+  & .tuto-caption-bar :is(.cap-1,.cap-2,.cap-3) {animation-timing-function:steps(1,end)}
+}

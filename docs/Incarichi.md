@@ -1,5 +1,7 @@
 # BOTTO! · Incarichi e integrazione
 
+**Turni correnti.** Applicare [AGENTS.md](../AGENTS.md), la [Design Bible](../BOTTO-DESIGN-BIBLE.md) e la [ripartizione operativa](../PIANO.md). Includere il capitolo pertinente e le prove del §15 in ogni incarico delegato. Chi integra verifica il risultato con i criteri del §16. Le schede seguenti descrivono ruoli storici.
+
 **Assegnazione 0.5.** Fino a T09 Neon implementa e integra tutte le superfici, compresi TV, comandi sul telefono e tutorial. Helium Medium segue ricerca e QA. Codex rifinisce a T10. [Roadmap vigente](../ROADMAP.md) e [mandato operativo](../PIANO.md). I ruoli storici più sotto valgono come descrizione tecnica, non come vincoli di assegnazione.
 
 **Situazione dopo T02-A.** L’[ordine dei prossimi turni](../PIANO.md) prevale sulle fasi iniziali descritte qui sotto. Neon ha già creato i sette moduli e i due intermezzi. Le ricerche R01–R08 sono concluse. Consultare [difetti e verifiche](../turni/T02-A-esito.md) e [contratti operativi](../app/shared/contracts.ts).

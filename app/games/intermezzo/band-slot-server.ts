@@ -194,18 +194,11 @@ export const bandSlotIntermezzoModule: GameModule<'cards', BandSlotState, BandSl
       }
     }
 
-    if (state.stepName === 'pull') {
-      return {
-        kind: 'bandSpin',
-        symbol: sym,
-        label: meta.label,
-        canSpin: id === state.spinnerId,
-      }
-    }
-
     return {
-      kind: 'wait',
-      message: `${meta.emoji} Tifa per ${meta.label}! Guarda i rulli sulla TV!`,
+      kind: 'bandSpin',
+      symbol: sym,
+      label: meta.label,
+      canSpin: state.stepName === 'pull' && id === state.spinnerId,
     }
   },
 

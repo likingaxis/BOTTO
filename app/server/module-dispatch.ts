@@ -1,3 +1,4 @@
+import { higherLabels } from '../shared/controller.js'
 import type {
   HigherOutcomeDetail,
   Json,
@@ -17,6 +18,16 @@ import { getHerdAnonymousGroups, herdGameModule } from '../games/herd/server.js'
 import { songGameModule } from '../games/song/server.js'
 import { huesGameModule } from '../games/hues/server.js'
 import { computeShuffleTotalMs, cupsGameModule } from '../games/cups/server.js'
+import { yearGameModule } from '../games/year/server.js'
+import type { YearInput } from '../games/year/public.js'
+import { rollGameModule } from '../games/roll/server.js'
+import { ROLL_PAGE_SIZE, type RollInput } from '../games/roll/public.js'
+import { sketchGameModule } from '../games/sketch/server.js'
+import type { SketchInput } from '../games/sketch/public.js'
+import { ageGameModule } from '../games/age/server.js'
+import type { AgeInput } from '../games/age/public.js'
+import { framesGameModule } from '../games/frames/server.js'
+import type { FramesInput } from '../games/frames/public.js'
 import { BAND_META } from '../games/intermezzo/public.js'
 import { chestsIntermezzoModule } from '../games/intermezzo/cards-server.js'
 import { bandSlotIntermezzoModule } from '../games/intermezzo/band-slot-server.js'
@@ -99,6 +110,60 @@ export function validateModuleInput(
         ? { ok: true }
         : { ok: false, code: 'invalid' }
     }
+    case 'year': {
+      if (!mod.data.eligible.includes(playerId)) return { ok: false, code: 'forbidden' }
+      if (playerId in mod.data.estimates) return { ok: false, code: 'already_answered' }
+      return yearGameModule.validate(mod.data, playerId, payload)
+        ? { ok: true }
+        : { ok: false, code: 'invalid' }
+    }
+    case 'roll': {
+      if (!mod.data.eligible.includes(playerId)) return { ok: false, code: 'forbidden' }
+      if (
+        mod.data.stepName === 'upload' &&
+        (playerId in mod.data.uploads || mod.data.passedPlayerIds.includes(playerId))
+      ) {
+        return { ok: false, code: 'already_answered' }
+      }
+      if (mod.data.stepName === 'vote' && playerId in mod.data.votes) {
+        return { ok: false, code: 'already_answered' }
+      }
+      return rollGameModule.validate(mod.data, playerId, payload)
+        ? { ok: true }
+        : { ok: false, code: 'invalid' }
+    }
+    case 'sketch': {
+      if (!mod.data.eligible.includes(playerId)) return { ok: false, code: 'forbidden' }
+      if (mod.data.stepName === 'draw' && mod.data.drawOrder[mod.data.currentTurnIndex] !== playerId) {
+        return { ok: false, code: 'forbidden' }
+      }
+      if (mod.data.stepName === 'discuss') return { ok: false, code: 'forbidden' }
+      if (mod.data.stepName === 'vote' && playerId in mod.data.votes) {
+        return { ok: false, code: 'already_answered' }
+      }
+      if (mod.data.stepName === 'runoff' && playerId in mod.data.runoffVotes) {
+        return { ok: false, code: 'already_answered' }
+      }
+      return sketchGameModule.validate(mod.data, playerId, payload)
+        ? { ok: true }
+        : { ok: false, code: 'invalid' }
+    }
+    case 'age': {
+      if (!mod.data.eligible.includes(playerId)) return { ok: false, code: 'forbidden' }
+      if (playerId in mod.data.answers) return { ok: false, code: 'already_answered' }
+      return ageGameModule.validate(mod.data, playerId, payload)
+        ? { ok: true }
+        : { ok: false, code: 'invalid' }
+    }
+    case 'frames': {
+      if (!mod.data.eligible.includes(playerId)) return { ok: false, code: 'forbidden' }
+      if (playerId in mod.data.solvedAtStep || mod.data.attemptedByStep[mod.data.stepName].includes(playerId)) {
+        return { ok: false, code: 'already_answered' }
+      }
+      return framesGameModule.validate(mod.data, playerId, payload)
+        ? { ok: true }
+        : { ok: false, code: 'invalid' }
+    }
     case 'cards': {
       if (mod.variant === 'chests') {
         if (playerId !== mod.data.chosenPlayerId) return { ok: false, code: 'forbidden' }
@@ -170,6 +235,31 @@ export function applyModuleAnswer(
       mod.data = res.state
       return res.action
     }
+    case 'year': {
+      const res = yearGameModule.answer(mod.data, playerId, payload as YearInput)
+      mod.data = res.state
+      return res.action
+    }
+    case 'roll': {
+      const res = rollGameModule.answer(mod.data, playerId, payload as RollInput)
+      mod.data = res.state
+      return res.action
+    }
+    case 'sketch': {
+      const res = sketchGameModule.answer(mod.data, playerId, payload as SketchInput)
+      mod.data = res.state
+      return res.action
+    }
+    case 'age': {
+      const res = ageGameModule.answer(mod.data, playerId, payload as AgeInput)
+      mod.data = res.state
+      return res.action
+    }
+    case 'frames': {
+      const res = framesGameModule.answer(mod.data, playerId, payload as FramesInput)
+      mod.data = res.state
+      return res.action
+    }
     case 'cards': {
       if (mod.variant === 'chests') {
         const res = chestsIntermezzoModule.answer(mod.data, playerId, payload as { slot: 0 | 1 | 2 })
@@ -224,6 +314,31 @@ export function tickModuleDeadline(mod: ActiveModuleState): 'stay' | 'nextStep' 
       mod.data = res.state
       return res.action
     }
+    case 'year': {
+      const res = yearGameModule.tick(mod.data, { kind: 'deadline' })
+      mod.data = res.state
+      return res.action
+    }
+    case 'roll': {
+      const res = rollGameModule.tick(mod.data, { kind: 'deadline' })
+      mod.data = res.state
+      return res.action
+    }
+    case 'sketch': {
+      const res = sketchGameModule.tick(mod.data, { kind: 'deadline' })
+      mod.data = res.state
+      return res.action
+    }
+    case 'age': {
+      const res = ageGameModule.tick(mod.data, { kind: 'deadline' })
+      mod.data = res.state
+      return res.action
+    }
+    case 'frames': {
+      const res = framesGameModule.tick(mod.data, { kind: 'deadline' })
+      mod.data = res.state
+      return res.action
+    }
     case 'cards': {
       if (mod.variant === 'chests') {
         const res = chestsIntermezzoModule.tick(mod.data, { kind: 'deadline' })
@@ -252,6 +367,16 @@ export function currentSubStepName(mod: ActiveModuleState): string {
     case 'hues':
       return mod.data.stepName
     case 'cups':
+      return mod.data.stepName
+    case 'year':
+      return 'estimate'
+    case 'roll':
+      return mod.data.stepName
+    case 'sketch':
+      return mod.data.stepName === 'draw' ? `draw-${mod.data.currentTurnIndex + 1}` : mod.data.stepName
+    case 'age':
+      return mod.data.stepName
+    case 'frames':
       return mod.data.stepName
     case 'cards':
       return mod.variant === 'chests' ? 'choose' : mod.data.stepName
@@ -291,6 +416,25 @@ export function durationForCurrentOpenStep(mod: ActiveModuleState, timings: Timi
       }
       return timings.cupsPickMs
     }
+    case 'year':
+      return timings.yearOpenMs
+    case 'roll': {
+      if (mod.data.stepName === 'upload') return timings.rollUploadMs
+      const totalPages = Math.max(1, Math.ceil(mod.data.gallery.length / ROLL_PAGE_SIZE))
+      // Scala la finestra di voto su totalPages così la sala vede sempre tutte le pagine prima della chiusura
+      if (timings.rollVoteMs >= 10_000) {
+        return Math.max(timings.rollVoteMs, totalPages * 10_000 + 8_000)
+      }
+      return timings.rollVoteMs
+    }
+    case 'sketch':
+      if (mod.data.stepName === 'draw') return timings.sketchTurnMs
+      if (mod.data.stepName === 'discuss') return timings.sketchDiscussMs
+      return timings.sketchVoteMs
+    case 'age':
+      return mod.data.stepName === 'first' ? timings.ageFirstMs : timings.ageClueMs
+    case 'frames':
+      return timings.framesStepMs
     case 'cards': {
       if (mod.variant === 'chests') return timings.chestsChooseMs
       if (mod.data.stepName === 'scratch') return timings.bandScratchMs
@@ -316,6 +460,16 @@ export function computeModuleOutcome(mod: ActiveModuleState): Outcome {
       return huesGameModule.score(mod.data)
     case 'cups':
       return cupsGameModule.score(mod.data)
+    case 'year':
+      return yearGameModule.score(mod.data)
+    case 'roll':
+      return rollGameModule.score(mod.data)
+    case 'sketch':
+      return sketchGameModule.score(mod.data)
+    case 'age':
+      return ageGameModule.score(mod.data)
+    case 'frames':
+      return framesGameModule.score(mod.data)
     case 'cards':
       return mod.variant === 'chests'
         ? chestsIntermezzoModule.score(mod.data)
@@ -327,6 +481,8 @@ export function isCancelledModule(mod: ActiveModuleState): boolean {
   if (mod.kind === 'song') return mod.data.cancelledAudioFailed
   if (mod.kind === 'takes') return mod.data.cancelledInsufficientVotes
   if (mod.kind === 'hues') return mod.data.cancelledNoClue
+  if (mod.kind === 'roll') return mod.data.cancelledInsufficientPhotos
+  if (mod.kind === 'sketch') return mod.data.cancelledInfiltratorLeft
   return false
 }
 
@@ -366,6 +522,25 @@ export function didPlayerAnswerCurrent(mod: ActiveModuleState, playerId: PlayerI
       return playerId === mod.data.clueGiverId || playerId in mod.data.guesses
     case 'cups':
       return playerId in mod.data.picks
+    case 'year':
+      return playerId in mod.data.estimates
+    case 'roll':
+      return playerId in mod.data.uploads || mod.data.passedPlayerIds.includes(playerId) || playerId in mod.data.votes
+    case 'sketch':
+      return (
+        mod.data.strokes.some((s) => s.playerId === playerId) ||
+        playerId in mod.data.votes ||
+        playerId in mod.data.runoffVotes
+      )
+    case 'age':
+      return playerId in mod.data.answers
+    case 'frames':
+      return (
+        playerId in mod.data.solvedAtStep ||
+        mod.data.attemptedByStep.frame1.includes(playerId) ||
+        mod.data.attemptedByStep.frame2.includes(playerId) ||
+        mod.data.attemptedByStep.frame3.includes(playerId)
+      )
     case 'cards':
       return true
   }
@@ -387,6 +562,22 @@ export function hasPlayerAnsweredActiveStep(mod: ActiveModuleState, playerId: Pl
       : playerId in mod.data.guesses
   }
   if (mod.kind === 'cups') return playerId in mod.data.picks
+  if (mod.kind === 'year') return playerId in mod.data.estimates
+  if (mod.kind === 'roll') {
+    return mod.data.stepName === 'upload'
+      ? playerId in mod.data.uploads || mod.data.passedPlayerIds.includes(playerId)
+      : playerId in mod.data.votes
+  }
+  if (mod.kind === 'sketch') {
+    if (mod.data.stepName === 'draw') return mod.data.strokes.some((s) => s.playerId === playerId)
+    if (mod.data.stepName === 'vote') return playerId in mod.data.votes
+    if (mod.data.stepName === 'runoff') return playerId in mod.data.runoffVotes
+    return false
+  }
+  if (mod.kind === 'age') return playerId in mod.data.answers
+  if (mod.kind === 'frames') {
+    return playerId in mod.data.solvedAtStep || mod.data.attemptedByStep[mod.data.stepName].includes(playerId)
+  }
   return mod.variant === 'chests'
     ? mod.data.selectedSlot !== null
     : mod.data.stepName === 'scratch'
@@ -410,6 +601,16 @@ export function renderModuleBoard(mod: ActiveModuleState, phase: Phase): Json {
       return huesGameModule.board(mod.data, phase)
     case 'cups':
       return cupsGameModule.board(mod.data, phase)
+    case 'year':
+      return yearGameModule.board(mod.data, phase)
+    case 'roll':
+      return rollGameModule.board(mod.data, phase)
+    case 'sketch':
+      return sketchGameModule.board(mod.data, phase)
+    case 'age':
+      return ageGameModule.board(mod.data, phase)
+    case 'frames':
+      return framesGameModule.board(mod.data, phase)
     case 'cards':
       return mod.variant === 'chests'
         ? chestsIntermezzoModule.board(mod.data, phase)
@@ -456,15 +657,14 @@ export function renderModulePrompt(mod: ActiveModuleState, playerId: PlayerId): 
         .replace(/\s*\([^)]*\)\s*/g, ' ')
         .replace(/\s+/g, ' ')
         .trim()
-      const refLine = isYear
-        ? `Più recente o più vecchio di ${refValue} (${q.termA})?`
-        : `Più alto o più basso di ${refValue} (${q.termA})?`
+      const [up, down] = higherLabels(q.metricLabel)
+      const refLine = `Rispetto a ${q.termA} (${refValue})`
       return {
         kind: 'buttons',
         title: `${cleanMetric || 'Alto o basso'}\n${q.termB}\n${refLine}`,
         choices: [
-          { id: 'higher', label: 'Più alto' },
-          { id: 'lower', label: 'Più basso' },
+          { id: 'higher', label: up },
+          { id: 'lower', label: down },
         ],
       }
     }
@@ -478,6 +678,33 @@ export function renderModulePrompt(mod: ActiveModuleState, playerId: PlayerId): 
       return huesGameModule.prompt(mod.data, playerId)
     case 'cups':
       return cupsGameModule.prompt(mod.data, playerId)
+    case 'year':
+      return yearGameModule.prompt(mod.data, playerId)
+    case 'roll':
+      return rollGameModule.prompt(mod.data, playerId)
+    case 'sketch': {
+      const p = sketchGameModule.prompt(mod.data, playerId)
+      if (p.kind === 'wait') return { kind: 'wait', message: p.message }
+      return p
+    }
+    case 'age': {
+      const p = ageGameModule.prompt(mod.data, playerId)
+      if (p.kind === 'wait') return { kind: 'wait', message: p.message }
+      return {
+        kind: 'ageDial',
+        clueLimit: p.clueLimit,
+        stepName: p.stepName,
+        title: p.title,
+        clueText: p.clueText,
+        bands: p.bands,
+        maxScorePercent: p.maxScorePercent,
+      }
+    }
+    case 'frames': {
+      const p = framesGameModule.prompt(mod.data, playerId)
+      if (p.kind === 'wait') return { kind: 'wait', message: p.message }
+      return p
+    }
     case 'cards':
       return mod.variant === 'chests'
         ? chestsIntermezzoModule.prompt(mod.data, playerId)
@@ -635,12 +862,52 @@ export function buildRichPersonalOutcomeData(params: {
     } else if (playerId in mod.data.votes) {
       choiceLabel = mod.data.votes[playerId] ? 'Voto: Sì' : 'Voto: No'
     }
+  } else if (mod.kind === 'year') {
+    const est = mod.data.estimates[playerId]
+    choiceLabel = est !== undefined ? String(est) : null
+    solutionLabel = `Anno ${mod.data.question.year}`
+    if (est !== undefined) {
+      const sameIds = Object.entries(mod.data.estimates)
+        .filter(([, y]) => y === est)
+        .map(([pid]) => pid)
+      const res = toPeers(sameIds)
+      peers = res.peers
+      peersTotalCount = res.total
+    }
+  } else if (mod.kind === 'roll') {
+    const voted = mod.data.votes[playerId]
+    choiceLabel = voted !== undefined ? `Foto #${voted}` : mod.data.uploads[playerId] ? 'Foto inviata' : null
+    solutionLabel = mod.data.cancelledInsufficientPhotos ? 'Mano annullata (<2 foto)' : 'Galleria svelata'
+  } else if (mod.kind === 'sketch') {
+    const isInf = playerId === mod.data.infiltratorPlayerId
+    choiceLabel = isInf ? 'Infiltrato' : 'Disegnatore'
+    solutionLabel = mod.data.cancelledInfiltratorLeft
+      ? 'Mano annullata'
+      : `Parola: ${mod.data.question.word}`
+  } else if (mod.kind === 'age') {
+    const ans = mod.data.answers[playerId]
+    choiceLabel = ans ? (mod.data.bands[ans.bandIndex]?.label ?? null) : null
+    solutionLabel = `${mod.data.question.ageAtPhoto} anni (${mod.data.question.photoDate.slice(0, 4)})`
+    if (ans) {
+      const sameIds = Object.entries(mod.data.answers)
+        .filter(([, a]) => a.bandIndex === ans.bandIndex)
+        .map(([pid]) => pid)
+      const res = toPeers(sameIds)
+      peers = res.peers
+      peersTotalCount = res.total
+    }
+  } else if (mod.kind === 'frames') {
+    const step = mod.data.solvedAtStep[playerId]
+    choiceLabel = step ? `Indovinata al fotogramma ${step.slice(-1)}` : null
+    solutionLabel = `«${mod.data.question.title}»`
   } else if (mod.kind === 'cards') {
     if (mod.variant === 'chests') {
-      if (mod.data.chooserId === playerId && mod.data.selectedSlot !== null) {
+      if (mod.data.chosenPlayerId === playerId && mod.data.selectedSlot !== null) {
         choiceLabel = `Cassa ${mod.data.selectedSlot + 1}`
       }
-      solutionLabel = delta > 0 ? `+${delta} pt` : 'Cassa vuota'
+      const slot = mod.data.selectedSlot
+      const amount = slot === null ? 0 : mod.data.prizes[slot]
+      solutionLabel = slot === null ? 'Tempo scaduto' : 'Cassa ' + (slot+1) + (amount ? ' · +' + amount + ' pt' : ' · Vuota')
     } else {
       const band = mod.data.assignments[playerId]
       if (band) {
@@ -708,8 +975,36 @@ export function buildPersonalSummary(mod: ActiveModuleState, playerId: PlayerId,
           : `Sfumature · +${delta} punti`
     case 'cups':
       return delta > 0 ? `Occhio di falco! +${delta} punti` : 'Bicchiere vuoto! Ritenta al prossimo giro.'
+    case 'year': {
+      const est = mod.data.estimates[playerId]
+      return est !== undefined
+        ? `Stima: ${est} · Anno: ${mod.data.question.year} · +${delta} punti`
+        : `Nessuna risposta · Anno: ${mod.data.question.year}`
+    }
+    case 'roll':
+      return mod.data.cancelledInsufficientPhotos
+        ? 'Sfida annullata (meno di 2 foto).'
+        : delta > 0
+          ? `Foto votata dalla sala! +${delta} punti`
+          : 'Votazione completata!'
+    case 'sketch':
+      return mod.data.cancelledInfiltratorLeft
+        ? 'Mano annullata (infiltrato uscito).'
+        : delta > 0
+          ? `Ottima giocata! +${delta} punti`
+          : `Parola segreta: ${mod.data.question.word}`
+    case 'age':
+      return delta > 0
+        ? `Età nella foto: ${mod.data.question.ageAtPhoto} anni · +${delta} punti`
+        : `Età nella foto: ${mod.data.question.ageAtPhoto} anni`
+    case 'frames':
+      return delta > 0
+        ? `Hai riconosciuto «${mod.data.question.title}»! +${delta} punti`
+        : `Opera: «${mod.data.question.title}»`
     case 'cards': {
       if (mod.variant === 'chests') {
+        if (mod.data.selectedSlot === null) return 'Nessuna cassa aperta'
+        if (mod.data.chosenPlayerId !== playerId) return 'La sala ha visto aprire la cassa ' + (mod.data.selectedSlot+1)
         return delta > 0 ? `Cassa fortunata: +${delta} punti!` : 'Nessun bonus dalle casse.'
       }
       const meta = BAND_META[mod.data.winningBand]
@@ -782,6 +1077,52 @@ export function buildAdminReview(mod: ActiveModuleState, phase: Phase): Json {
       stepName: mod.data.stepName,
       answeredCount: Object.keys(mod.data.picks).length,
       eligibleCount: mod.data.eligible.length,
+    }
+  }
+  if (mod.kind === 'year') {
+    return {
+      kind: 'year',
+      answeredCount: Object.keys(mod.data.estimates).length,
+      eligibleCount: mod.data.eligible.length,
+      category: mod.data.question.category,
+      isDemo: mod.data.question.isDemo,
+    }
+  }
+  if (mod.kind === 'roll') {
+    return {
+      kind: 'roll',
+      stepName: mod.data.stepName,
+      submittedCount: Object.keys(mod.data.uploads).length,
+      votedCount: Object.keys(mod.data.votes).length,
+      eligibleCount: mod.data.eligible.length,
+    }
+  }
+  if (mod.kind === 'sketch') {
+    return {
+      kind: 'sketch',
+      stepName: mod.data.stepName,
+      category: mod.data.question.category,
+      strokesCount: mod.data.strokes.length,
+      eligibleCount: mod.data.eligible.length,
+    }
+  }
+  if (mod.kind === 'age') {
+    return {
+      kind: 'age',
+      stepName: mod.data.stepName,
+      lockedCount: Object.keys(mod.data.answers).length,
+      eligibleCount: mod.data.eligible.length,
+      isDemo: mod.data.question.isDemo,
+    }
+  }
+  if (mod.kind === 'frames') {
+    return {
+      kind: 'frames',
+      stepName: mod.data.stepName,
+      category: mod.data.question.category,
+      solvedCount: Object.keys(mod.data.solvedAtStep).length,
+      eligibleCount: mod.data.eligible.length,
+      isDemo: mod.data.question.isDemo,
     }
   }
   return {

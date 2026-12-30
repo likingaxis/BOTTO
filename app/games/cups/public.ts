@@ -6,6 +6,11 @@ export const CUPS_INTRO_DURATION_MS = 4_000
 export const CUPS_PEEK_DURATION_MS = 3_200
 export const CUPS_PICK_DURATION_MS = 8_500
 
+export const CUPS_SETTLE_MS = 900
+export function cupsShuffleElapsed(count:number, duration:number, remaining:number) {
+  return Math.max(0, count * duration + CUPS_SETTLE_MS - remaining)
+}
+
 export type CupsStepName = 'peek' | 'shuffle' | 'pick'
 export type CupsPrizeKind = 'jackpot' | 'medium' | 'empty'
 
@@ -36,8 +41,9 @@ export interface CupsBoardView {
   stepName: CupsStepName
   roundTitle: string
   cupCount: number
-  /** Premi iniziali visibili SOLO durante peek (o per calcolare lo spostamento in shuffle) */
+  /** Premi iniziali visibili SOLO durante peek */
   initialPrizes: CupsPrizeKind[]
+  lockedPicks?: Record<number, PlayerId[]>
   /** Sequenza deterministica di scambi [slotA, slotB] eseguita dalla TV */
   swaps: [number, number][]
   swapDurationMs: number
@@ -77,10 +83,6 @@ export interface CupAnimatedPose {
   currentSlot: number
 }
 
-function easeInOutCubic(u: number): number {
-  const t = Math.max(0, Math.min(1, u))
-  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
-}
 
 /**
  * Calcola la posa animata di ogni bicchiere fisico a un dato elapsedMs dall'inizio dello shuffle.
@@ -119,7 +121,8 @@ export function computeCupsPosesAtElapsed(
     const [a, b] = swaps[totalCompleted]!
     const localMs = clampedElapsed - totalCompleted * safeDur
     const u = Math.max(0, Math.min(1, localMs / safeDur))
-    const e = easeInOutCubic(u)
+    // Lower peak speed at the crossing while keeping zero velocity at each dock.
+    const e = u * u * (3 - 2 * u)
     const arc = Math.sin(Math.PI * u)
 
     const cupA = cupAtSlot[a]!

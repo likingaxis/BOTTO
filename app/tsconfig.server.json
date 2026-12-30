@@ -18,6 +18,12 @@
     "games/herd/**/*.ts",
     "games/song/**/*.ts",
     "games/hues/**/*.ts",
+    "games/cups/**/*.ts",
+    "games/year/**/*.ts",
+    "games/roll/**/*.ts",
+    "games/sketch/**/*.ts",
+    "games/age/**/*.ts",
+    "games/frames/**/*.ts",
     "games/intermezzo/**/*.ts",
     "server/**/*.ts"
   ],

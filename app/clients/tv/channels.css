@@ -1,0 +1,136 @@
+#tv-ui-layer:is([data-show=higher]:has(.higher-stage),[data-show=roll],[data-show=sketch],[data-show=takes],[data-show=herd],[data-show=hues],[data-show=song],[data-show=frames],[data-show=year],[data-show=age],[data-show=cups],[data-show=cards])[data-phase=open] {
+  & .tv-footer {bottom:1.55cqw}
+  & .tv-bottom-pill {width:88cqw;min-height:5.6cqw;padding:.5cqw 2cqw;border:.24cqw solid white;box-shadow:0 .28cqw #1da2ca,0 .6cqw 1cqw #003e6666}
+  & .tv-question-text {font-size:3.26cqw;color:#103959;font-weight:900;text-wrap:balance}
+  & .tv-question-text[data-length=long] {font-size:2.55cqw}
+  & .tv-question-text[data-length=xl] {font-size:2cqw}
+  & .tv-center {inset:5.5cqw 0 8.6cqw}
+  & .higher-question-head {top:-4.1cqw}
+}
+#tv-ui-layer[data-surface=tutorial] .deck-head h1 {background:linear-gradient(#12aad1,#006eaa);color:white;text-shadow:0 .13cqw #00567e;font-size:3cqw;border:.22cqw solid white;padding:.45cqw 2.6cqw}
+#tv-ui-layer[data-surface=tutorial] .deck-detail {font-size:1.75cqw}
+/* Canali della Piazza, tra due e dodici posti */
+#tv-ui-layer .shelf {
+  display:flex;flex-wrap:wrap;justify-content:center;align-content:center;
+  &[data-count="12"], &[data-count="9"] {
+    gap:1.04cqw;
+    & .tile {height:11.4cqw; width:21cqw}
+    & .art {height:58%}
+  }
+  &[data-count="10"] {gap:1.2cqw; & .tile {width:17cqw;height:15cqw} & .tile .art {height:66%} & .tile strong {margin-top:.64cqw}}
+  &[data-count="8"] .tile {height:16cqw;width:21cqw}
+  &[data-count="6"], &[data-count="9"] {max-width:76cqw}
+  & .lucky .art {display:grid;place-items:center; background:radial-gradient(ellipse at center,#ffe78e,#ffb935 72%)}
+}
+#tv-ui-layer .lucky i {
+  display:block;position:relative;background:linear-gradient(145deg,#fff,#eaf5ff);
+  border-radius:23%;height:4.7cqw;aspect-ratio:1;transform:rotate(-14deg);box-shadow:0 .36cqw #b5c5ce,.24cqw .65cqw .46cqw #68350855;
+  &::after {content:"";position:absolute;inset:40%;border-radius:100%;background:#0579ad;box-shadow:-1.22cqw -1.22cqw #0579ad,1.22cqw 1.22cqw #0579ad,-1.22cqw 1.22cqw #0579ad,1.22cqw -1.22cqw #0579ad}
+}
+#tv-ui-layer .dock .lucky .art {width:3.3cqw;height:3.3cqw;background:none;overflow:visible}
+#tv-ui-layer .dock .lucky i {scale:.59;transform-origin:top left;translate:0 .45cqw}
+[data-motion=normal] #tv-ui-layer .cue-draw {
+  & .roulette > div {animation-duration:3.14s;animation-timing-function:cubic-bezier(.14,.46,.24,1)}
+  & .picked {animation-delay:2.99s}
+  & .wheel-case {animation-duration:4.3s}
+  & .spark-ring i {animation-delay:3s}
+}
+/* Un’unica baia, dai due chioschi alla prima mano. */
+#tv-ui-layer:has(.tutorial .tuto-higher) {
+  background:linear-gradient(#e9faff59,#e7f8ff30), url(/assets/icons/party/belvedere.webp) center / cover;
+}
+#tv-ui-layer:has(.tutorial :is(.tuto-higher,.example-stage)) {
+  & .tutorial {width:94cqw;background:none;border:none;box-shadow:none;padding:0;overflow:visible}
+}
+.tuto-higher {
+  display:grid;grid-template-columns:2.6fr 1fr;grid-template-rows:1fr auto;
+  align-items:center;justify-items:center; width:100%;height:100%;padding:1cqw 2.6cqw;
+  color:#113f62;font-weight:850;
+  --shine:inset 0 .22cqw white,0 .35cqw #80b0cb,0 .77cqw 1.1cqw #00345a49;
+  & .ice-pair {display:flex;gap:2.4cqw;width:100%;justify-content:center}
+  & .ice-pair > div, & aside, & p {background:linear-gradient(white 44%,#dceefa);box-shadow:var(--shine);border:.25cqw solid white}
+  & .ice-pair > div {width:26cqw;padding:1.6cqw;border-radius:2.4cqw;text-align:center}
+  & small {display:block;font-size:2.65cqw}
+  & .ice-pair b {display:block;font-size:10cqw;line-height:1.3;margin-top:1cqw;background:linear-gradient(#0e95c2,#30b6df);color:white;border-radius:1.7cqw;text-shadow:0 .34cqw #00638a}
+  & .ice-pair em {display:none;font-style:normal}
+  & aside {position:relative;width:19cqw;text-align:center;border-radius:3cqw;padding:3.7cqw 1cqw;border:.6cqw solid #369ed2;font-size:1.94cqw}
+  & aside strong {display:block;margin-top:1.5cqw;padding:1cqw 0;border-radius:4cqw;background:linear-gradient(white,#e3f2fa);box-shadow:var(--shine);font-size:2.18cqw}
+  & aside strong:first-of-type {color:#00765c}
+  & aside strong:last-of-type {color:#c44135}
+  & .ice-hand {position:absolute;width:6cqw;height:6cqw;top:44%;left:58%;opacity:0;transform:rotate(-19deg)}
+  & p {grid-column:1/-1;font-size:2.8cqw;line-height:1.2;border-radius:6cqw;padding:1cqw 4cqw;margin:0 auto 1cqw}
+  & p span {display:none}
+  &:is([data-beat=one],:not([data-beat])) p span:first-child, &[data-beat=two] p span:nth-child(2), &[data-beat=tap] p span:nth-child(3), &[data-beat=answer] p span:last-child {display:block}
+  &[data-beat=answer] .ice-pair span {display:none}
+  &[data-beat=answer] .ice-pair em {display:block;background:#008466;border-radius:inherit}
+  &[data-beat=answer] strong:first-of-type {background:#008466;color:white}
+  &[data-beat=tap] .ice-hand {opacity:1}
+}
+[data-motion=normal] .tutorial .ice-hand {animation:lessonBayTap 9s 1.35s both}
+[data-motion=normal] .tutorial .ice-pair em {animation:bay-arrive .3s ease-out}
+@keyframes lessonBayTap {0%,48%{translate:3cqw 5cqw;opacity:0}59%,68%,74%{translate:0;opacity:1;scale:1}71%{scale:.75;opacity:1}79%,100%{opacity:0}}
+#tv-ui-layer[data-show=higher]:has(.higher-stage) {
+  background-image:linear-gradient(#aeebff38,#f3fbff24),url(/assets/icons/party/belvedere.webp);
+  & .higher-question-head {left:20%;right:18%;top:-5.9cqw}
+  & .higher-stage .higher-question-title {font-size:3.27cqw}
+  & .higher-stage.is-reveal .higher-question-title {font-size:2.86cqw}
+  & .higher-stage.is-reveal .higher-question-title[data-long=true],
+  & .higher-question-title[data-long=true] {font-size:2.32cqw}
+  & .higher-stage.is-reveal {gap:.85cqw}
+  & .higher-stage.is-reveal .comparison-photo-frame {height:14.15cqw}
+  & .higher-social {width:90cqw}
+  & .tv-higher-row:not([data-pick=pending]) .card-b .result {color:#006948;background:linear-gradient(white,#d2ffdf)}
+  & .higher-lane.neutral .higher-lane-label {color:#185577}
+  & .higher-lane.neutral {background:linear-gradient(white,#e5f3ff);border-color:white; color:#145374}
+  & .higher-lane .higher-lane-label, & .higher-lane .higher-lane-count {font-size:1.92cqw}
+  & .higher-face-chip > span:last-child {font-size:1.34cqw}
+  & .higher-lone-kicker {font-size:1.7cqw}
+  & .higher-lone-name {font-size:2.37cqw}
+  & .higher-lane.is-correct {box-shadow:0 0 0 .28cqw white,0 0 0 .55cqw #159c74}
+}
+#tv-ui-layer .chart:not(.final-chart) {
+  width:94cqw;display:flex;align-items:center;flex-direction:column;gap:.8cqw;
+  & .ladder {display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--lines),1fr);grid-template-columns:1fr 1fr;width:100%;gap:.53cqw 1.5cqw;max-height:none;margin:0}
+  & .entry {display:flex;align-items:center;gap:.65cqw;height:4.36cqw;padding:0 1.2cqw 0 .5cqw;min-width:0;border-radius:4cqw;box-shadow:0 .2cqw #87b2cd,0 .28cqw .5cqw #16476029;background:linear-gradient(#fff 44%,#e1f3ff)}
+  & .entry i {flex:none;min-width:4.4cqw;font:inherit;font-weight:900;font-size:2.24cqw;text-align:center;color:#09628d}
+  & .entry[data-place="1"] {background:linear-gradient(white,#ffe49d)}
+  & .entry b {flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:1.84cqw;text-align:left}
+  & .entry strong {font-size:1.97cqw;white-space:nowrap;color:#103653}
+  & .entry small, & .entry em {font-size:1.51cqw;color:#00715e;white-space:nowrap}
+  & .ladder[data-cols="1"] {width:73cqw;grid-template-columns:1fr;gap:.68cqw}
+  & [data-cols="1"] .entry {height:5.52cqw;gap:1.2cqw;padding-right:2cqw}
+  & [data-cols="1"] .entry :is(i,strong,b) {font-size:2.5cqw}
+  & [data-cols="1"] .entry i {font-size:3.15cqw;min-width:6cqw}
+  & [data-cols="1"] .entry small {font-size:1.96cqw}
+}
+
+/* Stacchi della spiegazione, sincronizzati con la voce anche dopo una pausa. */
+.lesson-cue, .lesson-cue > * {display:none}
+#tv-ui-layer[data-surface=tutorial]:has(:is(.tuto-higher,.example-stage,.studio-tutorial):is([data-beat=intro],[data-beat=ready],[data-beat=start])) {
+  & .deck-head h1, & :is(.tuto-higher,.example-stage,.studio-tutorial) > :not(.lesson-cue) {visibility:hidden}
+  & :is(.tuto-higher,.studio-tutorial) {position:relative}
+  & .lesson-cue {position:absolute;inset:0;display:grid;place-items:center}
+  & .lesson-cue > * {
+    font-size:4.7cqw;line-height:1.15;padding:1.3cqw 4cqw;border-radius:8cqw;
+    color:#104667;background:linear-gradient(white 40%,#dceffc);
+    border:.32cqw solid white;box-shadow:0 .4cqw #78afce,0 .95cqw 1.4cqw #13466949;
+  }
+  & [data-beat=intro] .lesson-cue span:first-child,
+  & [data-beat=ready] .lesson-cue span:nth-child(2),
+  & [data-beat=start] .lesson-cue strong {display:block}
+  & [data-beat=start] .lesson-cue strong {
+    color:#008bc8;font-size:6.25cqw;letter-spacing:-.03em;
+    background:linear-gradient(white 44%,#d1f6ff);text-shadow:0 .13cqw white,0 .23cqw #8ed4ee;
+  }
+  & .dock {visibility:hidden}
+}
+@media (prefers-reduced-motion:no-preference) {
+  [data-motion=normal] #tv-ui-layer[data-freeze=no] .lesson-cue > * {animation:cue-arrive .32s cubic-bezier(.2,.8,.25,1.22) backwards}
+  [data-motion=normal] #tv-ui-layer[data-phase=standings][data-freeze=no] .chart:not(.still-chart) .ladder .entry {
+    animation:rank-arrive .46s cubic-bezier(.19,.85,.26,1) var(--arrival) backwards;
+    & strong {animation:points-arrive .38s calc(var(--arrival) + .21s) ease-out backwards}
+  }
+}
+@keyframes cue-arrive {from{opacity:0;scale:.89;translate:0 .9cqw}}
+@keyframes rank-arrive {from{opacity:0;translate:0 1.6cqw;scale:.975}}
+@keyframes points-arrive {from{opacity:0;scale:.85}65%{scale:1.07}to{scale:1}}

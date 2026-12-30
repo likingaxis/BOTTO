@@ -1,0 +1,108 @@
+#tv-ui-layer:is([data-show=roll],[data-show=sketch],[data-show=takes],[data-show=herd],[data-show=hues],[data-show=song],[data-show=frames],[data-show=year],[data-show=age],[data-show=cups],[data-show=cards]) {
+  --pearl: linear-gradient(white 50%,#e0effa);
+  --lift: 0 .32cqw #8ab6d3,0 .8cqw 1.1cqw #15395c55;
+  & .tv-header .tv-brand, & .live-set {display:none}
+  & .tv-header .game-name {color:#103959;font-weight:900}
+  & .tv-center {position:absolute;inset:6.4cqw 0 8.3cqw;height:auto;width:100%;margin:0}
+  & .tv-game-stage {height:100%;width:100%;overflow:visible}
+  & .tv-footer {bottom:1.55cqw!important}
+  & .tv-bottom-pill {width:88cqw;min-height:5.6cqw;padding:.5cqw 2cqw;border:.24cqw solid white;box-shadow:0 .28cqw #1da2ca,0 .6cqw 1cqw #003e6666}
+  & .tv-question-text {color:#103959;font-weight:900;text-wrap:balance}
+  & :is(.album-theme,.album-cover,.sketch-board-frame,.sketch-side-card) {
+    background:var(--pearl);color:#103959;border:.25cqw solid white;box-shadow:var(--lift);border-radius:2cqw;
+  }
+}
+#tv-ui-layer[data-show=roll] {
+  --set:url(/assets/icons/party/diner.webp);
+  & .album-cover {
+    width:64cqw;padding:4cqw 4cqw 2cqw;text-align:center;position:relative;rotate:-1deg;
+    box-shadow:0 .55cqw #ffb738,0 1cqw white,0 1.35cqw #749ec5,0 2cqw 2cqw #1236;
+    & img {position:absolute;width:10cqw;top:-7cqw;left:27cqw;rotate:7deg}
+    & small {font-size:1.8cqw;font-weight:900;color:#126890}
+    & h2 {margin:1cqw 0 2cqw;font-size:3.3cqw;line-height:1.14;text-wrap:balance}
+  }
+  & .film-strip {display:flex;justify-content:center;gap:.45cqw}
+  & .film-strip i {width:2.7cqw;height:2.2cqw;border-radius:.42cqw;background:#c7dfed;box-shadow:inset 0 .18cqw .15cqw #174d6833}
+  & .film-strip .loaded {background:#0aa69e;border:.2cqw solid white}
+  & .album {width:94cqw;text-align:center;color:#103959}
+  & .album-theme {display:inline-block;padding:.65cqw 2.4cqw;max-width:84cqw;font-size:2.45cqw;line-height:1.1;font-weight:900;text-wrap:balance}
+  & .album-page:not([hidden]) {display:flex;justify-content:center;gap:1.4cqw;margin-top:1.65cqw}
+  & .album-index {position:absolute;top:-4.6cqw;left:47%;color:white;text-shadow:0 .2cqw .2cqw #163451;font-size:2.3cqw;font-weight:900;-webkit-text-stroke:.35cqw #164b73;paint-order:stroke fill}
+  & .print {
+    position:relative;flex:1;min-width:0;max-width:35cqw;margin:0;height:30cqw;padding:.65cqw;
+    display:grid;grid-template-rows:minmax(0,1fr) auto;gap:.5cqw;
+    background:var(--pearl);border:.22cqw solid white;box-shadow:var(--lift);border-radius:1.3cqw;rotate:-1.6deg;
+    &:nth-child(even){rotate:1.6deg}
+    & > img {width:100%;height:100%;min-height:0;object-fit:contain;background:#e8f4fc;border-radius:.8cqw}
+    & b, & small {position:absolute;border-radius:4cqw;background:linear-gradient(#1cc1df,#006caa);border:.22cqw solid white;box-shadow:0 .25cqw .4cqw #17466566;color:white;font-weight:900}
+    & b {left:-.42cqw;top:-.7cqw;font-size:2.45cqw;width:4.4cqw;line-height:4cqw}
+    & small {right:.4cqw;top:.45cqw;font-size:1.55cqw;padding:.25cqw .68cqw}
+    & figcaption {display:flex;gap:.45cqw;align-items:center;font-size:1.7cqw;font-weight:900;min-width:0}
+    & figcaption span:last-child {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+    &.prized {outline:.42cqw solid #ffbd23;background:linear-gradient(white,#ffe885)}
+    &.prized small {background:#ffdf65;color:#703c03}
+  }
+}
+#tv-ui-layer[data-show=sketch] {
+  & .t08-sketch-layout {width:90cqw;grid-template-columns:58cqw 1fr;gap:1.8cqw;max-height:39cqw}
+  & .sketch-board-frame {padding:.8cqw 1cqw;gap:.7cqw}
+  & .sketch-board-svg {width:100%;height:auto;aspect-ratio:5/3;background:radial-gradient(#91b6d266 .11cqw,transparent .13cqw) center/2cqw 2cqw,white}
+  & .sketch-board-top {height:3.2cqw}
+  & .sketch-board-top .pill {font-size:1.65cqw}
+  & .sketch-side-card {min-width:0;gap:1cqw;padding:1.2cqw}
+  & .sketch-legend:not(:has(> .sketch-artist:nth-child(9))) {
+    display:flex;flex-direction:column;gap:.45cqw;
+    & .sketch-artist {height:3.55cqw}
+  }
+  & .sketch-side-title {font-size:2.2cqw;color:#164465;text-align:center;font-weight:900}
+  & .sketch-artist {font-size:1.8cqw;min-width:0;border-color:#cfe3f3;padding:.45cqw .8cqw}
+  & .sketch-artist.is-active {background:linear-gradient(white,#ffea9d);border-color:#eaa52e}
+  & .sketch-legend:has(> .sketch-artist:nth-child(9)) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35cqw;
+    & .sketch-artist {font-size:1.32cqw;padding:.26cqw .35cqw;gap:.3cqw}
+  }
+  & .is-reveal:has(.suspect-line) .ink-line {opacity:.46}
+  & .sketch-infiltrator-box {border:.25cqw solid #f7af25;background:linear-gradient(white,#ffea9d);color:#773b04}
+  & .sketch-infiltrator-box strong {font-size:2.55cqw;overflow-wrap:anywhere}
+  & .sketch-inf-tag {color:#82430a}
+  & .sketch-outcome-title {font-size:2.3cqw;text-wrap:balance}
+  & .tv-counter-badge:before {display:none!important}
+  & .suspect-line {filter:drop-shadow(0 0 5px #ffb500)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  [data-motion=normal] .suspect-line {stroke-dasharray:1;animation:draw-stroke 1.15s ease-out backwards}
+  [data-motion=normal] .trace-ink {stroke-dasharray:1;animation:draw-stroke .85s ease-out backwards}
+  [data-motion=normal] .album-page:not([hidden]) .print {animation:turn-print .38s cubic-bezier(.2,.8,.25,1.1) backwards}
+  [data-motion=normal] .print figcaption {animation:sign-print .52s ease-out .12s backwards}
+  [data-freeze=yes] :is(.trace-ink,.print,.print figcaption) {animation-play-state:paused!important}
+}
+@keyframes draw-stroke {from {stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes turn-print {from {opacity:0;translate:2cqw 1cqw;scale:.95}}
+@keyframes sign-print {from {clip-path:inset(0 100% 0 0)} to {clip-path:inset(0)}}
+
+#tv-ui-layer[data-surface=tutorial]:is([data-show=roll],[data-show=sketch]) {
+  background:linear-gradient(#e9faff59,#e7f8ff30),var(--set) center/cover;
+  & .tutorial {background:none;border:none;box-shadow:none}
+  & .tuto-badge, & .tuto-host, & .tuto-phone::before {display:none}
+  & .studio-tutorial {height:100%;width:100%;position:relative}
+  & .tuto-stage {
+    height:100%;grid-template-columns:2fr 1fr;padding:0 4cqw .6cqw;
+    background:none;box-shadow:none;border:0;overflow:visible
+  }
+  & .tuto-board {background:linear-gradient(white,#e4f2fc);border:.25cqw solid white;border-radius:2.4cqw;
+    box-shadow:0 .35cqw #8ab6d3,0 .8cqw 1cqw #16345455;padding:1cqw;gap:.8cqw;width:100%}
+  & .tuto-topic {background:none;box-shadow:none;border:0;font-size:2.48cqw;padding:0}
+  & .tuto-phone {height:100%;width:24cqw;padding:.55cqw;border:.6cqw solid #369ed2;background:white;box-shadow:0 .35cqw #8ab6d3,0 .8cqw 1cqw #16345455}
+  & .tuto-ph-btn, & .tuto-ph-chip {font-size:1.75cqw;padding:.7cqw .4cqw}
+  & .tuto-screen {justify-content:space-evenly}
+  & .tuto-roll-gallery svg {width:13cqw}
+  & .tuto-polaroid b, & .tuto-sketch-roles span {font-size:1.75cqw}
+  & .tuto-sketch-roles small {font-size:1.5cqw}
+  & .tuto-sketch-svg {width:29cqw}
+  & .tuto-caption-bar {font-size:2.65cqw;line-height:1.14;padding:.8cqw 2.4cqw;justify-self:center}
+  & .tuto-glove {width:6cqw}
+
+}
+#tv-ui-layer[data-surface=tutorial][data-show=sketch] {--set:url(/assets/icons/party/atelier.webp)}
+#tv-ui-layer[data-show=roll] .album-page .print:only-of-type {max-width:39cqw}
+#tv-ui-layer .shelf .tile[data-game=roll] {--panorama:url(/assets/icons/party/diner.webp)}
+

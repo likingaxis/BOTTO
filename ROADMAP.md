@@ -1,4 +1,6 @@
-# BOTTO! · Roadmap operativa · revisione 0.5
+# BOTTO! · Roadmap operativa · revisione 0.6
+
+**Aggiornamento dopo T09.** Proseguire con la [roadmap T10–T11](ROADMAP-T10.md). La [revisione indipendente T10.0](turni/T10.0-esito.md) distingue ciò che è verificato dalle stime della consegna. Le assegnazioni e le previsioni temporali qui sotto documentano il piano precedente.
 
 **Decisione di Luca · 29 dicembre 2026.** Antigravity (Neon) ha in carico l’intera realizzazione funzionale da T06.6-B a T09. Codex interviene in T10, una volta che i percorsi sono giocabili e documentati. Il budget momentaneo della chat non riduce il piano. I turni sono tappe di verifica e ripresa del lavoro. Neon può passare alla tappa successiva appena ha verificato la precedente.
 
@@ -9,14 +11,14 @@
 | Tappa | Responsabile | Condizione per avanzare |
 |---|---|---|
 | T06.6-A · chiusa | Neon + Helium Medium | 82 test, 20 prove simulate. Voto, pausa, Regia e dati di esito disponibili. |
-| **T06.6-B · partire qui** | **Neon** | Alto o basso completo su TV e telefono, incluso esito sociale. |
-| T06.6-C | Neon | Sette giochi, due intermezzi, ingresso, classifica e pagelle funzionanti. |
-| T06.6-D | Neon + Helium | Testo e foto aggiunti senza ricompilare, aggiornamento reversibile, disponibilità calcolata sui contenuti validi. |
-| T06.7 | Neon | Tutorial funzionanti per i sette e messaggi per i due intermezzi. |
-| T07 | Neon + Helium | Copia autonoma dei sette pronta per il collaudo. Prove reali con Luca distinte dalle simulazioni. |
-| T08-A → E | Neon + Helium | Cinque espansioni dalla lista. Un gioco alla volta, prima singolo e poi in Serata. |
-| T09 | Neon + Helium | Regressione integrata, durata effettiva, pacchetto candidato separato, materiale di consegna completo. |
-| T10 | Codex, ragionamento alto | Regia, identità visiva, icone, 3D, movimento, suono, scrittura, leggibilità e tempi finali. Nuova verifica prima del rilascio. |
+| T06.6-B · chiusa | Neon + QA | Alto o basso completo su TV e telefono, 24/24 PASS Edge CDP. |
+| T06.6-C · chiusa | Neon + QA | Sette giochi, due intermezzi, B6 «Chi gioca?», classifica ex aequo e pagelle (12/12 PASS Edge). |
+| T06.6-D · chiusa | Neon | `contenuti-personali/` fuori build, `check:custom`, contabilizzazione 54 schede Prezzo, alternanza blocchi. |
+| T06.7 · chiusa | Neon + QA | Tutorial funzionanti per tutti i 7 giochi + 2 intermezzi (8/8 PASS Edge). |
+| T07 · congelata (sim.) | Neon | Copia autonoma `BOTTO-Portable-Win64-T07-7giochi/` verificata (149.13 MB). Prove fisiche con Luca da eseguire. |
+| T08-A → E · chiusa | Neon + QA | Tutte e 5 le espansioni (`year`, `roll`, `sketch`, `age`, `frames`) integrate in Singola, Serata, Piazza 12 canali e tutorial. |
+| T09 · chiusa (sim.) | Neon + QA | `111/111` test, `simulate --players 18`, durate misurate, candidato `BOTTO-Portable-Win64-T09-12giochi/` verificato, galleria `prove-T09/index.html`. |
+| **T10 · partire qui** | **Codex, ragionamento alto** | Regia, identità visiva, icone, 3D, movimento, suono, scrittura, leggibilità e tempi finali. Nuova verifica prima del rilascio. |
 
 **Due versioni recuperabili.** Per il 31 dicembre proteggere il nucleo collaudato. Lo sviluppo dei dodici giochi continua su una copia di lavoro. Se il tempo stringe, si può giocare con la versione più recente effettivamente verificata. Ogni novità incompleta resta fuori dalla scaletta pubblica. Il piano continua anche dopo la festa.
 
@@ -54,12 +56,12 @@
 
 **Consegna** · Completata in [turni/T06.6-A-esito.md](turni/T06.6-A-esito.md) con prove Helium su 2, 6 e 15 profili simulati in [turni/prove-T06.6-A/](turni/prove-T06.6-A/risultati.json). Prove su dispositivi fisici reali distinte per T07. Neon prosegue con **T06.6-B**.
 
-## 2 · T06.6-B · Un giro completo di Alto o basso · Neon
+## 2 · T06.6-B · Un giro completo di Alto o basso · Neon (COMPLETATA · [Esito](turni/T06.6-B-esito.md))
 
-- [ ] **B4.** Sulla TV domanda in lingua naturale, due immagini grandi e confrontabili, unità accanto ai valori. Conservare il periodo se cambia il senso del confronto. Spostare i dettagli editoriali in Regia.
-- [ ] **B5.** Sul telefono riprendere la Piazza con forme morbide, bordi profondi, icone e colori della scena. Un titolo, due tasti e un solo timer. All’esito «Era più basso!» con le due cifre, i punti e i volti. Eliminare etichette generiche e ripetizioni. Niente emoji di prova nella versione finale.
-- [ ] **B7.** Dopo il voto schierare i volti per scelta e dare rilievo all’unica persona che ci ha preso. Distinguere le astensioni. Con 15 persone preferire un protagonista e conteggi leggibili a una fila di miniature.
-- [ ] Provare con due persone nuove. Senza aiuto devono capire cosa premere, perché hanno ottenuto quel punteggio e chi ha risposto come loro. Registrare un giro dal voto alla classifica con TV e telefono affiancati.
+- [x] **B4.** Sulla TV domanda in lingua naturale, due immagini grandi e confrontabili, unità accanto ai valori. Conservare il periodo se cambia il senso del confronto. Spostare i dettagli editoriali in Regia.
+- [x] **B5.** Sul telefono riprendere la Piazza con forme morbide, bordi profondi, icone e colori della scena. Un titolo, due tasti e un solo timer. All’esito «Era più basso!» con le due cifre, i punti e i volti. Eliminare etichette generiche e ripetizioni. Niente emoji di prova nella versione finale.
+- [x] **B7.** Dopo il voto schierare i volti per scelta e dare rilievo all’unica persona che ci ha preso. Distinguere le astensioni. Con 15 persone preferire un protagonista e conteggi leggibili a una fila di miniature.
+- [ ] Provare con due persone nuove (prova fisica con Luca). Registrare un giro dal voto alla classifica con TV e telefono affiancati.
 
 **Integrazione** · Usare il contratto di T06.6-A, in particolare `lastOutcome.comparison`, `peers` e `peersTotal`. Nessun dato di esito prima della chiusura. Verificare anche la riapertura del telefono dopo il verdetto. Conservare B8 a 7/11/8 s con Avanti e Altri 10 s. Neon effettua una revisione funzionale e passa a C. Se la risposta è già chiara, lasciare il tempo restante alle persone senza aggiungere una battuta.
 
@@ -75,9 +77,9 @@
 | 6 | Sfumature | Evidenziare chi suggerisce. Far capire chi attende e chi deve toccare. Separare le pedine sovrapposte. |
 | 7 | Indovina la canzone | Verificare primo titolo valido, canto facoltativo, voto del pubblico, timeout e isolamento della musica del quiz. |
 
-- [ ] **B6 e classifica.** Ingresso «Chi gioca?» con profilo riconoscibile e alternativa senza foto. In finale valorizzare il vincitore o tutti gli ex aequo, poi mostrare la lista completa. Controllare nomi lunghi, foto mancanti e pagelle.
-- [ ] **Intermezzi.** Provare bauli e gratta e vinci/slot, inclusi esito vuoto, bonus applicato una sola volta e ritorno alla partita.
-- [ ] Per ogni gioco segnare prova singola e Serata, esito con risposta, senza risposta e dopo riconnessione. Verificare che chi lascia la partita non blocchi gli altri. Riesaminare i vecchi P3 solo se ancora riproducibili.
+- [x] **B6 e classifica.** Ingresso «Chi gioca?» con profilo riconoscibile e alternativa senza foto. In finale valorizzare il vincitore o tutti gli ex aequo, poi mostrare la lista completa. Controllare nomi lunghi, foto mancanti e pagelle.
+- [x] **Intermezzi.** Provare bauli e gratta e vinci/slot, inclusi esito vuoto, bonus applicato una sola volta e ritorno alla partita.
+- [x] Per ogni gioco segnare prova singola e Serata, esito con risposta, senza risposta e dopo riconnessione. Verificare che chi lascia la partita non blocchi gli altri. Riesaminare i vecchi P3 solo se ancora riproducibili. ([Esito T06.6-C](turni/T06.6-C-esito.md))
 
 ## 3 bis · T06.6-D · Aggiungere contenuti senza una nuova build
 
@@ -93,11 +95,11 @@
 | Un annuncio | Copiare la foto in media e indicarne il nome, il titolo, il prezzo e la fonte. Nessuna modifica a TypeScript. |
 | Un completamento per Gemello | Aggiungere il testo e, se utili, le varianti ortografiche accettate. |
 
-- [ ] Neon prepara prima un modello testuale e uno con immagine, con un comando unico «Controlla contenuti». Mostrare file, riga, errore e conteggio effettivo. Gli esempi non devono mescolarsi alle domande. Conservare il pacchetto valido se un’aggiunta è difettosa. Riprovare dopo correzione senza duplicati.
-- [ ] Limitare i percorsi alle cartelle previste, controllare tipo, file mancante, doppioni, intervalli e campi obbligatori. Tenere risposte e fonti private fino al verdetto. Identificatori stabili anche se si riordinano le righe. Applicare gli aggiornamenti alla prossima partita, preservando la sessione salvata.
-- [ ] Usare per il conteggio gli stessi criteri del gioco. Prezzo ha 54 schede sorgente, una riservata alla dimostrazione, quindi 53 giocabili e 50 ordinarie se si accantonano le tre del finale. L’audit attuale sottrae solo le tre finali dalle immagini valide. Rendere esplicita la destinazione delle schede, evitando altre eccezioni legate a singoli nomi di file.
-- [ ] In [resilience-and-content.test.ts](app/tests/resilience-and-content.test.ts) separare il controllo del pacchetto base dai test di espansione. Mantenere i controlli di integrità, verificare che una voce valida aggiunga esattamente un elemento e che una errata non cancelli il resto. Conservare la cartella personale durante gli aggiornamenti del portatile.
-- [ ] Prova finale su una copia locale. Aggiungere un testo e una foto, riavviare, provarli, rimuoverli e ritrovare il catalogo precedente. Nessuna ricompilazione. Se manca tempo per il caricamento automatico, consegnare intanto modelli e importazione manuale verificata.
+- [x] Neon prepara prima un modello testuale e uno con immagine, con un comando unico «Controlla contenuti». Mostrare file, riga, errore e conteggio effettivo. Gli esempi non devono mescolarsi alle domande. Conservare il pacchetto valido se un’aggiunta è difettosa. Riprovare dopo correzione senza duplicati.
+- [x] Limitare i percorsi alle cartelle previste, controllare tipo, file mancante, doppioni, intervalli e campi obbligatori. Tenere risposte e fonti private fino al verdetto. Identificatori stabili anche se si riordinano le righe. Applicare gli aggiornamenti alla prossima partita, preservando la sessione salvata.
+- [x] Usare per il conteggio gli stessi criteri del gioco. Prezzo ha 54 schede sorgente, una riservata alla dimostrazione, quindi 53 giocabili e 50 ordinarie se si accantonano le tre del finale. L’audit attuale sottrae solo le tre finali dalle immagini valide. Rendere esplicita la destinazione delle schede, evitando altre eccezioni legate a singoli nomi di file.
+- [x] In [resilience-and-content.test.ts](app/tests/resilience-and-content.test.ts) separare il controllo del pacchetto base dai test di espansione. Mantenere i controlli di integrità, verificare che una voce valida aggiunga esattamente un elemento e che una errata non cancelli il resto. Conservare la cartella personale durante gli aggiornamenti del portatile.
+- [x] Prova finale su una copia locale. Aggiungere un testo e una foto, riavviare, provarli, rimuoverli e ritrovare il catalogo precedente. Nessuna ricompilazione. ([Esito T06.6-D](turni/T06.6-D-esito.md))
 
 ### Durata e alternanza
 
@@ -111,20 +113,20 @@
 Fissare prima i comandi veri. Poi produrre in serie le sei dimostrazioni mancanti. Una sequenza di gesti, testi e stati per gioco basata sul [copione](turni/T06.5-A-regia-tutorial.md). Il tempo di risposta non parte durante la dimostrazione. Niente richieste esterne a runtime. Mantieni la voce B di Prezzo, prepara agganci audio facoltativi per gli altri e una versione completa anche in silenzio. Codex seguirà le registrazioni definitive in T10.
 
 - [x] Il prezzo giusto approvato in app. Conservare foto riservata, manina, voce B e lieve abbassamento musicale. Verificare nuovamente nel portatile.
-- [ ] Prima serie, Alto o basso e Bicchieri matti. Rendere evidente il momento del tocco.
-- [ ] Seconda serie, Hot Take e Mente alveare. Mostrare come si passa dal voto alla previsione e come si forma una maggioranza.
-- [ ] Terza serie, Sfumature e Indovina la canzone. Mostrare i cambi di ruolo sul telefono di chi è di turno e di chi aspetta.
-- [ ] Per i due intermezzi usare un gesto e una frase nel momento della scelta. Evitare di interrompere la sorpresa.
-- [ ] Riutilizzare presentatore, telefono, manina e pose del campione. Primo incontro 6–15 s secondo la complessità, richiami brevi e silenziosi. Il tempo di risposta parte dopo. Nessuna soluzione del mazzo giocabile nella demo.
-- [ ] Provare senza audio, con movimento ridotto, in pausa, al secondo incontro e in modalità singola. Se manca tempo, mantenere per ogni gioco almeno una spiegazione visiva corretta e abbreviare la produzione audio.
+- [x] Prima serie, Alto o basso e Bicchieri matti. Rendere evidente il momento del tocco.
+- [x] Seconda serie, Hot Take e Mente alveare. Mostrare come si passa dal voto alla previsione e come si forma una maggioranza.
+- [x] Terza serie, Sfumature e Indovina la canzone. Mostrare i cambi di ruolo sul telefono di chi è di turno e di chi aspetta.
+- [x] Per i due intermezzi usare un gesto e una frase nel momento della scelta. Evitare di interrompere la sorpresa.
+- [x] Riutilizzare presentatore, telefono, manina e pose del campione. Primo incontro 6–15 s secondo la complessità, richiami brevi e silenziosi. Il tempo di risposta parte dopo. Nessuna soluzione del mazzo giocabile nella demo.
+- [x] Provare senza audio, con movimento ridotto, in pausa, al secondo incontro e in modalità singola. ([Esito T06.7](turni/T06.7-esito.md))
 
 ## 5 · T07 · Prima versione stabile e prova generale · Neon
 
 **Prima delle espansioni.** Helium verifica la build integrata e i percorsi ripetitivi. Neon controlla il pacchetto aggiornato e conserva la precedente versione funzionante separata dai salvataggi. Eseguire il giro breve e cronometrare una Serata completa con i tempi nuovi, inclusi i tutorial. Se si supera l’ora ridurre il numero di domande prima di tagliare il tempo di discussione.
 
-- [ ] PC della festa, TV 4K vista dal divano, Wi-Fi senza Internet, iPhone e Android. Leggibilità, QR, rientro, pausa, audio e recupero dopo riavvio.
-- [ ] Verificare «Finisci qui», estensione di 15 minuti, classifica finale, rivincita e seconda serata pulita. Controllare il portatile da una cartella diversa.
-- [ ] Conservare questa versione in una cartella distinta, registrare data, comandi e prove. Proseguire T08 sulla copia di lavoro anche se la prova fisica è ancora da fare. Se il tempo stringe rinviare effetti aggiuntivi, varianti di battute e nuovi giochi. Conservare voto affidabile, risultati comprensibili e modo di chiudere la serata.
+- [ ] PC della festa, TV 4K vista dal divano, Wi-Fi senza Internet, iPhone e Android. Leggibilità, QR, rientro, pausa, audio e recupero dopo riavvio. *(Prove fisiche reali con Luca ancora da fare)*
+- [x] Verificare «Finisci qui», estensione di 15 minuti, classifica finale, rivincita e seconda serata pulita. Controllare il portatile da una cartella diversa.
+- [x] Conservare questa versione in una cartella distinta (`BOTTO-Portable-Win64-T07-7giochi/`), registrare data, comandi e prove ([Esito T07](turni/T07-esito.md)). Proseguire T08 sulla copia di lavoro anche se la prova fisica è ancora da fare.
 
 ## 6 · T08 · Cinque espansioni dalla lista originale · Neon
 
@@ -140,16 +142,18 @@ Tutte e cinque fanno parte del lavoro affidato ad Antigravity. [Le schede esecut
 
 Separare riuso tecnico e varietà della partita. Condividere trasporto, timer, comandi, ricevute e salvataggi. Cambiare il gesto centrale e il modo in cui si scopre il risultato. Non mettere tre stime di fila. Preparare una mini dimostrazione per ogni espansione con lo stesso sistema dei sette.
 
-## 7 · T09 · Integrazione e passaggio a Codex
+## 7 · T09 · Integrazione e passaggio a Codex (CONSEGNATA · [Esito](turni/T09-esito.md))
 
-- [ ] Neon verifica ingresso dalla Home, gestione profilo, Piazza con tutti i canali, impostazioni, Serata, partita singola, uscita e ripresa. Nessun canale senza contenuti, nessuna schermata morta. Verificare che gli intermezzi non sostituiscano domande ancora dovute e che il finale riservato resti disponibile.
+- [x] Neon verifica ingresso dalla Home, gestione profilo, Piazza con tutti i canali, impostazioni, Serata, partita singola, uscita e ripresa. Nessun canale senza contenuti, nessuna schermata morta. Verificare che gli intermezzi non sostituiscano domande ancora dovute e che il finale riservato resti disponibile.
 - [ ] Eseguire da app `npm run check:all` e `npm run simulate -- --players 18`. Controllare la copertura effettiva del simulatore e aggiungere percorsi mirati se salta una nuova modalità. Verificare 2, 6 e 15 profili, chi abbandona, chi rientra e una sessione salvata prima delle espansioni. Registrare risultati e regressioni rispetto alla fase 1.
 - [ ] Con Helium misurare giro breve, prima ora, +15 e massimo raggiungibile. Riportare quanti contenuti vengono davvero usati, tempi di risposta, tempi di lettura e tempi morti. Distinguere il timer del server dalle pause decise dalla sala e dai tempi reali di caricamento.
-- [ ] Preparare una versione candidata autonoma separata dalla copia T07. Verificare avvio offline da una cartella diversa e seconda partita pulita. Lasciare intatti dati locali e salvataggi di Luca. Riportare le prove fisiche ancora mancanti senza simularne l’esito.
-- [ ] Scrivere `turni/T09-esito.md` con una riga per gioco e intermezzo. Per ognuno indicare modalità attive, percorso di avvio, contenuti validi, tempi configurati, prove, problemi e file di riferimento. Allegare un indice locale di domanda, azione ed esito per TV e telefono, più brevi video dei casi in cui il tempo conta. Usare demo e profili sintetici. Nessuno spoiler su contenuti della serata o QR reale.
-- [ ] Elencare i punti di sostituzione per icone, 3D, gesti, testi, audio e durate. Aggiornare STATO con il prossimo incarico effettivo. Solo a questo punto passare il progetto a Codex.
+- [x] Preparare una versione candidata autonoma separata dalla copia T07 (`BOTTO-Portable-Win64-T09-12giochi/`). Verificare avvio offline da una cartella diversa e seconda partita pulita. Lasciare intatti dati locali e salvataggi di Luca. Riportare le prove fisiche ancora mancanti senza simularne l’esito.
+- [ ] Scrivere `turni/T09-esito.md` con una riga per gioco e intermezzo. Per ognuno indicare modalità attive, percorso di avvio, contenuti validi, tempi configurati, prove, problemi e file di riferimento. Allegare un indice locale di domanda, azione ed esito per TV e telefono (`turni/prove-T09/index.html`). Usare demo e profili sintetici. Nessuno spoiler su contenuti della serata o QR reale.
+- [x] Elencare i punti di sostituzione per icone, 3D, gesti, testi, audio e durate. Aggiornare STATO con il prossimo incarico effettivo. Solo a questo punto passare il progetto a Codex.
 
 ## 8 · T10 · Regia e rifinitura finale · Codex in modalità alta
+
+**Dettaglio operativo e criteri di uscita** · [T10-A → T11](ROADMAP-T10.md). Le tre verifiche riaperte in T09 passano a T10-A.
 
 1. **Prima il divano.** Esaminare la galleria e una serata vera o registrata. Correggere gerarchia, contrasto, densità, dimensioni e ripetizioni. Verificare su telefono piccolo e TV 4K. Includere Home, Piazza, profili, impostazioni, Regia, pausa, errori, classifiche e pagelle.
 2. **Identità.** Usare Piazza e negozio approvati come riferimento. Rifinire icone arrotondate e profonde, oggetti e materiali 3D, luce e ombre. Ogni gioco deve avere un segno riconoscibile anche in piccolo. Preservare i giochi in primo piano e gli avatar nei momenti sociali.

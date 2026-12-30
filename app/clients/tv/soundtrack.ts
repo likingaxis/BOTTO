@@ -1,9 +1,10 @@
+import { HIGHER_INTRO_DURATION_MS } from '../../games/higher/public.js'
 import { PRICE_EXAMPLE_MS } from '../../games/price/public.js'
 import type { BottoSettingsDto, Snapshot } from '../../shared/contracts.js'
 type TV = Extract<Snapshot, { role: 'tv' }>
 type Volumes = BottoSettingsDto['audio']
 type Bed = 'lunch' | 'price' | 'higher' | 'herd' | 'hues' | 'cups' | 'takes' | 'bonus'
-type Asset = 'lesson-price' | Bed | 'rise' | 'pop'
+type Asset = 'lesson-higher' | 'lesson-price' | Bed | 'rise' | 'pop'
 type Effect = 'join' | 'back' | 'choose' | 'score' | 'lift' | 'win'
 const level = (pct: number) => Math.max(0, Math.min(pct / 100, 1))
 
@@ -16,9 +17,16 @@ export function isolateQuiz(s: TV | null) {
 }
 export function theme(s: TV | null): Bed | null {
   if (!s || s.phase === 'lobby' || s.phase === 'break') return 'lunch'
-  if (s.phase === 'awards' || s.phase === 'end') return 'higher'
-  if (s.phase === 'standings' || isolateQuiz(s) || !s.game || s.game === 'song') return null
-  return s.game === 'cards' ? 'bonus' : s.game
+  if (s.phase === 'finale' || s.phase === 'awards' || s.phase === 'end') return 'bonus'
+  if (s.phase === 'standings') return 'bonus'
+  if (isolateQuiz(s) || !s.game || s.game === 'song') return null
+  if (s.game === 'cards') return 'bonus'
+  if (s.game === 'year') return 'higher'
+  if (s.game === 'age') return 'price'
+  if (s.game === 'roll') return 'takes'
+  if (s.game === 'sketch') return 'hues'
+  if (s.game === 'frames') return 'cups'
+  return s.game
 }
 
 // One cue per transition, never on a restored snapshot. No answer or private data required.
@@ -52,8 +60,18 @@ export class Cues {
     }
     if (!arrived) return null
     if (s.phase === 'lobby' && prev.phase === 'lobby' && s.players.length > prev.players.length) return 'join'
+    // Mark a new action, not an incoming vote or a drawing stroke.
+    if (s.phase === 'open' && prev.phase === 'open' && prev.game===s.game &&
+        prev.roundId===s.roundId && prev.stepName!==s.stepName) {
+      if ((s.game==='frames' && ['frame2','frame3'].includes(s.stepName ?? '')) ||
+          (s.game==='age' && s.stepName==='clue') || (s.game==='hues' && s.stepName==='guess')) return 'choose'
+      if ((s.game==='sketch' || s.game==='roll') && s.stepName==='vote') return 'score'
+    }
+    if (s.game==='cards' && s.phase==='open' && s.stepName==='spin' && prev.stepName==='pull') return 'choose'
+    if (s.game==='cards' && s.phase==='reveal' && prev.phase==='open') return 'lift'
     if (prev.phase === s.phase) return null
-    if (s.phase === 'awards' || (s.phase === 'end' && prev.phase !== 'awards')) return 'win'
+    if (s.phase === 'end' && prev.phase !== 'awards') return 'win'
+    if (s.phase === 'finale') return 'lift'
     if (s.phase === 'reveal') return 'score'
     if (s.phase === 'draw') return 'choose'
     return null
@@ -93,6 +111,7 @@ export class Soundtrack {
     this.bedBus = ctx.createGain()
     this.bedBus.connect(ctx.destination)
     this.preload('pop')
+    this.preload('bonus')
   }
   private buffer(name: Asset) {
     let pending = this.cache.get(name)
@@ -116,7 +135,7 @@ export class Soundtrack {
     for (const node of this.effects) node.stop()
     this.effects.clear()
   }
-  play(kind: Effect) {
+  play(kind: Effect, delay = 0) {
     if (this.quiet || !this.fxLevel) return
     const [name, at, duration, rate] = accents[kind]
     const now = performance.now()
@@ -135,7 +154,7 @@ export class Soundtrack {
           return
         const node = this.ctx.createBufferSource(),
           gain = this.ctx.createGain(),
-          t = this.ctx.currentTime
+          t = this.ctx.currentTime + delay
         node.buffer = buf
         node.playbackRate.value = rate
         const peak = this.fxLevel * (kind === 'join' ? 0.32 : name === 'pop' ? 0.53 : 0.68)
@@ -179,28 +198,29 @@ export class Soundtrack {
     gain.cancelScheduledValues(this.ctx.currentTime)
     gain.setTargetAtTime(1, this.ctx.currentTime, 0.065)
   }
-  private narrate(key: string, elapsed: number, volume: number) {
+  private narrate(key: string, elapsed: number, volume: number, higher: boolean) {
     if (this.narration === key) return
     this.stopVoice()
     if (!key) return
     this.narration = key
     const reference = this.ctx.currentTime
-    void this.buffer('lesson-price')
+    void this.buffer(higher ? 'lesson-higher' : 'lesson-price')
       .then((buffer) => {
         if (key !== this.narration) return
         const now = this.ctx.currentTime
-        const offset = (elapsed - 650) / 1000 + now - reference
+        const offset = (elapsed - (higher ? 0 : 650)) / 1000 + now - reference
         const start = now + Math.max(0, -offset)
         const end = Math.min(
           start + buffer.duration - Math.max(0, offset),
-          reference + (PRICE_EXAMPLE_MS - elapsed) / 1000,
+          reference + ((higher ? HIGHER_INTRO_DURATION_MS : PRICE_EXAMPLE_MS) - elapsed) / 1000,
         )
         if (end <= start) return
         const node = this.ctx.createBufferSource(),
           amp = this.ctx.createGain()
         this.speaker = node
         node.buffer = buffer
-        amp.gain.value = level(volume)
+        // Local narration measures -16.7 / -20.1 LUFS. Match both near -19.
+        amp.gain.value = level(volume) * (higher ? 0.77 : 1.13)
         node.connect(amp).connect(this.ctx.destination)
         node.start(start, Math.max(0, offset), end - start)
         const duck = this.bedBus.gain
@@ -228,19 +248,21 @@ export class Soundtrack {
     const selection = theme(s)
     this.quiet = !!s?.paused || isolateQuiz(s)
     const next = JSON.stringify([s?.sessionId, s?.roundId, s?.stepId, s?.phase])
-    if (next !== this.lastStep) ++this.cueSerial
+    if (next !== this.lastStep) this.cutEffects()
     this.lastStep = next
     this.fxLevel = level(vol.fx)
     if (this.quiet || !this.fxLevel) this.cutEffects()
     const cue = this.cues.next(s)
-    if (cue && (s?.closesAtMs == null || s.closesAtMs - s.serverNowMs > 350)) this.play(cue)
-    if (this.fxLevel && !this.quiet && s?.phase === 'lobby') this.preload('rise')
-    const example = s?.phase === 'intro' && s.game === 'price' && s.introVariant === 'first'
+    if (cue && (s?.closesAtMs == null || s.closesAtMs - s.serverNowMs > 350)) this.play(cue, cue === 'choose' ? Math.max(0, ((s?.closesAtMs ?? 0) - (s?.serverNowMs ?? 0) - 1250) / 1000) : 0)
+    if (this.fxLevel && !this.quiet && (s?.phase === 'lobby' || s?.phase === 'awards')) this.preload('rise')
+    if (this.fxLevel && s?.phase==='standings') this.preload('rise')
+    const example = s?.phase === 'intro' && (s.game === 'price' || s.game === 'higher') && s.introVariant === 'first'
     if (vol.voice && (s?.phase === 'lobby' || (s?.game === 'price' && s.phase === 'draw')))
       this.preload('lesson-price')
-    this.narrate(example && !this.quiet && vol.voice ? next : '', elapsed, vol.voice)
+    if (vol.voice && (s?.phase === 'lobby' || (s?.game === 'higher' && s.phase === 'draw'))) this.preload('lesson-higher')
+    this.narrate(example && !this.quiet && vol.voice ? next : '', elapsed, vol.voice, s?.game === 'higher')
     const gain =
-      level(vol.music) * (!example && s?.phase === 'intro' ? 0.7 : s?.phase === 'end' ? 0.55 : 0.95)
+      level(vol.music) * (!example && s?.phase === 'intro' ? 0.7 : s?.phase === 'end' ? 0.48 : s?.phase === 'awards' ? 0.68 : 0.95)
     const muted = this.quiet || !gain
     const changed = selection !== this.desired
     if (changed || muted) {

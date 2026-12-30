@@ -32,6 +32,26 @@
   --tint: #dcd4ff;
   --edge: #9c85d5;
 }
+#tv-ui-layer[data-show='year'] {
+  --tint: #ffe7a8;
+  --edge: #e89b1a;
+}
+#tv-ui-layer[data-show='roll'] {
+  --tint: #b8f1ff;
+  --edge: #08a8cc;
+}
+#tv-ui-layer[data-show='sketch'] {
+  --tint: #ffe1cc;
+  --edge: #ef7835;
+}
+#tv-ui-layer[data-show='age'] {
+  --tint: #ffdfb8;
+  --edge: #e88a24;
+}
+#tv-ui-layer[data-show='frames'] {
+  --tint: #c8d8ff;
+  --edge: #4672d6;
+}
 .tv-ui-layer .tv-statement-sheet,
 .tv-ui-layer .tv-band-col,
 .tv-ui-layer .tv-higher-card {
@@ -573,6 +593,86 @@
 .final-chart .podium-name {
   grid-row: 1/3;
 }
+.final-champions-banner {
+  background: linear-gradient(170deg, #fffef4 0%, #ffe899 68%, #ffcf4d 100%);
+  border: 0.24cqw solid #ffffff;
+  border-radius: 2.2cqw;
+  padding: 0.85cqw 1.6cqw 1.05cqw;
+  margin: 0.5cqw auto 1cqw;
+  box-shadow:
+    inset 0 0.18cqw 0.25cqw #ffffff,
+    0 0.36cqw #d9880f,
+    0 0.95cqw 1.8cqw rgba(13, 30, 85, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65cqw;
+}
+.final-champions-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7cqw;
+  font-family: var(--font-display);
+  font-size: 1.65cqw;
+  font-weight: 700;
+  color: #5c2d00;
+}
+.final-champions-head img {
+  width: 2.6cqw;
+  height: 2.3cqw;
+  object-fit: contain;
+}
+.final-champions-head strong {
+  padding: 0.16cqw 0.8cqw;
+  border-radius: 999px;
+  background: #ffffffd6;
+  color: #9e4a00;
+  font-size: 1.45cqw;
+}
+.final-champions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85cqw 1.35cqw;
+  max-width: 100%;
+}
+.final-champion-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.22cqw;
+  max-width: 10.5cqw;
+  min-width: 0;
+}
+.final-champion-face :is(.avatar-photo, .avatar-badge) {
+  border-radius: 50%;
+  border: 0.22cqw solid #ffffff;
+  box-shadow:
+    0 0 0 0.16cqw #e59310,
+    0 0.24cqw 0.5cqw rgba(102, 48, 0, 0.28);
+  object-fit: cover;
+}
+.final-champion-card b {
+  font-family: var(--font-display);
+  font-size: 1.28cqw;
+  color: #3f1f00;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.final-champions-banner.is-many {
+  padding: 0.65cqw 1.2cqw 0.8cqw;
+  gap: 0.45cqw;
+}
+.final-champions-banner.is-many .final-champion-card b {
+  font-size: 1.12cqw;
+}
+.chart.has-tie-hero .entry {
+  height: 2.45cqw;
+  font-size: 1.24cqw;
+}
 
 .ladder {
   display: grid;
@@ -648,6 +748,11 @@
   .higher-lane,
   .higher-face-chip,
   .higher-lone-hero,
+  .takes-oracle,
+  .song-winner-hero,
+  .hues-pawns,
+  .final-champions-banner,
+  .pr-award,
   .picked,
   .poll .tv-meter-fill,
   .vote-totals b,
@@ -670,7 +775,7 @@
   animation: none !important;
   transition: none !important;
 }
-[data-motion='still'] :is(.tv-higher-row .result, .tv-higher-row .verdict, .higher-social, .higher-lane, .picked, .tv-award-card) {
+[data-motion='still'] :is(.tv-higher-row .result, .tv-higher-row .verdict, .higher-social, .higher-lane, .takes-oracle, .song-winner-hero, .final-champions-banner, .picked, .tv-award-card) {
   opacity: 1 !important;
   transform: none !important;
 }
@@ -751,8 +856,21 @@
   --set: url(/assets/icons/party/carnival.webp);
 }
 [data-show='awards'],
-[data-show='scores'] {
+[data-show='scores'],
+[data-show='year'] {
   --set: url(/assets/icons/party/theatre.webp);
+}
+[data-show='roll'] {
+  --set: url(/assets/icons/party/beach.webp);
+}
+[data-show='sketch'] {
+  --set: url(/assets/icons/party/atelier.webp);
+}
+[data-show='age'] {
+  --set: url(/assets/icons/party/diner.webp);
+}
+[data-show='frames'] {
+  --set: url(/assets/icons/party/disco.webp);
 }
 #tv-ui-layer[data-surface='play']:not(:is([data-show='price'], [data-show='break'])) {
   background:

@@ -32,6 +32,7 @@ import { GameEngine, type ContentProviders, type TimingConfig } from './engine.j
 import { detectLanInfo, generateQrSvg } from './network.js'
 import { SettingsSchema, SettingsStore } from './settings.js'
 import { SelfieStore } from './selfies.js'
+import { RollMediaStore } from './roll-media.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
@@ -78,6 +79,7 @@ export interface CreateBottoServerOptions {
   recapDir?: string
   settingsPath?: string
   selfieDir?: string
+  rollMediaDir?: string
   useRealContent?: boolean
   timings?: Partial<TimingConfig>
   questionsProvider?: () => PriceQuestionPrivate[]
@@ -93,12 +95,14 @@ export async function createBottoServer(options: CreateBottoServerOptions = {}):
   const recapDir = options.recapDir ?? (dbPath === ':memory:' ? undefined : resolve(dirname(dbPath), 'storico'))
   const settingsPath = options.settingsPath ?? resolve(appRoot, 'data/settings.json')
   const selfieDir = options.selfieDir ?? resolve(appRoot, 'data/session-selfies')
+  const rollMediaDir = options.rollMediaDir ?? resolve(dirname(selfieDir), 'session-roll-media')
   const requestedPort = options.port ?? Number(process.env.PORT ?? 3000)
   const host = options.host ?? '0.0.0.0'
 
   const db = new BottoDatabase(dbPath)
   const settingsStore = new SettingsStore(settingsPath)
   const selfieStore = new SelfieStore(selfieDir)
+  const rollMediaStore = new RollMediaStore(rollMediaDir)
   const initialLan = detectLanInfo(requestedPort || 3000)
   const initialQr = await generateQrSvg(initialLan.lanUrl)
 
@@ -173,6 +177,7 @@ export async function createBottoServer(options: CreateBottoServerOptions = {}):
     },
     onPurgeSessionMedia: (sessionId) => {
       selfieStore.cleanupSession(sessionId)
+      rollMediaStore.cleanupSession(sessionId)
     },
   })
 
@@ -206,6 +211,7 @@ export async function createBottoServer(options: CreateBottoServerOptions = {}):
     const lan = detectLanInfo(boundPort)
     const qrSvg = await generateQrSvg(lan.lanUrl)
 
+    const diagnostics = engine.getContentDiagnostics()
     const payload: HostInfoResponse = {
       lanUrl: lan.lanUrl,
       localUrl: lan.localUrl,
@@ -215,8 +221,8 @@ export async function createBottoServer(options: CreateBottoServerOptions = {}):
       resumableParty: engine.getResumablePartySummary(),
       savedSessions: engine.getSavedSessionsSummary(),
       settings: settingsStore.get(),
-      availableGames: listAvailablePlayableGames(engine.getSongQuestionsCatalog()),
-      diagnostics: engine.getContentDiagnostics(),
+      availableGames: listAvailablePlayableGames(engine.getSongQuestionsCatalog()).filter(game => !diagnostics.unavailableReasons[game.id]),
+      diagnostics,
     }
     res.json(payload)
   })
@@ -264,6 +270,31 @@ export async function createBottoServer(options: CreateBottoServerOptions = {}):
     )
     if (!filePath) {
       res.status(404).json({ ok: false, message: 'Selfie non trovato.' })
+      return
+    }
+    res.setHeader('Cache-Control', 'no-store')
+    res.sendFile(filePath)
+  })
+
+  // T08-B · Upload foto temporanea Sfida Rullino (separata dai selfie, <= 1 MB, EXIF rimossi)
+  app.post('/api/roll/photo', (req: Request, res: Response) => {
+    const sessionId = engine.getActiveSessionId()
+    if (!sessionId) {
+      res.status(400).json({ ok: false, message: 'Nessuna sala attiva per caricare la foto.' })
+      return
+    }
+    const dataUrl = typeof req.body?.dataUrl === 'string' ? req.body.dataUrl : ''
+    const saved = rollMediaStore.saveDataUrl(sessionId, dataUrl)
+    res.status(saved.ok ? 200 : 400).json(saved)
+  })
+
+  app.get('/media/roll/:sessionId/:photoId', (req: Request, res: Response) => {
+    const filePath = rollMediaStore.resolvePath(
+      String(req.params.sessionId ?? ''),
+      String(req.params.photoId ?? ''),
+    )
+    if (!filePath) {
+      res.status(404).json({ ok: false, message: 'Foto Rullino non trovata.' })
       return
     }
     res.setHeader('Cache-Control', 'no-store')
@@ -325,6 +356,40 @@ export async function createBottoServer(options: CreateBottoServerOptions = {}):
     const filePath = engine.getSongAudioPath(clipId)
     if (!filePath || !existsSync(filePath)) {
       res.status(404).json({ ok: false, message: 'Clip audio non trovata.' })
+      return
+    }
+    res.setHeader('Cache-Control', 'no-store')
+    res.sendFile(filePath)
+  })
+
+  // T08-A/D/E · Media pubblici con ID neutri (zero titolo/età/anno nel path o negli header)
+  app.get('/media/age/:assetId', (req: Request, res: Response) => {
+    const assetId = String(req.params.assetId ?? '')
+    const filePath = engine.getAgeAssetPath(assetId)
+    if (!filePath || !existsSync(filePath)) {
+      res.status(404).json({ ok: false, message: 'Ritratto non trovato.' })
+      return
+    }
+    res.setHeader('Cache-Control', 'no-store')
+    res.sendFile(filePath)
+  })
+
+  app.get('/media/frames/:assetId', (req: Request, res: Response) => {
+    const assetId = String(req.params.assetId ?? '')
+    const filePath = engine.getFramesAssetPath(assetId)
+    if (!filePath || !existsSync(filePath)) {
+      res.status(404).json({ ok: false, message: 'Fotogramma non trovato.' })
+      return
+    }
+    res.setHeader('Cache-Control', 'no-store')
+    res.sendFile(filePath)
+  })
+
+  app.get('/media/year/:assetId', (req: Request, res: Response) => {
+    const assetId = String(req.params.assetId ?? '')
+    const filePath = engine.getYearAssetPath(assetId)
+    if (!filePath || !existsSync(filePath)) {
+      res.status(404).json({ ok: false, message: 'Immagine evento non trovata.' })
       return
     }
     res.setHeader('Cache-Control', 'no-store')
@@ -559,6 +624,12 @@ export async function createBottoServer(options: CreateBottoServerOptions = {}):
     })
 
     // Pausa volontaria / rientro dal telefono
+    socket.on('player:color', (color: number, ack?: (res: { ok: boolean }) => void) => {
+      const meta = socketMeta.get(socket.id)
+      const ok = !!(meta?.sessionId && meta.playerId && engine.setPlayerColor(meta.sessionId, meta.playerId, color))
+      ack?.({ ok })
+    })
+
     socket.on('player:spectator', (raw: unknown, ack?: (res: { ok: boolean }) => void) => {
       const meta = socketMeta.get(socket.id)
       const parsed = SpectatorToggleSchema.safeParse(raw)

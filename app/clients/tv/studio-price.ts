@@ -334,10 +334,12 @@ export function createPriceScene(canvas: HTMLCanvasElement): TvScene & { deactiv
       )
       camera.lookAt(0, 2.27, 0)
       const display = intro ? ease((dt - 0.31) / 0.62) : draw ? 0 : 1
-      set.plate.visible = display > 0.75
+      // In front view the live photo and its caption share one accessible card.
+      const showFrame = side || intro
+      set.plate.visible = showFrame && display > 0.75
       set.plate.scale.y = ease((display - 0.75) * 4)
-      set.feet.visible = display > 0.65
-      set.bezel.visible = display > 0
+      set.feet.visible = showFrame && display > 0.65
+      set.bezel.visible = showFrame && display > 0
       set.bezel.scale.setScalar(Math.max(0.01, display))
       set.bezel.rotation.y = (1 - display) * 1.25
       stand.position.x = -1.38 * slide

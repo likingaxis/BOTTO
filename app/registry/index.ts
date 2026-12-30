@@ -19,6 +19,18 @@ import { huesGameModule, type HuesQuestionPrivate, type HuesState } from '../gam
 import { HUES_MIN_PLAYERS } from '../games/hues/public.js'
 import { cupsGameModule, type CupsRoundPrivate, type CupsState } from '../games/cups/server.js'
 import { CUPS_MIN_PLAYERS } from '../games/cups/public.js'
+import { yearGameModule, type YearQuestionPrivate, type YearState } from '../games/year/server.js'
+import { loadYearPack } from '../games/year/content.js'
+import { rollGameModule, type RollQuestionPrivate, type RollState } from '../games/roll/server.js'
+import { ROLL_MIN_PLAYERS } from '../games/roll/public.js'
+import { loadRollPack } from '../games/roll/content.js'
+import { sketchGameModule, type SketchQuestionPrivate, type SketchState } from '../games/sketch/server.js'
+import { SKETCH_MIN_PLAYERS } from '../games/sketch/public.js'
+import { loadSketchPack } from '../games/sketch/content.js'
+import { ageGameModule, type AgeQuestionPrivate, type AgeState } from '../games/age/server.js'
+import { loadAgePack } from '../games/age/content.js'
+import { framesGameModule, type FramesQuestionPrivate, type FramesState } from '../games/frames/server.js'
+import { loadFramesPack } from '../games/frames/content.js'
 import { bandSlotIntermezzoModule } from '../games/intermezzo/band-slot-server.js'
 import { INTERMEZZO_MIN_PLAYERS } from '../games/intermezzo/public.js'
 
@@ -109,6 +121,56 @@ export const GAME_REGISTRY: Partial<Record<GameId, RegisteredGameEntry>> = {
     iconPath: '/assets/icons/song.svg',
     isReady: () => filterAvailableSongQuestions(loadLocalSongQuestions()).length > 0,
     module: songGameModule as GameModule<'song', SongState, SongQuestionPrivate>,
+  },
+  year: {
+    id: 'year',
+    playable: true,
+    title: 'Indovina l’anno',
+    subtitle: 'Piazza l’evento sulla linea del tempo: vince chi ci va più vicino.',
+    minimumPlayers: 2,
+    iconPath: '/assets/icons/year.svg',
+    isReady: () => loadYearPack().length > 0,
+    module: yearGameModule as unknown as GameModule<'year', YearState, YearQuestionPrivate>,
+  },
+  roll: {
+    id: 'roll',
+    playable: true,
+    title: 'Sfida Rullino',
+    subtitle: 'Scegli una foto dalla galleria sul tema e vota la migliore in anonimo.',
+    minimumPlayers: ROLL_MIN_PLAYERS,
+    iconPath: '/assets/icons/roll.svg',
+    isReady: () => loadRollPack().length > 0,
+    module: rollGameModule as unknown as GameModule<'roll', RollState, RollQuestionPrivate>,
+  },
+  sketch: {
+    id: 'sketch',
+    playable: true,
+    title: 'Un tratto di troppo',
+    subtitle: 'Una linea a testa sullo stesso foglio: smaschera l’infiltrato!',
+    minimumPlayers: SKETCH_MIN_PLAYERS,
+    iconPath: '/assets/icons/sketch.svg',
+    isReady: () => loadSketchPack().length > 0,
+    module: sketchGameModule as unknown as GameModule<'sketch', SketchState, SketchQuestionPrivate>,
+  },
+  age: {
+    id: 'age',
+    playable: true,
+    title: 'Indovina l’età',
+    subtitle: 'Scegli la fascia giusta all’epoca della foto: blocca subito o aspetta l’indizio.',
+    minimumPlayers: 2,
+    iconPath: '/assets/icons/age.svg',
+    isReady: () => loadAgePack().length > 0,
+    module: ageGameModule as unknown as GameModule<'age', AgeState, AgeQuestionPrivate>,
+  },
+  frames: {
+    id: 'frames',
+    playable: true,
+    title: 'Fotogrammi',
+    subtitle: 'Tre fotogrammi progressivi per riconoscere l’opera prima degli altri.',
+    minimumPlayers: 2,
+    iconPath: '/assets/icons/frames.svg',
+    isReady: () => loadFramesPack().length > 0,
+    module: framesGameModule as unknown as GameModule<'frames', FramesState, FramesQuestionPrivate>,
   },
   cards: {
     id: 'cards',

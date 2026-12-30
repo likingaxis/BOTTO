@@ -1,7 +1,34 @@
 import { z } from 'zod'
 
-export const GameIdSchema = z.enum(['higher', 'price', 'takes', 'herd', 'cards', 'hues', 'song', 'cups'])
-export const PlayableIdSchema = z.enum(['higher', 'price', 'takes', 'herd', 'hues', 'song', 'cups'])
+export const GameIdSchema = z.enum([
+  'higher',
+  'price',
+  'takes',
+  'herd',
+  'cards',
+  'hues',
+  'song',
+  'cups',
+  'year',
+  'roll',
+  'sketch',
+  'age',
+  'frames',
+])
+export const PlayableIdSchema = z.enum([
+  'higher',
+  'price',
+  'takes',
+  'herd',
+  'hues',
+  'song',
+  'cups',
+  'year',
+  'roll',
+  'sketch',
+  'age',
+  'frames',
+])
 export const IntermezzoVariantSchema = z.enum(['off', 'chests', 'bandSlot'])
 export const PartyLengthSchema = z.enum(['short', 'hour'])
 
@@ -115,6 +142,7 @@ export const ControlSchema = z.discriminatedUnion('action', [
 ])
 
 export const JoinRequestSchema = z.object({
+  color: z.number().int().min(0).max(7).optional(),
   name: z.string().trim().min(1).max(28),
   avatarId: z.string().trim().min(1).max(32),
   selfieUrl: z.string().trim().max(256).nullable().optional(),

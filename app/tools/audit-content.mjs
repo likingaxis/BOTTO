@@ -1,5 +1,5 @@
 import { existsSync, readFileSync, statSync } from 'node:fs'
-import { dirname, resolve } from 'node:path'
+import { basename, dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
@@ -188,6 +188,85 @@ for (const item of song) {
   if (found) songClipsOk += 1
 }
 
+// 5b. Espansioni T08 (year, roll, sketch, age, frames — 100% anti-spoiler!)
+function readPackObject(relPath) {
+  const full = resolve(contentDir, relPath)
+  if (!existsSync(full)) return null
+  try {
+    return JSON.parse(readFileSync(full, 'utf8'))
+  } catch (err) {
+    errors.push(`${relPath}: JSON non valido (${err instanceof Error ? err.message : 'errore'})`)
+    return null
+  }
+}
+
+const yearObj = readPackObject('year/pack.json')
+const yearItems = Array.isArray(yearObj?.items) ? yearObj.items : []
+assertUniqueIds(yearItems, 'year')
+for (const item of yearItems) {
+  if (!Number.isInteger(item.year) || item.year < 1800 || item.year > 2026) {
+    errors.push(`year/${item.id}: anno non valido`)
+  }
+  if (!item.event || String(item.event).trim().length < 4) {
+    errors.push(`year/${item.id}: evento mancante`)
+  }
+}
+
+const rollObj = readPackObject('roll/pack.json')
+const rollItems = Array.isArray(rollObj?.items) ? rollObj.items : []
+assertUniqueIds(rollItems, 'roll')
+for (const item of rollItems) {
+  if (!item.prompt || String(item.prompt).trim().length < 6) {
+    errors.push(`roll/${item.id}: tema troppo corto`)
+  }
+}
+
+const sketchObj = readPackObject('sketch/pack.json')
+const sketchCategories = Array.isArray(sketchObj?.categories) ? sketchObj.categories : []
+let sketchWordsCount = 0
+for (const cat of sketchCategories) {
+  if (!cat?.name || !Array.isArray(cat.words) || cat.words.length === 0) {
+    errors.push(`sketch/${cat?.id ?? '?'}: categoria senza parole`)
+    continue
+  }
+  sketchWordsCount += cat.words.length
+}
+
+const ageObj = readPackObject('age/pack.json')
+const ageItems = Array.isArray(ageObj?.items) ? ageObj.items : []
+assertUniqueIds(ageItems, 'age')
+let ageMediaOk = 0
+for (const item of ageItems) {
+  const fname = basename(String(item.imageFile ?? ''))
+  const full = resolve(contentDir, 'age/media', fname)
+  if (!fname || !existsSync(full) || statSync(full).size === 0) {
+    errors.push(`age/${item.id}: ritratto mancante o vuoto (${fname})`)
+  } else {
+    ageMediaOk += 1
+  }
+}
+
+const framesObj = readPackObject('frames/pack.json')
+const framesItems = Array.isArray(framesObj?.items) ? framesObj.items : []
+assertUniqueIds(framesItems, 'frames')
+let framesTripletsOk = 0
+for (const item of framesItems) {
+  if (!Array.isArray(item.frames) || item.frames.length !== 3) {
+    errors.push(`frames/${item.id}: servono esattamente 3 fotogrammi`)
+    continue
+  }
+  let allOk = true
+  for (const f of item.frames) {
+    const fname = basename(String(f ?? ''))
+    const full = resolve(contentDir, 'frames/media', fname)
+    if (!fname || !existsSync(full) || statSync(full).size === 0) {
+      errors.push(`frames/${item.id}: fotogramma mancante o vuoto (${fname})`)
+      allOk = false
+    }
+  }
+  if (allOk) framesTripletsOk += 1
+}
+
 // 6. Asset visivi T02-B.1 / T04.1 (Logo A + fondali e oggetti 3D in assets/icons/party/)
 const logoAPath = resolve(assetsDir, 'icons/prezzo-a.svg')
 if (!existsSync(logoAPath) || statSync(logoAPath).size === 0) {
@@ -239,6 +318,9 @@ console.log(`  herd:   ${herd.length} domande (${herdGregge} gregge, ${herdGemel
 console.log(`  takes:  ${takes.length} affermazioni (-> +${extraBlocks.takes} blocchi +15 min)`)
 console.log(`  song:   ${song.length} brani in catalogo (${songClipsOk} clip audio su disco -> +${extraBlocks.song} blocchi +15 min)`)
 console.log(`  hues / cups: generatori procedurali (riserva illimitata)`)
+console.log(
+  `  T08:    year ${yearItems.length} · roll ${rollItems.length} · sketch ${sketchWordsCount} (${sketchCategories.length} cat.) · age ${ageMediaOk}/${ageItems.length} · frames ${framesTripletsOk}/${framesItems.length} triplette`,
+)
 console.log(`  assets/icons/party/: ${partyAssetsOk}/${REQUIRED_PARTY_ASSETS.length} WebP (${(partyAssetsBytes / 1024 / 1024).toFixed(2)} MB) + Logo A`)
 if (warnings.length > 0) {
   console.log(`  Avvisi (${warnings.length}):`)

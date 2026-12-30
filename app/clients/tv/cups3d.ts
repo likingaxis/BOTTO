@@ -60,6 +60,7 @@ function createTable() {
   const sample = cup.clone()
   scene.add(sample)
   renderer.compile(scene, camera)
+  renderer.render(scene, camera)
   scene.remove(sample)
   let previousWidth = 0
   canvas.addEventListener('webglcontextlost', () => canvas.parentElement?.classList.remove('models'))
@@ -69,7 +70,7 @@ function createTable() {
     poses: ReturnType<typeof computeCupsPosesAtElapsed>,
     lift: boolean,
   ) => {
-    if (renderer.getContext().isContextLost()) return
+    if (renderer.getContext().isContextLost()) { arena.classList.remove('models'); return }
     if (canvas.parentElement !== arena) {
       const w = Math.min(2600, Math.max(900, Math.round(arena.clientWidth * devicePixelRatio)))
       if (previousWidth !== w) {
@@ -90,10 +91,10 @@ function createTable() {
       const front = p.arcY
       m.position.set(
         76.5 * ((p.slotX + 0.5) / board.cupCount - 0.5),
-        lift ? 17.95 : 10.4 - 3.75 * front,
+        lift ? 17.95 : 11.7 - 5.1 * front,
         front * 6,
       )
-      m.rotation.set(0.26, 0, front * 0.115)
+      m.rotation.set(0.26, 0, front * 0.07)
       m.scale.setScalar(1 + front * 0.09)
     }
     renderer.render(scene, camera)

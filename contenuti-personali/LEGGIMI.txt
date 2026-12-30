@@ -23,8 +23,14 @@ REGOLE SEMPLICI
                            Intestazioni: titolo,prezzo_euro,fonte,foto
    - higher.csv         -> Alto o basso
                            Intestazioni: voce_a,valore_a,voce_b,valore_b,metrica,periodo,fonte,foto_a,foto_b
-   - year.csv           -> Indovina l'anno (pronto per l'espansione T08-A)
+   - year.csv           -> Indovina l'anno (T08-A)
                            Intestazioni: evento,anno,categoria,fonte,foto
+   - age.csv            -> Indovina l'eta' (T08-D)
+                           Intestazioni: nome,data_nascita,data_foto,indizio,fonte,foto
+                           (date obbligatorie nel formato YYYY-MM-DD)
+   - frames.csv         -> Fotogrammi (T08-E)
+                           Intestazioni: titolo,categoria,varianti,foto_1,foto_2,foto_3,fonte
+                           (varianti separate da ";")
 
 3. Foto locali:
    - Copia le tue immagini (.jpg, .png, .webp, .avif) SOLO dentro media/

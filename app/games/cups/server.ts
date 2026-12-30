@@ -1,3 +1,4 @@
+import { CUPS_SETTLE_MS } from './public.js'
 import type {
   Context,
   GameModule,
@@ -48,7 +49,7 @@ export interface CupsState {
 }
 
 export function computeShuffleTotalMs(round: CupsRoundPrivate): number {
-  return round.swaps.length * round.swapDurationMs + 900
+  return round.swaps.length * round.swapDurationMs + CUPS_SETTLE_MS
 }
 
 function buildReveal(state: CupsState): CupsRevealData {
@@ -108,8 +109,9 @@ export const cupsGameModule: GameModule<'cups', CupsState, CupsRoundPrivate> = {
       stepName: state.stepName,
       roundTitle: state.round.roundTitle,
       cupCount: state.round.cupCount,
-      initialPrizes: [...state.round.initialPrizes],
-      swaps: state.round.swaps.map(([a, b]) => [a, b]),
+      initialPrizes: phase === 'open' && state.stepName === 'peek' ? [...state.round.initialPrizes] : [],
+      ...(phase === 'locked' ? {lockedPicks: buildReveal(state).picksBySlot} : {}),
+      swaps: state.stepName === 'shuffle' ? state.round.swaps.map(([a, b]) => [a, b]) : [],
       swapDurationMs: state.round.swapDurationMs,
       shuffleStartedAtMs: state.shuffleStartedAtMs,
       questionPrompt: showReveal ? 'Su i bicchieri: vediamo chi ha l’occhio di falco!' : promptByStep[state.stepName],
@@ -131,14 +133,14 @@ export const cupsGameModule: GameModule<'cups', CupsState, CupsRoundPrivate> = {
       return { kind: 'wait', message: 'Segui i bicchieri sulla TV: stanno girando!' }
     }
     if (id in state.picks) {
-      return { kind: 'wait', message: `Hai puntato sul Bicchiere ${state.picks[id]! + 1}. Guarda la TV!` }
+      return { kind: 'wait', message: `Hai scelto il bicchiere ${state.picks[id]! + 1}. Guarda la TV!` }
     }
     return {
       kind: 'buttons',
-      title: 'Sotto quale bicchiere sono i punti?',
+      title: 'Dov’è la coppa?',
       choices: Array.from({ length: state.round.cupCount }, (_, i) => ({
         id: String(i),
-        label: `🥤 Bicchiere ${i + 1}`,
+        label: `Bicchiere ${i + 1}`,
       })),
     }
   },

@@ -101,6 +101,8 @@ export const higherGameModule: GameModule<'higher', HigherState, HigherQuestionP
       periodLabel: state.question.periodLabel,
       answeredCount: Object.keys(state.picks).length,
       eligibleCount: state.eligible.length,
+      ...(phase === 'locked' || showReveal ? { abstainedIds: state.eligible.filter(id => !(id in state.picks)) } : {}),
+      ...(phase === 'locked' ? { lockedPicks: { ...state.picks } } : {}),
       reveal: showReveal ? buildReveal(state) : null,
     }
     return view as unknown as Json

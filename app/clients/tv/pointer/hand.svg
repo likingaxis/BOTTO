@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="84" viewBox="0 0 72 84">
+ <defs>
+  <linearGradient id="pearl" x2=".28" y2="1"><stop stop-color="#fff"/><stop offset=".62" stop-color="#f8fdff"/><stop offset="1" stop-color="#abd6ed"/></linearGradient>
+  <linearGradient id="cuff" x2="0" y2="1"><stop stop-color="#39e0ff"/><stop offset="1" stop-color="#0074bc"/></linearGradient>
+ </defs>
+ <g fill="url(#pearl)" stroke="#123f64" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M29 70C23 61 11 56 5 46C1 39 7 34 13 37L24 44L10 13C6 3 19 -1 23 8L34 30C33 22 43 20 47 28C48 22 58 24 59 32C63 29 69 33 69 40L68 49C67 59 60 64 58 72Z"/>
+  <path d="M34 30L37 37M47 28L49 35M59 32L60 38M24 44Q31 42 36 49" stroke="#77a8cb" stroke-width="2.4" fill="none"/>
+  <rect x="25" y="66" width="37" height="14" rx="6" fill="url(#cuff)"/>
+  <path d="M31 70H55" stroke="#baf8ff" stroke-width="2"/>
+ </g>
+</svg>

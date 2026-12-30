@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { BottoDatabase } from '../server/db.js'
 import { GameEngine } from '../server/engine.js'
-import { computeCupsPosesAtElapsed, computeFinalCupsPrizes } from '../games/cups/public.js'
+import { cupsShuffleElapsed, computeCupsPosesAtElapsed, computeFinalCupsPrizes } from '../games/cups/public.js'
 import { cupsGameModule, type CupsRoundPrivate } from '../games/cups/server.js'
 import { loadCupsRounds } from '../games/cups/demo-content.js'
 
@@ -53,9 +53,11 @@ describe('7° gioco · Bicchieri matti (cups)', () => {
     expect(cupsGameModule.validate(state, 'p1', { slot: 0 })).toBe(false)
     expect(cupsGameModule.prompt(state, 'p1').kind).toBe('wait')
 
+    expect(cupsGameModule.board(state,'open')).toMatchObject({initialPrizes:fixedRound.initialPrizes,swaps:[]})
     // peek -> shuffle -> pick
     state = cupsGameModule.tick(state, { kind: 'deadline' }).state
     expect(state.stepName).toBe('shuffle')
+    expect(cupsGameModule.board(state,'open')).toMatchObject({initialPrizes:[],swaps:fixedRound.swaps,reveal:null})
     expect(cupsGameModule.validate(state, 'p1', { slot: 0 })).toBe(false)
 
     state = cupsGameModule.tick(state, { kind: 'deadline' }).state
@@ -71,6 +73,12 @@ describe('7° gioco · Bicchieri matti (cups)', () => {
     const fin = cupsGameModule.answer(state, 'p3', { slot: 1 }) // empty
     expect(fin.action).toBe('resolve')
 
+    const open = cupsGameModule.board(state,'open')
+    expect(open).not.toHaveProperty('lockedPicks')
+    expect(open).toMatchObject({initialPrizes:[],swaps:[],reveal:null})
+    const locked = cupsGameModule.board(fin.state,'locked')
+    expect(locked).toMatchObject({lockedPicks:{0:['p1'],1:['p3'],2:['p2']},reveal:null})
+    expect(JSON.stringify(locked)).not.toContain('finalPrizes')
     const out = cupsGameModule.score(fin.state)
     expect(out.fractions.p1).toBe(1)
     expect(out.fractions.p2).toBe(0.5)
@@ -251,4 +259,26 @@ describe('7° gioco · Bicchieri matti (cups)', () => {
     engine.dispose()
     db.close()
   })
+})
+
+it('keeps elapsed time on pause including both settling intervals',()=>{
+  expect(cupsShuffleElapsed(6,560,4260-1050)).toBe(1050)
+  expect(cupsShuffleElapsed(6,560,5000)).toBe(0)
+})
+
+it('separates crossing cups and lands every preset on the scored prizes',()=>{
+  for(const round of loadCupsRounds()){
+    const {swaps,cupCount,swapDurationMs:duration,initialPrizes}=round
+    swaps.forEach(([a,b],i)=>{
+      const crossing=computeCupsPosesAtElapsed(cupCount,swaps,duration,(i+.5)*duration)
+      const moving=crossing.filter(c=>Math.abs(c.arcY)>.99)
+      expect(moving).toHaveLength(2)
+      expect(moving.map(c=>c.slotX)).toEqual([(a+b)/2,(a+b)/2])
+      expect(moving[0]!.arcY*moving[1]!.arcY).toBeLessThan(0)
+    })
+    const final=computeFinalCupsPrizes(initialPrizes,swaps)
+    for(const cup of computeCupsPosesAtElapsed(cupCount,swaps,duration,duration*swaps.length)){
+      expect(final[cup.slotX]).toBe(initialPrizes[cup.cupId])
+    }
+  }
 })
